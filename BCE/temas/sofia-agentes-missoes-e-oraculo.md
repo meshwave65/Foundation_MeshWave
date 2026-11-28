@@ -6,7 +6,7 @@
 |---|---|
 | ID curatorial | `DOM-06` |
 | Status | `REVISÃO` |
-| Versão do documento | `0.3.8` |
+| Versão do documento | `0.3.9` |
 | Última atualização | `2026-11-28` |
 | Curador(es) | Agente BCE MeshWave |
 | Confiança geral | `média-baixa` |
@@ -582,6 +582,7 @@ F2.6-09 usa o rótulo “Ciclo de Processamento Atômico (CPA)”, mas não desc
 
 | `0.3.7` | `2026-11-24` | Registra diretrizes explícitas de seleção oportunista de ferramentas, planos/provedores, governança de agentes SCP/Sandbox, elegibilidade por créditos e duas provas de execução automática; distingue requisitos definidos de implementação ainda não confirmada. | Checkpoint `BCE/sessoes/2026-11-24_sofia-scp-execucao-oportunista-e-continuidade.md`; inspeção operacional de 2026-11-24. |
 | `0.3.8` | `2026-11-28` | Esclarece preservação do último saldo conhecido quando a consulta falha; formaliza reserva pré-envio, estados STAGED/DISPATCHED/PROGRESS, heartbeat, reenvio, FAIL, redispatch e verificação humana. Separa regras decididas das partes ainda não auditadas. | Checkpoint `BCE/sessoes/2026-11-28_sofia-dispatch-agent-recovery.md`; OR-20261128-0002; PR #39 e deploy de 2026-11-28. |
+| `0.3.9` | `2026-11-28` | Registra auditoria estática incremental do SCP: PROGRESS prematuro, ausência de DISPATCHED no catálogo de produção, ordem de reserva, falhas de recuperação, heartbeat público sem identidade autenticada, APIs públicas com spoofing/leitura por ID e divergência entre status online e saúde comprovada. | Checkpoints `BCE/sessoes/2026-11-28_sofia-dispatch-recovery-audit-01.md` a `-06.md`; SCP OR-20261128-0003 a OR-20261128-0008. |
 
 > A convenção comunicada para versionamento do sistema MeshWave considera o estado atual dos módulos como versão `1.0` e incrementos futuros como `1.01`, `1.02` etc. Essa convenção de versão de produto não altera retroativamente o histórico numérico deste documento curatorial; a versão do módulo SOFIA/API em si permanece **não confirmada** nas fontes analisadas.
 
