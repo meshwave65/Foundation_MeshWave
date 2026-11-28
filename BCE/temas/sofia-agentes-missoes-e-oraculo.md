@@ -702,3 +702,8 @@ O schema de `tasks` não declara campos dedicados de lease, tentativa, despacho 
 ## 19.8 Confirmação do catálogo de status e da exposição do heartbeat (28/11/2026)
 
 Consulta read-only ao Supabase de produção confirmou que `sofia.taskStatuses` contém somente `STAGED`, `PROGRESS`, `PAUSED`, `DONE` e `FAIL`; `DISPATCHED` não existe. A análise de `trpc.ts`, `context.ts` e `index.ts` confirmou que `agents.heartbeat` é acessível por `publicProcedure` sem sessão na camada da aplicação, recebe apenas o ID e atualiza `lastHeartbeat`. O heartbeat atual pode ser forjado por um chamador que conheça o ID e não pode servir como prova de saúde para recuperação. Ver checkpoint `../sessoes/2026-11-28_sofia-dispatch-recovery-audit-03.md` e SCP OR-20261128-0005.
+
+
+## 19.9 Auditoria das interfaces públicas de agentes (28/11/2026)
+
+O router `/api/public` é montado sem autenticação. `publicEndpoints.ts` declara explicitamente que os agentes externos se comunicam sem OAuth e usando apenas `agentId`. Heartbeat aceita ID/status e atualiza timestamp/status; activity e message aceitam IDs e conteúdo; endpoints GET expõem mensagens, agente, tarefas e subtarefas por ID. Não há prova de identidade do agente nem autorização agente–missão visível nos handlers examinados. Portanto, esses endpoints legados não podem ser usados como prova confiável de liveness, aceite ou autoria. Em contraste, `/api/internal/task-dispatch` exige `SOFIA_DISPATCH_SECRET` e comparação de tempo constante. Ver checkpoint `../sessoes/2026-11-28_sofia-dispatch-recovery-audit-04.md` e SCP OR-20261128-0006.
