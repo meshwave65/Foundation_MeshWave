@@ -675,3 +675,16 @@ A falha do agente e a recuperação da missão são estados distintos: o agente 
 O PR #39 integrou pool de elegibilidade com atualização periódica, remoção do veto de 60 segundos para snapshots antigos, reserva atômica no banco, gate TR+FR sem BP prévio, criação automática do FR e deploy em produção. Isso não comprova, por si só, o protocolo integral acima: reserva em memória antes do envio, persistência coordenada de busy, semântica estrita de DISPATCHED/PROGRESS, reconciliação de missões paradas, heartbeat de recuperação, reenvio ao mesmo agente saudável, marcação FAIL e delegação subsequente ainda precisam de auditoria e teste ponta a ponta.
 
 Registro detalhado: checkpoint de 2026-11-28 em ../sessoes/2026-11-28_sofia-dispatch-agent-recovery.md.
+
+## 19.6 Auditoria incremental do SCP — 28/11/2026
+
+A primeira auditoria estática do código `main` confirmou que a preservação do último saldo positivo conhecido ocorre quando o refresh falha: a atualização do banco só é chamada após retorno numérico, e o pool usa o saldo persistido sem veto por idade. Não houve chamada real à API.
+
+Foram identificadas divergências relevantes no despacho:
+- A reserva SQL move a missão diretamente de `STAGED` para `PROGRESS`; não há `DISPATCHED` no fluxo auditado.
+- A remoção do agente do pool em memória ocorre depois do claim no banco, e não antes.
+- `PROGRESS` é persistido antes do POST à Manus e antes de existir `manusTaskId`, contrariando a regra de aceite pelo executor.
+- Erro ao criar execução externa grava `dispatch_failed` e `FAIL` na missão, mas não executa heartbeat, retry ao mesmo agente, marcação persistente de falha do agente ou redispatch.
+- Heartbeat atual verifica timeout passivo de `lastHeartbeat` e reenvia apenas missões `STAGED` em estados de espera; não reconcilia despacho sem `manusTaskId` parado.
+
+Os achados são estáticos, limitados aos SHAs indicados no checkpoint de auditoria. Não foram alterados código, banco, agentes, credenciais ou missões. Ver checkpoint `../sessoes/2026-11-28_sofia-dispatch-recovery-audit-01.md` e SCP OR-20261128-0003.
