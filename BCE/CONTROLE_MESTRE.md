@@ -478,3 +478,11 @@ Critérios: registrar a referência exatamente sem reproduzir credenciais ou dad
 - Checkpoint: `BCE/sessoes/2026-11-28_sofia-dispatch-recovery-audit-08.md`.
 - Operational Report: `SofiaControlPanel/governance/operational_reports/OR-20261128-0010.md`.
 - `webhook.create`/`webhook.list` permitem automatizar registro e evitar dependência exclusiva de cadastro manual. Evento `task_created` recupera task_id, mas `running` deve ser confirmado separadamente. Nenhuma webhook criada.
+
+
+## Continuidade — proposta técnica do ciclo de despacho (2026-11-28)
+
+- Checkpoint: `BCE/sessoes/2026-11-28_sofia-dispatch-recovery-design-01.md`.
+- Operational Report: `SofiaControlPanel/governance/operational_reports/OR-20261128-0011.md`.
+- Estado: proposta técnica, sem alteração de código/migration/banco.
+- Pendências antes de implementar: limiar de inacessibilidade, semântica de Manus `waiting` e consumidores externos de `/api/public/*`.
