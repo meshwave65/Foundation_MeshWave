@@ -404,3 +404,13 @@ Critérios: registrar a referência exatamente sem reproduzir credenciais ou dad
 - **Checkpoint:** [sessão DOM-24 de 2026-11-27](sessoes/2026-11-27_dom24-cooperativa-capacidade-computacional.md).
 - **Regra documental:** [DEC-BCE-013 — fonte canônica única e referências cruzadas](REGISTRO_DECISOES.md#dec-bce-013-adotar-fonte-canônica-única-e-referências-cruzadas-hipertextuais).
 - **Continuidade principal:** F3.3-COORD-008 permanece bloqueada após reconciliação sem próximo caminho físico único. Esta atualização lateral não altera a fila nem autoriza leitura de KNOWLEDGE/.
+
+
+## Atualização lateral — protocolo de despacho e recuperação de agentes (2026-11-28)
+
+- **Checkpoint:** sessão de 2026-11-28 em sessoes/2026-11-28_sofia-dispatch-agent-recovery.md.
+- **Fonte canônica:** DOM-06 §19 — reserva, despacho e recuperação.
+- **Decisão:** DEC-BCE-014.
+- **Escopo:** preservar último saldo conhecido quando refresh falha; reservar agente em memória antes de persistir ocupado e enviar; manter missão DISPATCHED até o próprio agente assumir PROGRESS; reconciliar missões paradas por heartbeat; reenviar ao agente saudável ou marcar agente inacessível FAIL e redistribuir; investigar causa separadamente e encaminhar à verificação humana quando necessário.
+- **Implementação:** PR #39 (fbccbe4) integrado e deploy LIVE. Pool periódico e remoção do veto de 60 segundos para snapshots conhecidos estão no código; protocolo integral de reserva pré-envio, DISPATCHED/PROGRESS, heartbeat, reenvio, FAIL e redispatch ainda precisa de auditoria e teste. Não reprocessar missões #46 ou #63 como validação implícita.
+- **Continuidade:** atualização lateral; não altera fila principal F3.3-COORD-008 nem locks de curadoria.
