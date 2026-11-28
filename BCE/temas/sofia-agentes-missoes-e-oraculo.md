@@ -6,7 +6,7 @@
 |---|---|
 | ID curatorial | `DOM-06` |
 | Status | `REVISÃO` |
-| Versão do documento | `0.3.9` |
+| Versão do documento | `0.3.10` |
 | Última atualização | `2026-11-28` |
 | Curador(es) | Agente BCE MeshWave |
 | Confiança geral | `média-baixa` |
@@ -583,6 +583,7 @@ F2.6-09 usa o rótulo “Ciclo de Processamento Atômico (CPA)”, mas não desc
 | `0.3.7` | `2026-11-24` | Registra diretrizes explícitas de seleção oportunista de ferramentas, planos/provedores, governança de agentes SCP/Sandbox, elegibilidade por créditos e duas provas de execução automática; distingue requisitos definidos de implementação ainda não confirmada. | Checkpoint `BCE/sessoes/2026-11-24_sofia-scp-execucao-oportunista-e-continuidade.md`; inspeção operacional de 2026-11-24. |
 | `0.3.8` | `2026-11-28` | Esclarece preservação do último saldo conhecido quando a consulta falha; formaliza reserva pré-envio, estados STAGED/DISPATCHED/PROGRESS, heartbeat, reenvio, FAIL, redispatch e verificação humana. Separa regras decididas das partes ainda não auditadas. | Checkpoint `BCE/sessoes/2026-11-28_sofia-dispatch-agent-recovery.md`; OR-20261128-0002; PR #39 e deploy de 2026-11-28. |
 | `0.3.9` | `2026-11-28` | Registra auditoria estática incremental do SCP: PROGRESS prematuro, ausência de DISPATCHED no catálogo de produção, ordem de reserva, falhas de recuperação, heartbeat público sem identidade autenticada, APIs públicas com spoofing/leitura por ID e divergência entre status online e saúde comprovada. | Checkpoints `BCE/sessoes/2026-11-28_sofia-dispatch-recovery-audit-01.md` a `-06.md`; SCP OR-20261128-0003 a OR-20261128-0008. |
+| `0.3.10` | `2026-11-28` | Incorpora contrato oficial Manus v2: task.create é assíncrono, task_id não prova running, webhook task_created não é aceite, reconciliação de POST ambíguo por marcador/task.list, assinatura RSA-SHA256 e necessidade de estado FAIL no enum de agentes. | Checkpoint `BCE/sessoes/2026-11-28_sofia-dispatch-recovery-audit-07.md`; SCP OR-20261128-0009; documentação oficial Manus v2. |
 
 > A convenção comunicada para versionamento do sistema MeshWave considera o estado atual dos módulos como versão `1.0` e incrementos futuros como `1.01`, `1.02` etc. Essa convenção de versão de produto não altera retroativamente o histórico numérico deste documento curatorial; a versão do módulo SOFIA/API em si permanece **não confirmada** nas fontes analisadas.
 
@@ -718,3 +719,12 @@ A leitura detalhada confirmou que o heartbeat público também permite alterar o
 ## 19.11 Elegibilidade não comprova saúde de conexão (28/11/2026)
 
 A auditoria confirmou que o pool considera `status=online` suficiente quanto à disponibilidade declarada, sem exigir heartbeat recente nem ausência de `connectionError`; o monitor de timeout só age quando `lastHeartbeat` não é nulo e excede cinco minutos. A UI também prioriza `status=online` sobre a idade do heartbeat. Como a API pública pode alterar heartbeat e status, um agente pode permanecer/voltar elegível sem prova confiável de conectividade. O catch de `createManusTask` encerra a missão em `FAIL`, mas não marca o agente indisponível; o pool pode selecioná-lo novamente após refresh. Isso reproduz estruturalmente o cenário descrito, sem provar que algum agente real esteja nessa condição. Ver checkpoint `../sessoes/2026-11-28_sofia-dispatch-recovery-audit-06.md` e SCP OR-20261128-0008.
+
+
+## 19.12 Contrato Manus v2 e confirmação de aceite (28/11/2026)
+
+O código SCP usa `/v2/task.create` e considera `manusStatus=running` assim que recebe `task_id`, mas a documentação oficial Manus define `task.create` como assíncrono. `task_id` confirma criação, não que o agente já esteja trabalhando. O estado `running` deve ser confirmado por `task.detail` ou eventos `status_update` de `task.listMessages`. Webhook `task_created` confirma criação, não início; os webhooks documentados incluem `task_created` e `task_stopped`, sem evento de início. A documentação recomenda polling ou webhooks para lifecycle. Webhooks exigem assinatura RSA-SHA256 e validação do timestamp (janela de cinco minutos), além de deduplicação por `event_id`.
+
+A documentação consultada de `task.create` não apresenta idempotency key. Um timeout do POST é ambíguo: pode não ter chegado ao provedor ou pode ter criado a tarefa sem devolver a resposta. Antes de repetir, reconciliar via `task.list` usando marcador único e estável da missão/tentativa no conteúdo; se a reconciliação estiver indisponível, manter pendente em vez de duplicar cegamente. `task.list` com API key suporta `keyword` em título/conteúdo via `sort=last_activity`; o estado `waiting` inclui tarefas recém-criadas.
+
+O schema SCP atual de agentes aceita somente `online`, `offline`, `idle`, `paused`; o estado `FAIL` decidido pelo responsável exige alteração do enum e adequação dos filtros/UI. Ver checkpoint `../sessoes/2026-11-28_sofia-dispatch-recovery-audit-07.md` e SCP OR-20261128-0009.
