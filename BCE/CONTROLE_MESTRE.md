@@ -471,3 +471,10 @@ Critérios: registrar a referência exatamente sem reproduzir credenciais ou dad
 - Webhooks Manus exigem RSA-SHA256, timestamp de 5 minutos e deduplicação.
 - Schema atual de agente não tem FAIL; exige migration do enum.
 - Próximo passo: fechar contrato/estados/lease e testes antes de editar o fluxo.
+
+
+## Continuidade — registro automático de webhooks Manus v2 (2026-11-28)
+
+- Checkpoint: `BCE/sessoes/2026-11-28_sofia-dispatch-recovery-audit-08.md`.
+- Operational Report: `SofiaControlPanel/governance/operational_reports/OR-20261128-0010.md`.
+- `webhook.create`/`webhook.list` permitem automatizar registro e evitar dependência exclusiva de cadastro manual. Evento `task_created` recupera task_id, mas `running` deve ser confirmado separadamente. Nenhuma webhook criada.
