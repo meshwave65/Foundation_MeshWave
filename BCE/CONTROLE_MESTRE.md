@@ -421,3 +421,11 @@ Critérios: registrar a referência exatamente sem reproduzir credenciais ou dad
 - Operational Report: `SofiaControlPanel/governance/operational_reports/OR-20261128-0003.md`.
 - Evidência: preservação do saldo conhecido confirmada no código; divergências estáticas no ciclo de reserva, `DISPATCHED`/`PROGRESS`, tratamento de erro externo e reconciliação heartbeat. Nenhum teste real/dispatch foi realizado.
 - Próximo passo: auditar schema, rotas/callbacks e todos os escritores de status; depois definir patch mínimo e testes de concorrência/recuperação.
+
+
+## Continuidade — heartbeat e aceite autenticado (2026-11-28)
+
+- Checkpoint: `BCE/sessoes/2026-11-28_sofia-dispatch-recovery-audit-02.md`.
+- Operational Report: `SofiaControlPanel/governance/operational_reports/OR-20261128-0004.md`.
+- Achados: rota heartbeat pública no router sem autenticação de agente visível; monitoramento passivo; atualização documental Manus não é aceite; schema sem lease/ack/tentativas dedicados. Confirmar middleware externo antes de classificar exposição como explorável.
+- Próximo passo: verificar autenticação global/middleware e mecanismo de aceite real do executor antes de propor alteração.
