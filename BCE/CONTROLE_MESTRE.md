@@ -445,3 +445,11 @@ Critérios: registrar a referência exatamente sem reproduzir credenciais ou dad
 - Operational Report: `SofiaControlPanel/governance/operational_reports/OR-20261128-0006.md`.
 - Achado: `/api/public/*` é deliberadamente sem OAuth e usa IDs como identificadores; handlers de heartbeat/status/mensagem não autenticam o agente. Não usar como prova de aceite ou saúde. `/api/internal/task-dispatch` permanece protegido por `SOFIA_DISPATCH_SECRET`.
 - Próximo passo: mapear consumidores da API pública e desenhar autenticação por agente + autorização por missão antes de migração compatível.
+
+
+## Continuidade — impacto da API pública legada (2026-11-28)
+
+- Checkpoint: `BCE/sessoes/2026-11-28_sofia-dispatch-recovery-audit-05.md`.
+- Operational Report: `SofiaControlPanel/governance/operational_reports/OR-20261128-0007.md`.
+- Achados: API pública permite heartbeat/status por ID, mensagens com senderId forjado e leitura de tarefas/mensagens/subtarefas; GET de agente sanitiza tokens Manus corretamente. Consumidores atuais ainda não mapeados.
+- Próximo passo: inventariar clients e projetar migração autenticada com autorização por agente/missão e testes IDOR.
