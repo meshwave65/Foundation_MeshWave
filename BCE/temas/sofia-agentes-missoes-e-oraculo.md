@@ -6,7 +6,7 @@
 |---|---|
 | ID curatorial | `DOM-06` |
 | Status | `REVISÃO` |
-| Versão do documento | `0.3.12` |
+| Versão do documento | `0.3.13` |
 | Última atualização | `2026-11-28` |
 | Curador(es) | Agente BCE MeshWave |
 | Confiança geral | `média-baixa` |
@@ -742,3 +742,14 @@ A documentação oficial inclui `POST /v2/webhook.create` (API key ou Trusted cl
 O desenho incremental propõe: reservar primeiro em memória; em transação confirmar disponibilidade, persistir agente `busy`, missão `DISPATCHED`, tentativa/lease e associação; enviar `task.create` com marcador único; persistir `task_id` sem antecipar `PROGRESS`; confirmar `running` por `task.detail`/`task.listMessages`; reconciliar timeout ambíguo via webhook `task_created` e/ou `task.list` antes de repetir; retry quando a conta estiver saudável; marcar agente `FAIL` e redispatch quando comprovadamente inacessível; investigar causa separadamente; liberar `busy` somente após reconciliação terminal. A proposta também prevê testes de concorrência, lease, retry e recuperação.
 
 Não foi implementada nesta etapa. Pendências: limite de tempo/tentativas para inacessibilidade, semântica do estado Manus `waiting` e inventário de consumidores externos de `/api/public/*` antes de qualquer mudança incompatível. Ver checkpoint `../sessoes/2026-11-28_sofia-dispatch-recovery-design-01.md` e SCP OR-20261128-0011.
+
+
+## 19.15 Inventário inicial de consumidores da API pública SCP (28/11/2026)
+
+A auditoria de consumidores confirmou que o SCP monta `publicRouter` sob `/api/public` e que `server/publicEndpoints.ts` descreve a interface como destinada a agentes externos sem OAuth, usando `agentId` como identificador. Buscas no código do repositório SCP e no repositório `meshwave65/engines` não localizaram consumidores internos identificáveis. A consulta disponível aos logs de requisição do Render não retornou registros desses caminhos no período consultável, mas a cobertura e retenção da telemetria não foram comprovadas; portanto, ausência de linhas não demonstra ausência de tráfego.
+
+O responsável declarou não saber se existem consumidores externos. Estado: **DESCONHECIDO / INVENTÁRIO INCOMPLETO**. Não remover, desativar ou impor autenticação incompatível às rotas antes de ampliar o inventário e planejar migração compatível. A preservação temporária da interface não valida o uso de `agentId` como prova de identidade; o risco de spoofing, alteração de status/heartbeat, autoria de mensagens e leitura por ID permanece conforme §§19.9–19.11.
+
+Próximas verificações: buscar host e paths em outros repositórios MeshWave e documentação de clientes/agentes; determinar a cobertura de access logs; se necessário, instrumentar telemetria observacional minimizada; então desenhar credencial individual por agente, autorização agente–missão e migração versionada.
+
+Ver checkpoint `../sessoes/2026-11-28_sofia-public-api-consumer-audit-01.md` e SCP OR-20261128-0012. Nenhuma rota, código, banco, credencial, agente, missão ou configuração de produção foi alterada nesta auditoria.
