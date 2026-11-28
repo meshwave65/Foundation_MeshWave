@@ -692,8 +692,13 @@ Os achados são estáticos, limitados aos SHAs indicados no checkpoint de audito
 
 ## 19.7 Auditoria complementar de heartbeat e aceite (28/11/2026)
 
-A rota `agents.heartbeat` no router examinado é `publicProcedure`, recebe somente um ID e atualiza `lastHeartbeat`; não há autenticação/assinatura do agente no handler. A exposição efetiva ainda depende de eventual middleware externo, que não foi verificado. Portanto, o timestamp não deve ser tratado como prova suficiente de saúde até concluir essa verificação.
+A rota `agents.heartbeat` é `publicProcedure`; `publicProcedure` não aplica middleware de autenticação, `createContext` permite `user:null` e o `/api/trpc` é montado sem autenticação adicional nessa camada. A procedure recebe somente um ID e atualiza `lastHeartbeat`. Portanto, na camada da aplicação SCP, pode ser chamada sem sessão e sem provar identidade do agente. Não foi identificado gateway externo que imponha autenticação; não se deve pressupor sua existência. O timestamp não é prova confiável de saúde.
 
 `checkAgentStatus` usa monitoramento passivo de `lastHeartbeat`, com timeout de cinco minutos apenas quando o timestamp existe; não faz sondagem ativa nem trata `NULL` como timeout. O protocolo `SOFIA_MISSION_UPDATE` é lido das mensagens Manus para persistência de documentos e não constitui callback de aceite.
 
 O schema de `tasks` não declara campos dedicados de lease, tentativa, despacho e aceite (`dispatchedAt`, `acceptedAt`, `dispatchAttempt`, `leaseExpiresAt`); `taskStatuses` é tabela lookup, então a lista efetiva de estados deve ser consultada no banco/migrations. Ver checkpoint `../sessoes/2026-11-28_sofia-dispatch-recovery-audit-02.md` e SCP OR-20261128-0004.
+
+
+## 19.8 Confirmação do catálogo de status e da exposição do heartbeat (28/11/2026)
+
+Consulta read-only ao Supabase de produção confirmou que `sofia.taskStatuses` contém somente `STAGED`, `PROGRESS`, `PAUSED`, `DONE` e `FAIL`; `DISPATCHED` não existe. A análise de `trpc.ts`, `context.ts` e `index.ts` confirmou que `agents.heartbeat` é acessível por `publicProcedure` sem sessão na camada da aplicação, recebe apenas o ID e atualiza `lastHeartbeat`. O heartbeat atual pode ser forjado por um chamador que conheça o ID e não pode servir como prova de saúde para recuperação. Ver checkpoint `../sessoes/2026-11-28_sofia-dispatch-recovery-audit-03.md` e SCP OR-20261128-0005.
