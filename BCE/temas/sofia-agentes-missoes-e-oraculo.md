@@ -707,3 +707,8 @@ Consulta read-only ao Supabase de produção confirmou que `sofia.taskStatuses` 
 ## 19.9 Auditoria das interfaces públicas de agentes (28/11/2026)
 
 O router `/api/public` é montado sem autenticação. `publicEndpoints.ts` declara explicitamente que os agentes externos se comunicam sem OAuth e usando apenas `agentId`. Heartbeat aceita ID/status e atualiza timestamp/status; activity e message aceitam IDs e conteúdo; endpoints GET expõem mensagens, agente, tarefas e subtarefas por ID. Não há prova de identidade do agente nem autorização agente–missão visível nos handlers examinados. Portanto, esses endpoints legados não podem ser usados como prova confiável de liveness, aceite ou autoria. Em contraste, `/api/internal/task-dispatch` exige `SOFIA_DISPATCH_SECRET` e comparação de tempo constante. Ver checkpoint `../sessoes/2026-11-28_sofia-dispatch-recovery-audit-04.md` e SCP OR-20261128-0006.
+
+
+## 19.10 Impacto da API pública legada (28/11/2026)
+
+A leitura detalhada confirmou que o heartbeat público também permite alterar o status do agente para `online`, `offline`, `idle` ou `paused`; a API de mensagens permite registrar conteúdo como se fosse enviado pelo `agentId` informado sem validar vínculo agente–missão; activity também aceita IDs sem prova de identidade; e GET de tarefas/mensagens/subtarefas expõe dados por identificadores. Isso cria risco de spoofing operacional, alteração indevida de disponibilidade, corrupção da trilha de auditoria e leitura indevida de dados. Como controle positivo, `GET /api/public/agent/:agentId` usa `toPublicAgent`, que remove `manusPassword` e `manusToken`; preservar essa sanitização. Ver checkpoint `../sessoes/2026-11-28_sofia-dispatch-recovery-audit-05.md` e SCP OR-20261128-0007.
