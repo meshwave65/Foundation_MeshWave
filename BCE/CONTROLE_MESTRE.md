@@ -486,3 +486,13 @@ Critérios: registrar a referência exatamente sem reproduzir credenciais ou dad
 - Operational Report: `SofiaControlPanel/governance/operational_reports/OR-20261128-0011.md`.
 - Estado: proposta técnica, sem alteração de código/migration/banco.
 - Pendências antes de implementar: limiar de inacessibilidade, semântica de Manus `waiting` e consumidores externos de `/api/public/*`.
+
+
+## Continuidade lateral — inventário de consumidores da API pública SCP (2026-11-28)
+
+- Fonte temática canônica: `BCE/temas/sofia-agentes-missoes-e-oraculo.md` §19.15, DOM-06 v0.3.13.
+- Checkpoint: `BCE/sessoes/2026-11-28_sofia-public-api-consumer-audit-01.md`.
+- Evidência: API pública montada em `/api/public`, concebida para agentes externos sem OAuth; buscas SCP/engines não identificaram consumidores internos; logs Render disponíveis sem linhas para os paths, com cobertura/retensão não comprovadas.
+- Estado: consumidores externos DESCONHECIDOS; nenhuma conclusão de ausência de uso.
+- Decisão operacional: preservar as rotas até inventário mais amplo e plano de migração compatível; nenhuma mudança funcional executada.
+- Próximo passo: buscar referências em outros repositórios MeshWave/documentação de clientes e avaliar cobertura de access logs. Esta atualização lateral não altera a fila principal F3.3.
