@@ -453,3 +453,11 @@ Critérios: registrar a referência exatamente sem reproduzir credenciais ou dad
 - Operational Report: `SofiaControlPanel/governance/operational_reports/OR-20261128-0007.md`.
 - Achados: API pública permite heartbeat/status por ID, mensagens com senderId forjado e leitura de tarefas/mensagens/subtarefas; GET de agente sanitiza tokens Manus corretamente. Consumidores atuais ainda não mapeados.
 - Próximo passo: inventariar clients e projetar migração autenticada com autorização por agente/missão e testes IDOR.
+
+
+## Continuidade — elegibilidade versus saúde de conexão (2026-11-28)
+
+- Checkpoint: `BCE/sessoes/2026-11-28_sofia-dispatch-recovery-audit-06.md`.
+- Operational Report: `SofiaControlPanel/governance/operational_reports/OR-20261128-0008.md`.
+- Achado: pool/UI confiam no status online sem heartbeat recente; API pública pode forjar heartbeat/status; erro de criação externa não torna agente indisponível. O cenário relatado é estruturalmente possível.
+- Próximo passo: separar saldo conhecido, saúde verificada, conexão e ocupação/lease na elegibilidade.
