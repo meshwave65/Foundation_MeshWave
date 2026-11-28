@@ -688,3 +688,12 @@ Foram identificadas divergências relevantes no despacho:
 - Heartbeat atual verifica timeout passivo de `lastHeartbeat` e reenvia apenas missões `STAGED` em estados de espera; não reconcilia despacho sem `manusTaskId` parado.
 
 Os achados são estáticos, limitados aos SHAs indicados no checkpoint de auditoria. Não foram alterados código, banco, agentes, credenciais ou missões. Ver checkpoint `../sessoes/2026-11-28_sofia-dispatch-recovery-audit-01.md` e SCP OR-20261128-0003.
+
+
+## 19.7 Auditoria complementar de heartbeat e aceite (28/11/2026)
+
+A rota `agents.heartbeat` no router examinado é `publicProcedure`, recebe somente um ID e atualiza `lastHeartbeat`; não há autenticação/assinatura do agente no handler. A exposição efetiva ainda depende de eventual middleware externo, que não foi verificado. Portanto, o timestamp não deve ser tratado como prova suficiente de saúde até concluir essa verificação.
+
+`checkAgentStatus` usa monitoramento passivo de `lastHeartbeat`, com timeout de cinco minutos apenas quando o timestamp existe; não faz sondagem ativa nem trata `NULL` como timeout. O protocolo `SOFIA_MISSION_UPDATE` é lido das mensagens Manus para persistência de documentos e não constitui callback de aceite.
+
+O schema de `tasks` não declara campos dedicados de lease, tentativa, despacho e aceite (`dispatchedAt`, `acceptedAt`, `dispatchAttempt`, `leaseExpiresAt`); `taskStatuses` é tabela lookup, então a lista efetiva de estados deve ser consultada no banco/migrations. Ver checkpoint `../sessoes/2026-11-28_sofia-dispatch-recovery-audit-02.md` e SCP OR-20261128-0004.
