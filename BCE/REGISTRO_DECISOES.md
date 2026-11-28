@@ -159,3 +159,13 @@ O registro é conceitual; não confirma a implementação do DID único, agrega�
 - **Aplicação:** antes de criar um artefato, pesquisar o índice e o corpus existente; atualizar a fonte canônica quando o assunto já estiver coberto; criar novo DOM somente quando houver escopo coeso e conteúdo próprio. Índice, controle mestre, registro de decisões e checkpoints devem apontar para as fontes canônicas, não reproduzir seu conteúdo.
 - **Histórico:** preservar versões e registros necessários à auditoria; substituir duplicações operacionais por referências sem apagar a proveniência.
 - **Referências normativas:** [BCE/ORIENTACAO_AGENTES.md §7.1](ORIENTACAO_AGENTES.md#71-regra-de-fonte-canonica-e-hipertexto-documental); [template de temas](temas/_TEMPLATE.md#15-relações-com-outros-documentos); [skill de curadoria](../skills/meshwave-bce-curation/SKILL.md).
+
+
+### DEC-BCE-014 — Preservar saldo conhecido e reservar agentes antes do despacho
+
+- **Data:** 2026-11-28
+- **Estado:** ADOTADA — regra operacional; auditoria e implementação integral pendentes.
+- **Decisão:** Se a consulta/atualização de créditos falhar, reutilizar o último saldo conhecido como válido; não apagar o dado nem tornar o agente inelegível apenas pela falha ou idade do snapshot. Antes de enviar uma missão, reservar o agente na lista em memória, removendo-o do pool elegível, persistir seu estado ocupado no banco e só então enviar o input. A missão fica em DISPATCHED até o próprio agente assumir e mudar para PROGRESS. Missões DISPATCHED paradas acionam heartbeat; agente saudável recebe nova tentativa; agente inacessível é marcado FAIL e a missão redistribuída. Uma rotina posterior investiga a causa e encaminha para verificação humana quando não houver diagnóstico/recuperação.
+- **Motivo:** impedir que falha de consulta apague informação válida e impedir despacho concorrente para agente já selecionado; distinguir falha de entrega de falha de execução.
+- **Limites:** não presumir consumo de créditos sem evidência; falha de atualização não equivale a saldo zero. Ausência total de histórico é diferente de falha de refresh. A adoção não declara implementados todos os estados, heartbeat, reenvio, redispatch ou diagnóstico.
+- **Referências:** DOM-06 §19; checkpoint de 2026-11-28; SCP PR #39 e OR-20261128-0002.
