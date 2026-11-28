@@ -461,3 +461,13 @@ Critérios: registrar a referência exatamente sem reproduzir credenciais ou dad
 - Operational Report: `SofiaControlPanel/governance/operational_reports/OR-20261128-0008.md`.
 - Achado: pool/UI confiam no status online sem heartbeat recente; API pública pode forjar heartbeat/status; erro de criação externa não torna agente indisponível. O cenário relatado é estruturalmente possível.
 - Próximo passo: separar saldo conhecido, saúde verificada, conexão e ocupação/lease na elegibilidade.
+
+
+## Continuidade — contrato Manus v2 e aceite do executor (2026-11-28)
+
+- Checkpoint: `BCE/sessoes/2026-11-28_sofia-dispatch-recovery-audit-07.md`.
+- Operational Report: `SofiaControlPanel/governance/operational_reports/OR-20261128-0009.md`.
+- Decisão técnica derivada: `task_id` não é aceite; aguardar `running` confirmado via detail/status_update. `task_created` webhook só confirma criação. Timeout de POST requer reconciliação por marcador único antes de retry; não repetir cegamente.
+- Webhooks Manus exigem RSA-SHA256, timestamp de 5 minutos e deduplicação.
+- Schema atual de agente não tem FAIL; exige migration do enum.
+- Próximo passo: fechar contrato/estados/lease e testes antes de editar o fluxo.
