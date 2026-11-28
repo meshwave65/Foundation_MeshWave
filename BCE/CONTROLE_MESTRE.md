@@ -437,3 +437,11 @@ Critérios: registrar a referência exatamente sem reproduzir credenciais ou dad
 - Operational Report: `SofiaControlPanel/governance/operational_reports/OR-20261128-0005.md`.
 - Produção Supabase: catálogo real sem `DISPATCHED`.
 - Código SCP: heartbeat é `publicProcedure`, sem autenticação de usuário/agente na camada tRPC; atualiza timestamp por ID. Não usar como prova de saúde até substituir por mecanismo autenticado/verificável.
+
+
+## Continuidade — interface pública de agentes (2026-11-28)
+
+- Checkpoint: `BCE/sessoes/2026-11-28_sofia-dispatch-recovery-audit-04.md`.
+- Operational Report: `SofiaControlPanel/governance/operational_reports/OR-20261128-0006.md`.
+- Achado: `/api/public/*` é deliberadamente sem OAuth e usa IDs como identificadores; handlers de heartbeat/status/mensagem não autenticam o agente. Não usar como prova de aceite ou saúde. `/api/internal/task-dispatch` permanece protegido por `SOFIA_DISPATCH_SECRET`.
+- Próximo passo: mapear consumidores da API pública e desenhar autenticação por agente + autorização por missão antes de migração compatível.
