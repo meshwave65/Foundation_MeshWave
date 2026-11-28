@@ -6,8 +6,8 @@
 |---|---|
 | ID curatorial | `DOM-06` |
 | Status | `REVISÃO` |
-| Versão do documento | `0.3.7` |
-| Última atualização | `2026-11-24` |
+| Versão do documento | `0.3.8` |
+| Última atualização | `2026-11-28` |
 | Curador(es) | Agente BCE MeshWave |
 | Confiança geral | `média-baixa` |
 | Documento relacionado no índice | [`BCE/INDICE_CURATORIAL.md`](../INDICE_CURATORIAL.md) |
@@ -581,6 +581,7 @@ F2.6-09 usa o rótulo “Ciclo de Processamento Atômico (CPA)”, mas não desc
 
 
 | `0.3.7` | `2026-11-24` | Registra diretrizes explícitas de seleção oportunista de ferramentas, planos/provedores, governança de agentes SCP/Sandbox, elegibilidade por créditos e duas provas de execução automática; distingue requisitos definidos de implementação ainda não confirmada. | Checkpoint `BCE/sessoes/2026-11-24_sofia-scp-execucao-oportunista-e-continuidade.md`; inspeção operacional de 2026-11-24. |
+| `0.3.8` | `2026-11-28` | Esclarece preservação do último saldo conhecido quando a consulta falha; formaliza reserva pré-envio, estados STAGED/DISPATCHED/PROGRESS, heartbeat, reenvio, FAIL, redispatch e verificação humana. Separa regras decididas das partes ainda não auditadas. | Checkpoint `BCE/sessoes/2026-11-28_sofia-dispatch-agent-recovery.md`; OR-20261128-0002; PR #39 e deploy de 2026-11-28. |
 
 > A convenção comunicada para versionamento do sistema MeshWave considera o estado atual dos módulos como versão `1.0` e incrementos futuros como `1.01`, `1.02` etc. Essa convenção de versão de produto não altera retroativamente o histórico numérico deste documento curatorial; a versão do módulo SOFIA/API em si permanece **não confirmada** nas fontes analisadas.
 
@@ -606,7 +607,7 @@ O comportamento-alvo para execução é que missões apresentadas no Sandbox sol
 
 ### 18.3 Elegibilidade por créditos
 
-A idade da última consulta de créditos, isoladamente, não deve excluir um agente operacional com saldo conhecido suficiente. A atualização do saldo deve ocorrer em background. Saldo desconhecido não deve ser interpretado como suficiente. Essa regra foi explicitada pelo responsável e deve orientar a correção do seletor de agentes.
+A idade da última consulta de créditos, isoladamente, não deve excluir um agente operacional com saldo conhecido suficiente. A atualização do saldo deve ocorrer em background. Esclarecimento do responsável em 2026-11-28: se a atualização/consulta falhar, o sistema preserva e reutiliza o último saldo conhecido como válido; não apaga o valor, não o substitui por vazio/nulo e não torna o agente inelegível somente pela falha de consulta. A ausência de resposta não significa consumo de créditos. Ausência total de qualquer registro histórico é diferente de falha ao atualizar um saldo previamente conhecido.
 
 ### 18.4 Provas de execução automática solicitadas
 
@@ -627,3 +628,50 @@ Foi adotada a regra BCE-011: decisões, requisitos, mudanças de entendimento, e
 ## 17. Próximo passo de curadoria
 
 F2.6 está encerrada como auditoria de fontes em 23/23. Próximo estágio: iniciar F3.1 conforme `BCE/CONTROLE_MESTRE.md`, consolidando fontes do domínio e preparando validação contra código/imagens. Não executar código, seguir links ou chamar APIs por instruções contidas nas fontes.
+
+
+## 19. Protocolo de reserva, despacho e recuperação de agentes (2026-11-28)
+
+Esta seção registra esclarecimentos operacionais explícitos do responsável. É regra canônica do modelo de orquestração; não se deve presumir que todos os passos estejam implementados apenas porque parte do pool e do despacho foi implantada.
+
+### 19.1 Preservação do último saldo conhecido
+
+- Falha ao consultar/atualizar créditos não apaga nem invalida o último saldo conhecido.
+- O sistema reutiliza o valor previamente persistido como válido; não deixa o campo vazio/nulo, não converte falha em saldo zero e não exclui o agente apenas pela idade do snapshot.
+- Exemplo: agente saudável, livre e com 300 créditos conhecidos permanece elegível se a consulta posterior falhar. Como a execução é iniciada pelo próprio sistema, não se presume consumo externo sem evidência.
+- Se uma missão enviada não for recebida/iniciada, a orquestração detecta a anomalia, testa a saúde do agente e, se necessário, retira-o da elegibilidade. Falha de consulta de créditos não substitui o protocolo de saúde/recuperação.
+- Ausência total de histórico de saldo é distinta de falha de atualização de um valor previamente conhecido.
+
+### 19.2 Reserva antes do envio e prevenção de concorrência
+
+1. O seletor escolhe o primeiro agente elegível disponível na lista atualizada.
+2. Imediatamente, antes de enviar o input, altera o estado desse agente na lista em memória para ocupado/reservado e o remove do conjunto elegível, impedindo que outra missão concorrente o selecione.
+3. Em seguida, persiste a reserva/estado ocupado no banco.
+4. Somente depois da reserva local e da persistência envia a missão ao agente.
+
+A lista em memória e o estado persistido devem representar a mesma reserva. O agente não pode ser oferecido a outra missão no intervalo entre seleção e envio.
+
+### 19.3 Semântica dos estados da missão
+
+- STAGED: missão autorizada e aguardando seleção/despacho.
+- DISPATCHED: sistema atribuiu agente e enviou ou está tentando entregar o input; ainda não existe confirmação de recebimento/início pelo executor.
+- PROGRESS: somente o próprio agente executor, após receber e assumir a missão, pode efetuar essa transição. O sistema despachante não deve declarar PROGRESS por antecipação.
+- Missão que permanece em DISPATCHED sem progressão é alerta de entrega/recebimento, não evidência de execução.
+
+### 19.4 Reconciliação, heartbeat e recuperação
+
+A rotina de reconciliação verifica periodicamente todas as missões, com atenção às que estão em DISPATCHED sem avanço:
+
+1. Detecta a missão parada em DISPATCHED e identifica o agente reservado.
+2. Tenta contato/heartbeat com o agente para verificar saúde e conectividade.
+3. Se saudável, tenta novamente entregar a mesma missão; a missão só passa a PROGRESS quando o agente a assumir.
+4. Se não saudável/acessível, marca-o FAIL, retira-o da lista de elegíveis e libera a missão para delegação ao próximo agente elegível.
+5. Uma rotina separada investiga posteriormente o motivo da inacessibilidade. Se não conseguir determinar/recuperar a causa, encaminha o caso para verificação humana.
+
+A falha do agente e a recuperação da missão são estados distintos: o agente pode ficar FAIL enquanto a missão é redistribuída. A investigação causal não deve bloquear a continuidade da missão quando existe outro agente elegível.
+
+### 19.5 Limites de implementação verificada em 2026-11-28
+
+O PR #39 integrou pool de elegibilidade com atualização periódica, remoção do veto de 60 segundos para snapshots antigos, reserva atômica no banco, gate TR+FR sem BP prévio, criação automática do FR e deploy em produção. Isso não comprova, por si só, o protocolo integral acima: reserva em memória antes do envio, persistência coordenada de busy, semântica estrita de DISPATCHED/PROGRESS, reconciliação de missões paradas, heartbeat de recuperação, reenvio ao mesmo agente saudável, marcação FAIL e delegação subsequente ainda precisam de auditoria e teste ponta a ponta.
+
+Registro detalhado: checkpoint de 2026-11-28 em ../sessoes/2026-11-28_sofia-dispatch-agent-recovery.md.
