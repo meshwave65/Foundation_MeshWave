@@ -414,3 +414,10 @@ Critérios: registrar a referência exatamente sem reproduzir credenciais ou dad
 - **Escopo:** preservar último saldo conhecido quando refresh falha; reservar agente em memória antes de persistir ocupado e enviar; manter missão DISPATCHED até o próprio agente assumir PROGRESS; reconciliar missões paradas por heartbeat; reenviar ao agente saudável ou marcar agente inacessível FAIL e redistribuir; investigar causa separadamente e encaminhar à verificação humana quando necessário.
 - **Implementação:** PR #39 (fbccbe4) integrado e deploy LIVE. Pool periódico e remoção do veto de 60 segundos para snapshots conhecidos estão no código; protocolo integral de reserva pré-envio, DISPATCHED/PROGRESS, heartbeat, reenvio, FAIL e redispatch ainda precisa de auditoria e teste. Não reprocessar missões #46 ou #63 como validação implícita.
 - **Continuidade:** atualização lateral; não altera fila principal F3.3-COORD-008 nem locks de curadoria.
+
+## Continuidade — auditoria estática do despacho SCP (2026-11-28)
+
+- Checkpoint: `BCE/sessoes/2026-11-28_sofia-dispatch-recovery-audit-01.md`.
+- Operational Report: `SofiaControlPanel/governance/operational_reports/OR-20261128-0003.md`.
+- Evidência: preservação do saldo conhecido confirmada no código; divergências estáticas no ciclo de reserva, `DISPATCHED`/`PROGRESS`, tratamento de erro externo e reconciliação heartbeat. Nenhum teste real/dispatch foi realizado.
+- Próximo passo: auditar schema, rotas/callbacks e todos os escritores de status; depois definir patch mínimo e testes de concorrência/recuperação.
