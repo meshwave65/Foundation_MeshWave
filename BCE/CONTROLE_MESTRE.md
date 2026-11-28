@@ -429,3 +429,11 @@ Critérios: registrar a referência exatamente sem reproduzir credenciais ou dad
 - Operational Report: `SofiaControlPanel/governance/operational_reports/OR-20261128-0004.md`.
 - Achados: rota heartbeat pública no router sem autenticação de agente visível; monitoramento passivo; atualização documental Manus não é aceite; schema sem lease/ack/tentativas dedicados. Confirmar middleware externo antes de classificar exposição como explorável.
 - Próximo passo: verificar autenticação global/middleware e mecanismo de aceite real do executor antes de propor alteração.
+
+
+## Continuidade — catálogo de status e autenticação do heartbeat (2026-11-28)
+
+- Checkpoint: `BCE/sessoes/2026-11-28_sofia-dispatch-recovery-audit-03.md`.
+- Operational Report: `SofiaControlPanel/governance/operational_reports/OR-20261128-0005.md`.
+- Produção Supabase: catálogo real sem `DISPATCHED`.
+- Código SCP: heartbeat é `publicProcedure`, sem autenticação de usuário/agente na camada tRPC; atualiza timestamp por ID. Não usar como prova de saúde até substituir por mecanismo autenticado/verificável.
