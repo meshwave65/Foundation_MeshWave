@@ -6,7 +6,7 @@
 |---|---|
 | ID curatorial | `DOM-06` |
 | Status | `REVISÃO` |
-| Versão do documento | `0.3.13` |
+| Versão do documento | `0.3.14` |
 | Última atualização | `2026-11-28` |
 | Curador(es) | Agente BCE MeshWave |
 | Confiança geral | `média-baixa` |
