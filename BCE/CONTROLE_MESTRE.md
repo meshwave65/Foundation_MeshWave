@@ -526,7 +526,7 @@ Critérios: registrar a referência exatamente sem reproduzir credenciais ou dad
 - **Decisão:** `BCE/REGISTRO_DECISOES.md`, DEC-BCE-015 — adotada como definição conceitual/requisitos; implementação e validação técnica pendentes.
 - **Índice:** registro lateral em `BCE/INDICE_CURATORIAL.md`.
 - **Checkpoint:** `BCE/sessoes/2026-11-29_workspace-operacional-federado-scp.md`.
-- **Commits desta unidade:** checkpoint `de7152d`; DOM-06 conteúdo `11457ca` e metadados `b97fcf0`; DOM-07 conteúdo `0a42c57` e metadados `61200f1`; decisão `05ccdc4`; índice `f447569`.
+- **Commits desta unidade:** checkpoint inicial `de7152d` e fechamento `9c4e853`; DOM-06 conteúdo `11457ca` e metadados `b97fcf0`; DOM-07 conteúdo `0a42c57` e versão `487b7fa`; decisão `05ccdc4`; índice `f447569`.
 - **Classificação:** arquitetura conceitual; não confirma implementação de Workspace Manager, Resource Registry, Credential Manager, adaptadores, schemas ou montagem pós-login.
 - **Fila principal:** F3.3 permanece bloqueada em `MISSION_0011/F3.3-COORD-008`, aguardando seleção/aprovação formal de um único caminho físico. Nenhuma fonte bruta foi aberta e nenhum lock foi criado.
-- **Próximo passo desta atualização lateral:** verificar por read-back DOM-06, DOM-07, decisão, índice e checkpoint; depois registrar os hashes finais. Não avançar a fila F3.3 sem a seleção formal do caminho único.
+- **Verificação desta atualização lateral:** read-back confirmou DOM-06 v0.3.16, DOM-07 v0.2.1, DEC-BCE-015, índice, controle e checkpoint; hashes finais constam no checkpoint. Atualização lateral concluída. Não avançar a fila F3.3 sem a seleção formal do caminho único.
