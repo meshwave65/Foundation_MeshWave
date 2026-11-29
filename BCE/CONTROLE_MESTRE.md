@@ -553,3 +553,12 @@ Critérios: registrar a referência exatamente sem reproduzir credenciais ou dad
 - **Classificação e limites:** proposta conceitual em discussão, sem aprovação de implementação. Modularização lógica não determina microsserviços, processos ou deployments independentes. Contratos, fronteiras finais e nomes permanecem em aberto.
 - **Persistência e impactos:** DOM-06 atualizado como fonte canônica; DOM-02 atualizado somente com referência cruzada; índice e checkpoint atualizados. DOM-15 não foi alterado porque nenhum contrato de interface foi definido nesta conversa.
 - **Execução:** nenhuma alteração em código, repositórios de produto, banco, configuração, infraestrutura ou deploy. A tarefa prioritária SCP 64 permanece inalterada; após este registro lateral, retomar a investigação read-only do fluxo efetivo de upload do SWE e da credencial utilizada.
+
+## Diretriz transversal — estrutura dos DOMs em duas partes (2026-11-29)
+
+- **Definição metodológica:** [ORIENTACAO_AGENTES.md §7.2](ORIENTACAO_AGENTES.md#72-modelo-obrigatorio-em-duas-partes-para-os-doms).
+- **Template atualizado:** [temas/_TEMPLATE.md](temas/_TEMPLATE.md).
+- **Aplicação inicial:** DOM-06, com Parte I — realidade constatada (AS-IS) e Parte II — visões, propostas e evolução (TO-BE).
+- **Princípio:** cada DOM apresenta o conhecimento integral do tema; separa realidade comprovada de visões/propostas, preserva propostas conflitantes e não cria consenso artificial. Decisões conceituais não equivalem a implementação.
+- **Checkpoint:** [2026-11-29 — modelo de DOM em duas partes](sessoes/2026-11-29_modelo-dom-duas-partes.md).
+- **Estado:** orientação e template publicados; os demais DOMs deverão adotar a estrutura gradualmente em revisões futuras, sem reescrita em massa nem descarte de histórico.
