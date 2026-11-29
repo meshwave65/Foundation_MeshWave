@@ -6,7 +6,7 @@
 |---|---|
 | ID curatorial | `DOM-06` |
 | Status | `REVISÃO` |
-| Versão do documento | `0.3.17` |
+| Versão do documento | `0.3.18` |
 | Última atualização | `2026-11-29` |
 | Curador(es) | Agente BCE MeshWave |
 | Confiança geral | `média-baixa` |
@@ -587,6 +587,8 @@ F2.6-09 usa o rótulo “Ciclo de Processamento Atômico (CPA)”, mas não desc
 | `0.3.11` | `2026-11-28` | Descobre `webhook.create` e `webhook.list` em Manus v2; registro de callback pode ser automatizado por API key, recuperando task_id após resposta perdida, sem substituir confirmação `running`. | Checkpoint `BCE/sessoes/2026-11-28_sofia-dispatch-recovery-audit-08.md`; SCP OR-20261128-0010; documentação oficial Manus v2. |
 | `0.3.12` | `2026-11-28` | Consolida proposta técnica incremental para reserva local/DB, status DISPATCHED, agente busy/fail, aceite Manus running, reconciliação de timeout, retry/redispatch, testes e pendências de compatibilidade da API pública. | Checkpoint `BCE/sessoes/2026-11-28_sofia-dispatch-recovery-design-01.md`; SCP OR-20261128-0011; DEC-BCE-014 e auditorias 01–08. |
 
+| `0.3.18` | `2026-11-29` | Registra a proposta conceitual de modularização lógica interna da SOFIA: SCP como core de controle/orquestração, execução fatorável em módulo especializado provisoriamente chamado SExc e possibilidade de outros módulos coesos; separa modularização lógica de microsserviços/deployments e mantém nomes, contratos e implementação em aberto. | Checkpoint `BCE/sessoes/2026-11-29_sofia-modularizacao-logica.md`; conversa com o responsável em 2026-11-29. |
+
 > A convenção comunicada para versionamento do sistema MeshWave considera o estado atual dos módulos como versão `1.0` e incrementos futuros como `1.01`, `1.02` etc. Essa convenção de versão de produto não altera retroativamente o histórico numérico deste documento curatorial; a versão do módulo SOFIA/API em si permanece **não confirmada** nas fontes analisadas.
 
 
@@ -927,3 +929,43 @@ Decisão operacional adotada pelo responsável em 2026-11-29. A regra substitui,
 - [DEC-BCE-016 — Fluxo direto na main para evolução do SCP](../REGISTRO_DECISOES.md#dec-bce-016--fluxo-direto-na-main-para-evolucao-do-scp).
 - [Protocolo de recontextualização e continuidade](../../PROTOCOLO_RECONTEXTUALIZACAO.md).
 - [Checkpoint 2026-11-29 — fluxo direto na main](../sessoes/2026-11-29_scp-fluxo-direto-main.md).
+
+
+## 19.19 Modularização lógica interna da SOFIA (2026-11-29)
+
+### Contexto e objetivo
+
+Em conversa de 2026-11-29, o responsável esclareceu que SWE e SCP não são sistemas ou produtos independentes: são componentes do mesmo SOFIA. A discussão trata da organização interna desse sistema, não de autorização para refatorar ou alterar o código atual.
+
+A direção conceitual é buscar **máxima modularização lógica**, com responsabilidades coesas, interfaces e contratos explícitos, baixo acoplamento, possibilidade de evolução isolada e menor risco de que mudanças em um componente afetem indevidamente os demais.
+
+### Papéis e decomposição em discussão
+
+- **SCP:** core operacional, controlador e orquestrador do SOFIA. Não deve ser definido como executor das missões.
+- **Execução:** responsabilidades de execução atualmente acopladas ao SCP devem ser consideradas para decomposição em componente especializado.
+- **SExc (nome provisório):** proposta de módulo Executor, responsável por compor/agregar agentes e executar missões. A sigla, a fronteira funcional e o contrato não estão aprovados.
+- **Autenticação:** foi citada como exemplo de responsabilidade que poderá justificar módulo especializado próprio. SAuth foi apenas um nome ilustrativo, não aprovado.
+- **SWE e SCP:** permanecem componentes do mesmo sistema SOFIA, com responsabilidades distintas; não devem ser descritos como produtos/sistemas independentes por causa da separação modular.
+
+A decomposição poderá incluir outros módulos especializados quando a coesão e a autonomia de responsabilidade justificarem sua existência. A lista final de módulos não foi definida.
+
+### Modularização lógica não determina topologia de implantação
+
+A separação em módulos não implica automaticamente microsserviços, processos separados, runtimes independentes, repositórios distintos ou deployments autônomos. É possível manter fronteiras lógicas e contratos explícitos dentro de um mesmo processo ou deployment. A decisão física deve ser posterior e fundamentada em requisitos de escala, isolamento, disponibilidade, segurança, latência e operação.
+
+### Classificação e limites
+
+**Classificação: proposta conceitual em discussão, registrada a partir de formulações do responsável; não é decisão de implementação.**
+
+- Os nomes SExc, SAuth e outras siglas eventualmente citadas são provisórios ou ilustrativos.
+- Não foram definidos contratos, APIs, eventos, schemas, dependências, fronteiras finais ou topologia de implantação.
+- Não há confirmação de que essa decomposição já esteja refletida no código ou na produção.
+- Evidências históricas de papéis como Genesis, RH, Gestor, Especialista, Worker e AgentExecutor podem subsidiar análise futura, mas não comprovam a arquitetura atualmente implementada.
+- Nenhuma refatoração, extração de módulo, criação de serviço, alteração de repositório ou deploy foi autorizada por esta discussão.
+
+### Relações documentais
+
+- [DOM-02 — Arquitetura geral e implantação](arquitetura-geral-e-implantacao.md): referência à decomposição lógica interna do SOFIA no contexto da arquitetura geral.
+- [DOM-15 — APIs, integrações e protocolos](apis-integracoes-e-protocolos.md): contratos entre módulos deverão ser registrados aqui quando forem efetivamente especificados; esta conversa ainda não os define.
+- [Checkpoint — modularização lógica interna da SOFIA](../sessoes/2026-11-29_sofia-modularizacao-logica.md): proveniência, classificação, limites e impactos desta atualização.
+
