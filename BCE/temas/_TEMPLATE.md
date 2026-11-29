@@ -14,7 +14,7 @@
 | Confiança geral | `baixa / média / alta` |
 | Documento relacionado no índice | `[link relativo]` |
 
-## 1. Resumo executivo
+## PARTE I — REALIDADE CONSTATADA (AS-IS)\n\nEsta parte descreve exclusivamente o que existe ou existiu de forma verificável: implementação, configuração, protótipo, testes, operação e limitações. Toda afirmação relevante deve indicar data, ambiente, versão/commit e evidência, além do grau de confirmação. Não preencher lacunas com a arquitetura desejada.\n\n## 1. Resumo executivo
 
 Descrever o que é o tema, por que ele importa e qual é o estado atual conhecido. Separar claramente fatos observados de propostas ou hipóteses.
 
