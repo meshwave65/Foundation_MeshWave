@@ -506,3 +506,14 @@ Critérios: registrar a referência exatamente sem reproduzir credenciais ou dad
 - Proposta: SCP associa previamente task_id a agente/usuário/missão/conta Manus, valida webhook, deduplica evento, recupera anexos e grava no Storage privado do usuário.
 - Limites: assinatura autentica webhook Manus, não chamadas arbitrárias do agente; endpoint de upload progressivo, mecanismo de callback por arquivo e integração de Storage existente no SCP ainda não foram confirmados.
 - Próximo passo: inspecionar código SCP e SWE para localizar consulta de anexos e upload já existente; depois testar geração, download via API, gravação privada e integridade. Nenhuma configuração, código, credencial, Storage ou missão foi alterada. Fila principal F3.3 permanece intacta.
+
+
+## Continuidade lateral — implementação de persistência de artefatos Manus (29/11/2026 UTC)
+
+- Fonte temática canônica: `BCE/temas/sofia-agentes-missoes-e-oraculo.md` §19.16, DOM-06 v0.3.15.
+- Checkpoint: `BCE/sessoes/2026-11-28_sofia-manus-artifact-persistence-implementation-01.md`.
+- SCP implementa recuperação de `assistant_message.attachments[]` via `task.listMessages` e gravação no bucket privado `sofia-controlpanel-artifacts`, path `users/{ownerId}/tasks/{taskId}/artifacts/`.
+- O agente não recebe credencial SCP nem escolhe bucket/diretório. SCP deriva proprietário/agente/tarefa do registro local, baixa URL Manus temporária, calcula SHA-256, deduplica por UIDs e oferece download por URL assinada.
+- Bucket verificado privado, MIME sem restrição, limite 20 MB. Nenhum objeto de artefato foi criado ainda; missão 63 não foi usada como teste e missão 64 não foi despachada.
+- Código: commits `19faae0`, `8202a7a`; workflow GitHub ajustado no commit `d0f9fb3` para pushes diretos na main. Deploy Render do commit `8202a7a` chegou a live; teste ponta a ponta e confirmação dos testes GitHub ainda pendentes.
+- Próximo passo: após TR correto e validado da missão 64, executar teste controlado e verificar objeto, tamanho, hash e download privado. Fila principal F3.3 preservada.
