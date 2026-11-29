@@ -104,9 +104,24 @@ Reconstruir a trajetória do tema em ordem temporal ou por versões:
 
 Para cada decisão, registrar o problema, alternativas, escolha, justificativa, consequências e evidências. Referenciar `BCE/REGISTRO_DECISOES.md` quando houver um ID.
 
-## 11. Alternativas, descartes e ideias não adotadas
+## 11. Propostas abandonadas, alternativas descartadas e caminhos sem saída
 
-Não remover ideias descartadas. Registrar o que foi considerado, por que não foi escolhido, em que condições poderia voltar a ser útil e qual fonte documenta o descarte.
+Esta seção é obrigatória, mesmo quando o inventário ainda estiver pendente. Seu objetivo é preservar conhecimento negativo e evitar repetir caminhos já percorridos. Não presumir que uma proposta abandonada seja inválida para sempre.
+
+| ID | Proposta/caminho e formulação original | Origem/data/contexto | Classificação/estado | O que foi efetivamente tentado | Resultado e evidências | Motivo do encerramento | Aprendizados/limitações | Condições para reconsiderar | Sucessora/substituta |
+|---|---|---|---|---|---|---|---|---|---|
+| [AB-XX] | [descrição fiel] | [fonte, autoria, data e problema] | [não adotada/rejeitada/abandonada/experimento inconclusivo/substituída] | [ações comprovadas] | [resultado, fonte e limites] | [motivo comprovado ou desconhecido] | [o que aprendemos] | [o que precisaria mudar] | [ID/link ou nenhum] |
+
+Regras de preenchimento:
+
+- Diferenciar proposta nunca adotada, alternativa rejeitada antes da execução, caminho abandonado após início, experimento inconclusivo e solução substituída.
+- Preservar a formulação original, o contexto histórico e a proveniência. Registrar separadamente fatos, relatos, inferências e motivos ainda desconhecidos.
+- Descrever o percurso real e as evidências: código, commits, configurações, testes, logs, custos e resultados, quando disponíveis. Não transformar tentativa narrada em execução comprovada.
+- Explicar por que o caminho foi encerrado e quais condições/pressupostos falharam. Se a razão não estiver documentada, escrever explicitamente “motivo desconhecido/não confirmado”.
+- Registrar o aprendizado reutilizável e o risco de repetir o mesmo beco sem saída.
+- Indicar se, e sob quais mudanças verificáveis, o caminho poderia ser reconsiderado. A classificação “abandonada” não significa proibição eterna.
+- Vincular decisões, propostas sucessoras e DOMs relacionados sem duplicar o conteúdo canônico.
+- Se nenhum caso tiver sido identificado, registrar o limite da auditoria e declarar “inventário pendente” ou “nenhum caso identificado na cobertura realizada”; não declarar inexistência histórica sem cobertura suficiente.
 
 ## 12. Otimizações, correções e melhorias
 
