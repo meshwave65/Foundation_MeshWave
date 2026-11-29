@@ -257,3 +257,12 @@ Estes documentos são materiais de projeto para preparação e diálogo; não s�
 - DOM-06 recebeu os marcadores iniciais de [Parte I — realidade constatada (AS-IS)](temas/sofia-agentes-missoes-e-oraculo.md#parte-i--realidade-constatada-as-is) e [Parte II — visões, propostas e evolução (TO-BE)](temas/sofia-agentes-missoes-e-oraculo.md#parte-ii--visoes-propostas-e-evolucao-to-be).
 - Checkpoint: [2026-11-29 — modelo de DOM em duas partes](sessoes/2026-11-29_modelo-dom-duas-partes.md).
 - Estado: orientação/template atualizados; aplicação aos demais DOMs será gradual, sem reescrita em massa, preservando conflitos e proveniência.
+
+
+## Diretriz transversal — memória institucional de propostas abandonadas (2026-11-29)
+
+- A orientação obrigatória está em [ORIENTACAO_AGENTES.md §7.2 — Registro obrigatório de propostas abandonadas e caminhos sem saída](ORIENTACAO_AGENTES.md#registro-obrigatorio-de-propostas-abandonadas-e-caminhos-sem-saida).
+- O [_TEMPLATE.md §11](temas/_TEMPLATE.md#11-propostas-abandonadas-alternativas-descartadas-e-caminhos-sem-saida) define o registro estruturado para cada DOM.
+- O [DOM-06 §19.20](temas/sofia-agentes-missoes-e-oraculo.md#1920-propostas-abandonadas-e-caminhos-sem-saida--inventario-pendente) contém a primeira aplicação, com inventário explicitamente pendente de auditoria histórica.
+- Princípio: preservar formulação, contexto, percurso comprovado, motivo do encerramento, aprendizados e condições de reconsideração. Não inventar motivos nem tratar abandono como invalidação eterna.
+- Checkpoint: [2026-11-29 — memória institucional de caminhos abandonados](sessoes/2026-11-29_memoria-institucional-caminhos-abandonados.md).
