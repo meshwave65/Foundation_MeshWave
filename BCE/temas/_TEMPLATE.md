@@ -14,7 +14,11 @@
 | Confiança geral | `baixa / média / alta` |
 | Documento relacionado no índice | `[link relativo]` |
 
-## PARTE I — REALIDADE CONSTATADA (AS-IS)\n\nEsta parte descreve exclusivamente o que existe ou existiu de forma verificável: implementação, configuração, protótipo, testes, operação e limitações. Toda afirmação relevante deve indicar data, ambiente, versão/commit e evidência, além do grau de confirmação. Não preencher lacunas com a arquitetura desejada.\n\n## 1. Resumo executivo
+## PARTE I — REALIDADE CONSTATADA (AS-IS)
+
+Esta parte descreve exclusivamente o que existe ou existiu de forma verificável: implementação, configuração, protótipo, testes, operação e limitações. Toda afirmação relevante deve indicar data, ambiente, versão/commit e evidência, além do grau de confirmação. Não preencher lacunas com a arquitetura desejada.
+
+## 1. Resumo executivo
 
 Descrever o que é o tema, por que ele importa e qual é o estado atual conhecido. Separar claramente fatos observados de propostas ou hipóteses.
 
@@ -48,9 +52,21 @@ Usar marcadores de evidência:
 - **Hipótese:** ideia ou possibilidade ainda não validada.
 - **Contraditório:** as fontes não permitem uma conclusão única.
 
+## PARTE II — VISÕES, PROPOSTAS E EVOLUÇÃO (TO-BE)
+
+Esta parte reúne as visões sobre a estrutura atual e futura do tema: propostas, hipóteses, alternativas, decisões conceituais e arquiteturas desejadas. Não apagar nem fundir visões conflitantes. Cada visão deve manter autoria/proveniência, data, classificação, pressupostos, relação com a realidade constatada, impactos e estado (em discussão, aceita conceitualmente, aprovada, rejeitada, suspensa ou superada). Uma visão aprovada conceitualmente não é, por si só, implementação.
+
 ## 5. Arquitetura e modelo conceitual
 
-Descrever componentes, relações, fluxos, estados e limites. Incluir Mermaid/D2 ou referência aos diagramas quando isso melhorar a compreensão.
+Separar explicitamente: (a) arquitetura observada/confirmada, referenciando a Parte I; (b) cada visão/proposta de arquitetura, identificada individualmente; e (c) divergências entre elas. Descrever componentes, relações, fluxos, estados e limites. Incluir Mermaid/D2 ou referência aos diagramas quando isso melhorar a compreensão.
+
+### 5.1 Registro de visões e propostas
+
+| ID | Visão/proposta | Origem e data | Classificação/estado | Pressupostos | Relação com o AS-IS | Conflitos/impactos |
+|---|---|---|---|---|---|---|
+| `[V-XX]` | `[formulação sem apagar alternativas]` | `[fonte/proveniência]` | `[hipótese/proposta/decisão; estado]` | `[pressupostos]` | `[diferença para o implementado]` | `[IDs relacionados]` |
+
+Visões incompatíveis devem permanecer identificáveis em paralelo até haver decisão explícita de resolução. Registrar convergências sem apagar diferenças residuais.
 
 ## 6. Fluxos e casos de uso
 
