@@ -7,7 +7,7 @@
 | Campo | Valor |
 |---|---|
 | Status global | `EM_ANDAMENTO — FASE 3: Curadoria profunda` |
-| Última atualização | 2026-11-27 — atualização lateral DOM-24 sobre cooperativa de capacidade computacional, contribuição voluntária de agentes e natureza interna da UMS; fila principal F3.3 preservada, ainda bloqueada aguardando caminho físico único. |
+| Última atualização | 2026-11-29 — atualização lateral do Workspace Operacional Federado do SCP registrada em DOM-06 §19.17, DOM-07 §13, DEC-BCE-015 e checkpoint próprio; fila principal F3.3 preservada, ainda bloqueada aguardando caminho físico único. |
 | Atualização lateral 2026-11-08 | DOM-23 — módulo conceitual de aferição opcional de serviços, qualidade e privacidade por adesão documentado e indexado; integração ao roadmap e PoUW/UMS; nenhuma fonte bruta aberta e fila F3.3 preservada. Checkpoint `BCE/sessoes/2026-11-08_dom23-afericao-servicos.md`. |
 | Publicação de F2.6-07 | Os cinco commits da unidade (`c55e31d`, `b3c8864`, `8870caa`, `290895f`, `629125a`) foram publicados em `main`; a correção factual posterior foi registrada em `f8649ba`. |
 | Publicação de F2.6-08 | DOM-06 `74eba5f`; índice `14e2768` (cobertura) e `aec133d` (linha principal DOM-06); checkpoint de fechamento `6f99eaa`, todos publicados em `main`. |
@@ -517,3 +517,16 @@ Critérios: registrar a referência exatamente sem reproduzir credenciais ou dad
 - Bucket verificado privado, MIME sem restrição, limite 20 MB. Nenhum objeto de artefato foi criado ainda; missão 63 não foi usada como teste e missão 64 não foi despachada.
 - Código: commits `19faae0`, `8202a7a`; workflow GitHub ajustado no commit `d0f9fb3` para pushes diretos na main. Deploy Render do commit `8202a7a` chegou a live; teste ponta a ponta e confirmação dos testes GitHub ainda pendentes.
 - Próximo passo: após TR correto e validado da missão 64, executar teste controlado e verificar objeto, tamanho, hash e download privado. Fila principal F3.3 preservada.
+
+
+## Registro lateral — Workspace Operacional Federado do SCP (2026-11-29)
+
+- **Fonte canônica:** `BCE/temas/sofia-agentes-missoes-e-oraculo.md`, DOM-06 v0.3.16, §19.17.
+- **Fronteira de conhecimento:** `BCE/temas/persistencia-memoria-e-base-vetorial.md`, DOM-07, §13.
+- **Decisão:** `BCE/REGISTRO_DECISOES.md`, DEC-BCE-015 — adotada como definição conceitual/requisitos; implementação e validação técnica pendentes.
+- **Índice:** registro lateral em `BCE/INDICE_CURATORIAL.md`.
+- **Checkpoint:** `BCE/sessoes/2026-11-29_workspace-operacional-federado-scp.md`.
+- **Commits desta unidade:** checkpoint `de7152d`; DOM-06 conteúdo `11457ca` e metadados `b97fcf0`; DOM-07 conteúdo `0a42c57` e metadados `61200f1`; decisão `05ccdc4`; índice `f447569`.
+- **Classificação:** arquitetura conceitual; não confirma implementação de Workspace Manager, Resource Registry, Credential Manager, adaptadores, schemas ou montagem pós-login.
+- **Fila principal:** F3.3 permanece bloqueada em `MISSION_0011/F3.3-COORD-008`, aguardando seleção/aprovação formal de um único caminho físico. Nenhuma fonte bruta foi aberta e nenhum lock foi criado.
+- **Próximo passo desta atualização lateral:** verificar por read-back DOM-06, DOM-07, decisão, índice e checkpoint; depois registrar os hashes finais. Não avançar a fila F3.3 sem a seleção formal do caminho único.
