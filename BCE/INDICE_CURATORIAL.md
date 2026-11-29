@@ -249,3 +249,11 @@ Estes documentos são materiais de projeto para preparação e diálogo; não s�
 - [DOM-02 — Arquitetura geral e implantação](temas/arquitetura-geral-e-implantacao.md) contém a referência cruzada para o contexto arquitetural geral, sem duplicar a definição.
 - Checkpoint: [2026-11-29 — modularização lógica interna da SOFIA](sessoes/2026-11-29_sofia-modularizacao-logica.md).
 - Estado: proposta conceitual em discussão; SExc/SAuth não são nomes aprovados; contratos, fronteiras finais, topologia de implantação e implementação permanecem em aberto. Nenhuma alteração de código ou deploy foi realizada.
+
+## Diretriz transversal — DOMs em duas partes (2026-11-29)
+
+- A orientação metodológica está em [BCE/ORIENTACAO_AGENTES.md §7.2](ORIENTACAO_AGENTES.md#72-modelo-obrigatorio-em-duas-partes-para-os-doms).
+- O template padrão foi atualizado em [BCE/temas/_TEMPLATE.md](temas/_TEMPLATE.md).
+- DOM-06 recebeu os marcadores iniciais de [Parte I — realidade constatada (AS-IS)](temas/sofia-agentes-missoes-e-oraculo.md#parte-i--realidade-constatada-as-is) e [Parte II — visões, propostas e evolução (TO-BE)](temas/sofia-agentes-missoes-e-oraculo.md#parte-ii--visoes-propostas-e-evolucao-to-be).
+- Checkpoint: [2026-11-29 — modelo de DOM em duas partes](sessoes/2026-11-29_modelo-dom-duas-partes.md).
+- Estado: orientação/template atualizados; aplicação aos demais DOMs será gradual, sem reescrita em massa, preservando conflitos e proveniência.
