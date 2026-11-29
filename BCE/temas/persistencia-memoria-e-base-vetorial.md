@@ -6,8 +6,8 @@
 |---|---|
 | ID curatorial | `DOM-07` |
 | Status | `CONCEITO CONSOLIDADO — implementação a verificar` |
-| Versão | `0.1.0` |
-| Atualização | 2026-11-28 |
+| Versão | `0.2.0` |
+| Atualização | 2026-11-29 |
 | Documento relacionado | `BCE/INDICE_CURATORIAL.md` |
 | Relações principais | DOM-01, DOM-02, DOM-06, DOM-14 e DOM-15 |
 
@@ -170,5 +170,22 @@ Este documento registra a definição arquitetural e os requisitos derivados. N�
 
 ## 11. Proveniência desta definição
 
-Definições consolidadas a partir das orientações explícitas do responsável pelo ecossistema em 2026-11-28. O relatório associado é `BCE/sessoes/2026-11-28_definicao-ciclo-conhecimento-swe-scp-bbc-bce.md`; o infográfico de referência é `BCE/artefatos/ciclo-conhecimento-meshwalker.svg`.
+Definições consolidadas a partir das orientações explícitas do responsável pelo ecossistema em 2026-11-28. O relatório associado é `BCE/sessoes/2026-11-28_definicao-ciclo-conhecimento-swe-scp-bbc-bce.md`; o infográfico de referência é `BCE/artefatos/Ciclo de Conhecimento do MeshWalker.png`.
 
+
+
+## 12. Padrão de fidelidade e persistência dos artefatos apresentados
+
+Todo artefato visual ou documental apresentado como resultado na conversa — incluindo imagens geradas, infográficos, diagramas, gráficos, documentos e arquivos de código — deve ser preservado no repositório ou destino canônico do projeto em sua forma efetivamente apresentada.
+
+Regras obrigatórias:
+
+1. **Preservar o original:** persistir os mesmos bytes do arquivo apresentado/entregue. Não substituir silenciosamente a imagem ou o documento original por uma reconstrução, redesenho, exportação simplificada ou versão aproximada.
+2. **Derivados são adicionais:** SVG, PNG, PDF, versões comprimidas, miniaturas ou formatos alternativos podem ser produzidos como derivados, mas devem ser identificados como tais e não podem tomar o lugar do original sem autorização.
+3. **Vínculo documental:** registrar no documento temático e no relatório da atividade o caminho canônico, o nome do arquivo, seu papel (original ou derivado) e a relação com a decisão/conversa que o originou.
+4. **Verificação após gravação:** confirmar que o arquivo existe no destino, pode ser recuperado e corresponde ao artefato apresentado. Sempre que tecnicamente possível, comparar SHA-256 do arquivo de origem com o arquivo recuperado.
+5. **Conclusão condicionada à persistência:** não declarar o trabalho concluído enquanto o artefato não estiver efetivamente persistido e sua recuperação verificada. Se a persistência não for possível, declarar explicitamente a limitação e manter o resultado como pendente.
+6. **Sem substituição silenciosa:** qualquer correção ou evolução posterior deve gerar nova versão identificável, preservando o original e sua proveniência, salvo autorização explícita para substituição.
+7. **Referência única e inequívoca:** atualizar os documentos e índices para apontar ao artefato canônico vigente; retirar referências concorrentes ou marcar claramente versões obsoletas.
+
+Este padrão aplica-se a todos os trabalhos do ecossistema MeshWave/SOFIA, não apenas ao infográfico deste DOM. A apresentação na conversa e a persistência do artefato são partes do mesmo resultado de trabalho.
