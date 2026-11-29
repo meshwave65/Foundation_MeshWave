@@ -207,6 +207,28 @@ Reunir as visões sobre a estrutura atual e futura: objetivos, arquiteturas dese
 8. Evidências, evolução arqueológica, decisões, alternativas, conflitos e lacunas são elementos transversais: devem sustentar ambas as partes e nunca ser usados para apagar a distinção AS-IS/TO-BE.
 9. Usar identificadores estáveis para visões e conflitos quando isso facilitar referências entre seções ou DOMs. Registrar estado como em discussão, aceita conceitualmente, aprovada, rejeitada, suspensa ou superada; não confundir esses estados com maturidade de implementação.
 
+
+### Registro obrigatório de propostas abandonadas e caminhos sem saída
+
+Todo DOM deve conter uma seção própria para propostas abandonadas, alternativas descartadas, experimentos interrompidos e caminhos que não produziram o resultado esperado. Essa seção integra a Parte II — Visões, propostas e evolução (TO-BE), com referências às evidências da Parte I quando houver implementação, teste ou operação envolvidos.
+
+Para cada registro, preservar, quando conhecidos:
+
+1. **ID estável e formulação original:** o que foi proposto, tentado ou considerado, sem reescrever retrospectivamente a ideia para fazê-la parecer mais ou menos razoável.
+2. **Origem e contexto:** fonte, autoria/responsável quando conhecido, data/período, problema que se pretendia resolver e condições existentes naquele momento.
+3. **Classificação e estado:** proposta não adotada, rejeitada, abandonada após início, experimento inconclusivo, caminho tecnicamente inviável nas condições testadas ou solução substituída. Não tratar essas categorias como equivalentes.
+4. **Percurso e evidências:** o que foi efetivamente feito, ambiente/versão, testes, resultados, falhas e limites de cobertura. Uma tentativa narrada não prova execução; código presente não prova funcionamento.
+5. **Motivo do encerramento:** causa técnica, operacional, econômica, estratégica, regulatória, dependência indisponível, resultado insuficiente ou motivo ainda desconhecido. Separar motivo comprovado de interpretação posterior.
+6. **Consequências e aprendizados:** limitações descobertas, custos, riscos, dependências, decisões que decorreram do encerramento e o que não deve ser repetido sem nova justificativa.
+7. **Condições de reconsideração:** fatos novos que poderiam reabrir o caminho, pré-requisitos necessários e razões pelas quais ele permanece fechado no contexto atual.
+8. **Relações:** propostas sucessoras/substitutas, decisões relacionadas, conflitos e DOMs que dependem desse histórico.
+
+Não converter ausência de documentação em prova de que uma proposta nunca existiu. Usar explicitamente “motivo desconhecido”, “resultado não confirmado” ou “histórico ainda não auditado” quando for o caso. Não inventar justificativas nem atribuir fracasso a uma solução sem evidência.
+
+Uma proposta abandonada não deve ser apagada nem reclassificada silenciosamente como rejeitada, superada ou inválida para sempre. Se for retomada, manter o registro histórico e abrir uma nova ocorrência/versão vinculada, explicando o que mudou nas condições. O objetivo é impedir a repetição inadvertida de becos sem saída, não proibir reconsiderações fundamentadas.
+
+A seção deve existir mesmo quando ainda não houver registros curados. Nesse caso, declarar que o inventário está pendente ou que nenhum caso foi identificado na cobertura realizada — nunca afirmar “não existem” sem auditoria suficiente.
+
 ## 7.1 Regra de fonte canônica e hipertexto documental
 
 A BCE e os artefatos MeshWave devem funcionar como um hipertexto de conhecimento, com uma fonte canônica por assunto e referências cruzadas navegáveis, evitando duplicação de conteúdo.
