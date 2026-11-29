@@ -6,7 +6,7 @@
 |---|---|
 | ID curatorial | `DOM-06` |
 | Status | `REVISÃO` |
-| Versão do documento | `0.3.18` |
+| Versão do documento | `0.3.19` |
 | Última atualização | `2026-11-29` |
 | Curador(es) | Agente BCE MeshWave |
 | Confiança geral | `média-baixa` |
@@ -970,6 +970,17 @@ A separação em módulos não implica automaticamente microsserviços, processo
 - Não há confirmação de que essa decomposição já esteja refletida no código ou na produção.
 - Evidências históricas de papéis como Genesis, RH, Gestor, Especialista, Worker e AgentExecutor podem subsidiar análise futura, mas não comprovam a arquitetura atualmente implementada.
 - Nenhuma refatoração, extração de módulo, criação de serviço, alteração de repositório ou deploy foi autorizada por esta discussão.
+
+
+## 19.20 Propostas abandonadas e caminhos sem saída — inventário pendente (2026-11-29)
+
+Esta seção passa a ser parte obrigatória do DOM para preservar o histórico de alternativas não adotadas, tentativas interrompidas, experimentos inconclusivos e soluções substituídas, evitando a repetição inadvertida de caminhos já percorridos.
+
+**Estado do inventário:** ainda não foi realizada uma auditoria histórica específica e completa do corpus do DOM-06 para identificar e classificar todas as propostas abandonadas. Portanto, não se afirma que não existam casos. Os registros existentes nas seções anteriores podem conter tentativas, falhas e alternativas, mas não devem ser automaticamente classificados como abandonados sem verificar o contexto, o resultado e o motivo do encerramento.
+
+Cada caso identificado deverá preservar formulação original, origem/data, contexto, estado, percurso efetivamente comprovado, evidências e limites, motivo do encerramento, aprendizados, condições de reconsideração e eventual solução sucessora. Motivos desconhecidos devem permanecer explicitamente desconhecidos. Uma retomada futura deve criar novo registro vinculado, sem apagar o histórico.
+
+**Próxima ação curatorial:** durante a revisão histórica do DOM-06, identificar candidatos a propostas abandonadas nas fontes e seções existentes; verificar cada candidato antes de classificá-lo e preencher o inventário. Até essa auditoria, o estado permanece INVENTÁRIO PENDENTE.
 
 ### Relações documentais
 
