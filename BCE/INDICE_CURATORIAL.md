@@ -47,8 +47,8 @@ Este índice define a arquitetura documental da Base de Conhecimento Evolutivo. 
 
 | ID | Documento-alvo | Pergunta central | Fontes candidatas observadas | Status |
 |---|---|---|---|---|
-| DOM-06 | `BCE/temas/sofia-agentes-missoes-e-oraculo.md` | O que é SOFIA, como agentes recebem/executam missões e como o conhecimento persiste? | Escopo F2.6: 23 fontes prioritárias de visão SOFIA, agentes, API, missões, oráculo, contexto, reabilitação e onboarding | REVISÃO — v0.3.8; 23/23 fontes F2.6 auditadas; F3.1/L002-05 reaudita F2.6-02. Atualização lateral de 2026-11-28 formaliza preservação do saldo conhecido e protocolo de despacho. Auditoria estática SCP (OR-20261128-0003) confirmou preservação do saldo, mas identificou divergências no status PROGRESS prematuro, ordem da reserva local, ausência de recuperação de dispatch_failed e monitoramento de DISPATCHED. Ver DOM-06 §19.6–19.11 e checkpoints de auditoria. |
-| DOM-07 | `BCE/temas/persistencia-memoria-e-base-vetorial.md` | Como se separam ingestão externa transitória, BBC interna preservada e BCE individual por MeshWalker? | Definições do responsável em 2026-11-28; relatório `BCE/sessoes/2026-11-28_definicao-ciclo-conhecimento-swe-scp-bbc-bce.md`; infográfico original `BCE/artefatos/Ciclo de Conhecimento do MeshWalker.png` | CONCEITO CONSOLIDADO — v0.1.0; requisitos definidos, implementação de SWE/SCP/Curador ainda a verificar |
+| DOM-06 | `BCE/temas/sofia-agentes-missoes-e-oraculo.md` | O que é SOFIA, como agentes recebem/executam missões e como o conhecimento persiste? | Escopo F2.6: 23 fontes prioritárias de visão SOFIA, agentes, API, missões, oráculo, contexto, reabilitação e onboarding | REVISÃO — v0.3.16; 23/23 fontes F2.6 auditadas. Atualizações laterais incluem despacho, persistência de artefatos Manus e, em 2026-11-29, definição conceitual do Workspace Operacional Federado (§19.17); implementação do workspace não confirmada. |
+| DOM-07 | `BCE/temas/persistencia-memoria-e-base-vetorial.md` | Como se separam ingestão externa transitória, BBC interna preservada e BCE individual por MeshWalker? | Definições do responsável em 2026-11-28; relatório e infográfico do ciclo de conhecimento; referência ao Workspace Operacional Federado em §13 | CONCEITO CONSOLIDADO — v0.2.1; fronteira com Workspace Operacional registrada; implementação de SWE/SCP/Curador ainda a verificar |
 | DOM-08 | `BCE/temas/aplicacao-appmeshwave-e-interfaces.md` | Quais são as funcionalidades, telas, fluxos e decisões de UX do aplicativo/site? | “AppMeshWave Funcionalidades”, protótipos Android, site colaborativo, mockups e imagens | PENDENTE |
 | DOM-09 | `BCE/temas/simuladores-e-visualizacoes.md` | Quais simuladores existem, que modelos executam e como os resultados são visualizados? | “Criar site com simulador”, “Como criar um simulador gráfico”, inconsistências entre simulador e código, gráficos não exibidos | PENDENTE |
 | DOM-10 | `BCE/temas/android-dispositivos-e-compatibilidade.md` | Como Android, dispositivos obsoletos, Bluetooth e versões de bibliotecas entram no sistema? | erros de build Android, dispositivos antigos, compatibilidade de bibliotecas/APIs | PENDENTE |
@@ -228,3 +228,12 @@ Estes documentos são materiais de projeto para preparação e diálogo; não s�
 - `BCE/artefatos/Ciclo de Conhecimento do MeshWalker.png` — infográfico PNG original apresentado na conversa; referência canônica.
 - Padrão documental: artefatos apresentados na conversa devem ser persistidos em sua forma original, vinculados aos documentos de referência e verificados após gravação; derivados não substituem silenciosamente o original. Regra formalizada no DOM-07 §12.
 - Estado: definições conceituais consolidadas; implementação, schemas, buckets, triggers e políticas ainda exigem auditoria técnica. Não declara conformidade de produção.
+
+
+## Registro lateral — Workspace Operacional Federado do SCP (2026-11-29)
+
+- [DOM-06 §19.17](temas/sofia-agentes-missoes-e-oraculo.md#1917-workspace-operacional-federado-do-scp) é a fonte canônica da arquitetura conceitual, componentes, montagem pós-login, recursos e segurança do Workspace Operacional Federado.
+- [DOM-07 §13](temas/persistencia-memoria-e-base-vetorial.md#13-fronteira-com-o-workspace-operacional-federado-do-scp) registra somente a fronteira entre Workspace, BBC interna e BCE individual.
+- [DEC-BCE-015](REGISTRO_DECISOES.md#dec-bce-015--workspace-operacional-federado-por-meshwalker-no-scp) registra a decisão conceitual e seus limites.
+- Checkpoint: [2026-11-29 — Workspace Operacional Federado do SCP](sessoes/2026-11-29_workspace-operacional-federado-scp.md).
+- Estado: definição conceitual persistida; implementação, schemas, adaptadores e validação técnica pendentes. A fila principal F3.3 não foi alterada.
