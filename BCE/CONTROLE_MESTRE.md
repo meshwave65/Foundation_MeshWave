@@ -543,3 +543,13 @@ Critérios: registrar a referência exatamente sem reproduzir credenciais ou dad
 - **PR #48:** fechado sem merge. A branch temporária permanece no GitHub porque a integração disponível não oferece exclusão de branch; commits foram aplicados diretamente na main.
 - **Checkpoint atualizado:** [2026-11-29 — fluxo direto na main](sessoes/2026-11-29_scp-fluxo-direto-main.md).
 - **Próxima tarefa de execução SCP:** realizar teste funcional controlado da recuperação: tarefa-folha em `PROGRESS`, estado explícito `waiting_for_available_agent` ou `waiting_for_pinned_agent`, sem `manusTaskId`; comprovar retorno a `STAGED`, novo despacho e transições seguintes. Não usar `dispatch_pending` como fixture.
+
+## Registro lateral — Modularização lógica interna da SOFIA (2026-11-29)
+
+- **Fonte canônica:** [DOM-06 §19.19](temas/sofia-agentes-missoes-e-oraculo.md#1919-modularizacao-logica-interna-da-sofia), v0.3.18.
+- **Referência arquitetural impactada:** [DOM-02](temas/arquitetura-geral-e-implantacao.md), v0.1.3, com hiperlink para a definição canônica.
+- **Checkpoint:** [2026-11-29 — modularização lógica interna da SOFIA](sessoes/2026-11-29_sofia-modularizacao-logica.md).
+- **Formulação:** SWE e SCP são componentes do mesmo SOFIA; SCP é core de controle/orquestração, não executor. A execução hoje acoplada ao SCP poderá ser fatorada; SExc é nome provisório para o módulo Executor. Autenticação foi citada como possível responsabilidade modular; SAuth é apenas exemplo não aprovado.
+- **Classificação e limites:** proposta conceitual em discussão, sem aprovação de implementação. Modularização lógica não determina microsserviços, processos ou deployments independentes. Contratos, fronteiras finais e nomes permanecem em aberto.
+- **Persistência e impactos:** DOM-06 atualizado como fonte canônica; DOM-02 atualizado somente com referência cruzada; índice e checkpoint atualizados. DOM-15 não foi alterado porque nenhum contrato de interface foi definido nesta conversa.
+- **Execução:** nenhuma alteração em código, repositórios de produto, banco, configuração, infraestrutura ou deploy. A tarefa prioritária SCP 64 permanece inalterada; após este registro lateral, retomar a investigação read-only do fluxo efetivo de upload do SWE e da credencial utilizada.
