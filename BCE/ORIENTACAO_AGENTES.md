@@ -183,6 +183,30 @@ Cada documento de tema deve conter, quando aplicável:
 18. histórico de versões do documento;
 19. próximo passo de curadoria.
 
+## 7.2 Modelo obrigatório em duas partes para os DOMs
+
+Todo DOM deve apresentar o conhecimento do tema em duas partes explícitas e relacionadas, sem transformar o documento em duas fontes independentes:
+
+### Parte I — Realidade constatada (AS-IS)
+
+Registrar o que foi/está implementado e o que existe de fato: componentes, código, configuração, ambientes, fluxos, protótipos, testes, resultados operacionais, limitações e itens não encontrados. Distinguir pelo menos: implementado no código, implantado, executado, testado e validado. Uma categoria não implica automaticamente a seguinte. Cada afirmação relevante deve ter proveniência e evidência, com data, ambiente, versão/commit e limites da verificação.
+
+### Parte II — Visões, propostas e evolução (TO-BE)
+
+Reunir as visões sobre a estrutura atual e futura: objetivos, arquiteturas desejadas, propostas, hipóteses, alternativas, decisões conceituais e possibilidades ainda não adotadas. Cada visão deve ser identificável e rastreável, com origem/autoria, data, classificação, pressupostos, motivação, relação com o AS-IS, impactos, dependências e estado atual.
+
+### Regras para manter as duas partes coerentes
+
+1. O DOM é um documento vivo integral sobre o tema; não é apenas inventário do código nem apenas desenho de futuro.
+2. Não misturar estado implementado com intenção. Uma proposta, mesmo aprovada conceitualmente, não prova implementação; uma implementação existente não significa que seja a arquitetura desejada.
+3. Preservar visões conflitantes em registros distintos, com suas fontes, diferenças, pressupostos e consequências. Não produzir consenso artificial nem escolher silenciosamente uma delas.
+4. Uma divergência só é encerrada por decisão explícita e rastreável. A decisão deve indicar qual visão prevalece, em qual escopo, o que foi rejeitado/suspenso/superado e por quê; preservar o histórico das alternativas.
+5. A evolução não precisa ser linear: uma visão futura pode divergir da implementação atual, e duas propostas futuras podem ser incompatíveis. Mostrar essas relações é parte do conhecimento, não um defeito documental.
+6. Manter uma ligação explícita entre as partes: para cada proposta relevante, indicar o estado atual que pretende alterar, complementar ou substituir; para cada limitação atual relevante, apontar as visões ou questões que a tratam.
+7. Não criar um DOM separado apenas para cada proposta ou visão. O mesmo DOM reúne as visões do seu domínio; criar outro DOM somente quando houver domínio coeso e conteúdo próprio que justifique separação, mantendo referências cruzadas.
+8. Evidências, evolução arqueológica, decisões, alternativas, conflitos e lacunas são elementos transversais: devem sustentar ambas as partes e nunca ser usados para apagar a distinção AS-IS/TO-BE.
+9. Usar identificadores estáveis para visões e conflitos quando isso facilitar referências entre seções ou DOMs. Registrar estado como em discussão, aceita conceitualmente, aprovada, rejeitada, suspensa ou superada; não confundir esses estados com maturidade de implementação.
+
 ## 7.1 Regra de fonte canônica e hipertexto documental
 
 A BCE e os artefatos MeshWave devem funcionar como um hipertexto de conhecimento, com uma fonte canônica por assunto e referências cruzadas navegáveis, evitando duplicação de conteúdo.
