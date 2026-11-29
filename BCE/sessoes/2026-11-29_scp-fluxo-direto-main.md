@@ -14,3 +14,16 @@
 - **Correção de continuidade imediata:** a branch `fix/pipeline-recovery-reconciliation-main-20261129` e PR #48 foram criados indevidamente pelo assistente nesta sessão, em desacordo com a decisão agora reafirmada. Devem ser encerrados/removidos para não aumentar o acúmulo de branches não incorporadas. Nenhuma alteração foi feita na produção por essa branch.
 - **Próximo passo da tarefa principal:** após registrar e limpar o desvio de fluxo, retomar a correção do pipeline SCP diretamente na `main`, começando pela inspeção do estado atual da main e do CI/deploy. Não presumir que a correção preparada no PR #48 esteja aplicada ou validada.
 - **Classificação:** decisão operacional adotada; execução do ciclo de correção do pipeline ainda pendente.
+
+
+## Atualização de execução — correção aplicada diretamente na main
+
+- **Repositório:** `meshwave65/SofiaControlPanel` / `main`.
+- **Commits publicados diretamente na main:** `e6e528d12d5a52c0d5c34e6448179c94593808b4` (helper SQL atômico); `9c5eadcd057f2c51c21872d3961939ff9d186faa` (recuperação no heartbeat); `4af66f7e9a8eb2331ad917946867848d66b6121d` (testes do predicado); `cd695a22c28e762bf3e0454b198519d9bc27c883` (teste de exportação do helper).
+- **Read-back:** `server/heartbeat.ts` na main confirma `isProgressAgentWaitRecoveryCandidate` e `recoverProgressTasksWaitingForAgent`; os quatro arquivos foram atualizados com os mesmos blobs que passaram na validação automatizada da branch temporária.
+- **CI da branch de validação:** workflow `SOFIA validation` #600 concluiu com sucesso: TypeScript, testes unitários, build de produção e migrations/dispatch boundary em PostgreSQL descartável. Esse resultado valida o mesmo conteúdo de código, mas a execução ocorreu na branch temporária, não na main.
+- **Deploy da main:** Vercel deployment `dpl_JATMhrrgKkD2wUySqQBgZ4Y721Xv`, commit `cd695a22c28e762bf3e0454b198519d9bc27c883`, target `production`, estado final `READY`; aliases de produção incluem `sofia-control-panel.vercel.app`. Build Vite concluído; avisos de bundle >500 kB e baseline-browser-mapping desatualizado, sem falha de build.
+- **PR #48:** fechado sem merge; não foi usado para incorporar alterações.
+- **Branch temporária:** `fix/pipeline-recovery-reconciliation-main-20261129` permanece no GitHub porque a integração disponível não expôs operação de exclusão de branch. O PR foi fechado e nenhuma alteração dessa branch foi mesclada; os commits equivalentes foram aplicados diretamente na main.
+- **Estado funcional:** deploy pronto, mas a recuperação ainda aguarda teste funcional controlado no SCP; não declarar recuperação real comprovada antes de observar uma tarefa elegível sendo recuperada e despachada corretamente.
+- **Próximo passo:** executar teste controlado com uma tarefa-folha em `PROGRESS`, `manusStatus` explicitamente `waiting_for_available_agent` ou `waiting_for_pinned_agent`, e `manusTaskId` nulo. Verificar retorno a `STAGED`, novo despacho, associação do Manus ID e transições subsequentes. Não usar `dispatch_pending` como fixture de recuperação.
