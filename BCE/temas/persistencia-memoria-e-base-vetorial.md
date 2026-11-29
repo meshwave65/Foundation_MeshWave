@@ -6,7 +6,7 @@
 |---|---|
 | ID curatorial | `DOM-07` |
 | Status | `CONCEITO CONSOLIDADO — implementação a verificar` |
-| Versão | `0.2.0` |
+| Versão | `0.2.1` |
 | Atualização | 2026-11-29 |
 | Documento relacionado | `BCE/INDICE_CURATORIAL.md` |
 | Relações principais | DOM-01, DOM-02, DOM-06, DOM-14 e DOM-15 |
