@@ -562,3 +562,13 @@ Critérios: registrar a referência exatamente sem reproduzir credenciais ou dad
 - **Princípio:** cada DOM apresenta o conhecimento integral do tema; separa realidade comprovada de visões/propostas, preserva propostas conflitantes e não cria consenso artificial. Decisões conceituais não equivalem a implementação.
 - **Checkpoint:** [2026-11-29 — modelo de DOM em duas partes](sessoes/2026-11-29_modelo-dom-duas-partes.md).
 - **Estado:** orientação e template publicados; os demais DOMs deverão adotar a estrutura gradualmente em revisões futuras, sem reescrita em massa nem descarte de histórico.
+
+
+## Atualização lateral — memória institucional de propostas abandonadas (2026-11-29)
+
+- **Diretriz:** cada DOM deve preservar propostas abandonadas, alternativas descartadas, experimentos inconclusivos, caminhos interrompidos e soluções substituídas, com contexto, percurso comprovado, motivo, aprendizados e condições de reconsideração.
+- **Orientação:** [ORIENTACAO_AGENTES.md §7.2](ORIENTACAO_AGENTES.md#registro-obrigatorio-de-propostas-abandonadas-e-caminhos-sem-saida).
+- **Template:** [_TEMPLATE.md §11](temas/_TEMPLATE.md#11-propostas-abandonadas-alternativas-descartadas-e-caminhos-sem-saida).
+- **Primeira aplicação:** [DOM-06 §19.20](temas/sofia-agentes-missoes-e-oraculo.md#1920-propostas-abandonadas-e-caminhos-sem-saida--inventario-pendente). A seção existe, mas o inventário histórico ainda não foi auditado; não se afirma inexistência de casos.
+- **Checkpoint:** [2026-11-29 — memória institucional de caminhos abandonados](sessoes/2026-11-29_memoria-institucional-caminhos-abandonados.md).
+- **Limites:** nenhuma proposta histórica foi classificada como abandonada nesta atualização sem auditoria individual; nenhuma implementação, prioridade operacional ou fila de curadoria foi alterada.
