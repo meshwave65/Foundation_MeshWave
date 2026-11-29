@@ -181,7 +181,7 @@ Fontes que apenas mencionam o projeto sem conteúdo técnico devem ser registrad
 | `BCE/fontes/ESCOPO_F2_5_ARC_BAYES.md` | F2.5 — lote fechado de ARC/PGC, DNA do hardware e inferência bayesiana | Três conjuntos processados em paralelo; consultar DOM-05 para a síntese e limitações. |
 | `BCE/sessoes/2026-10-08_f2-4-fechamento.md` | F2.4 — checkpoint de fechamento explícito | Sete fontes e 12 imagens conferidas; F2.4 concluída como unidade de curadoria; próximo passo F2.6. |
 | `BCE/temas/rede-mesh-comunicacao-e-roteamento.md` | F2.3 — DOM-03 v0.1.0 | Primeira síntese do lote: descoberta, Wi‑Fi Direct/Bluetooth, `ClaCache`, sucessão, CLA/CPA/Geohash, roteamento preditivo, fallback, GSM/LTE, laser, Briar e simulador. Mantém `REVISÃO` porque nenhum artefato de rede executável ou teste reproduzível foi confirmado. |
-| `BCE/temas/sofia-agentes-missoes-e-oraculo.md` | F2.6 — DOM-06 v0.3.13 | Auditoria profunda completa das 23 fontes. F2.6-15 registra busca do `sofia_opman.md`, tarefa 315, subtarefa e interrupção por créditos; claim, manual, subtarefa, backend e persistência não confirmados. Fila F2.6 encerrada; próximo: F3.1; status `REVISÃO`. |
+| `BCE/temas/sofia-agentes-missoes-e-oraculo.md` | F2.6 — DOM-06 v0.3.14 | Auditoria profunda completa das 23 fontes. F2.6-15 registra busca do `sofia_opman.md`, tarefa 315, subtarefa e interrupção por créditos; claim, manual, subtarefa, backend e persistência não confirmados. Fila F2.6 encerrada; próximo: F3.1; status `REVISÃO`. |
 
 As classificações são inventários de evidência e qualidade, não documentos de estado da arte. Elas não promovem alegações de conversa, capturas de interface, código incompleto ou rótulos de conclusão a fatos de implementação, build, upload ou produção. Consultar cada documento para conflitos, fontes ausentes e próximas verificações.
 
@@ -205,3 +205,9 @@ Estes documentos são materiais de projeto para preparação e diálogo; não s�
 
 - `BCE/temas/sofia-agentes-missoes-e-oraculo.md` — DOM-06 v0.3.13, §19.15 registra o inventário inicial de consumidores da API pública do SCP; uso externo permanece desconhecido e rotas devem ser preservadas até migração compatível.
 - `BCE/sessoes/2026-11-28_sofia-public-api-consumer-audit-01.md` — checkpoint da auditoria, evidências, limites e próximos passos.
+
+
+## Registro lateral — SOFIA/SCP (2026-11-28) — artefatos Manus
+
+- `BCE/temas/sofia-agentes-missoes-e-oraculo.md` — DOM-06 v0.3.14, §19.16 registra autenticação de webhooks Manus v2, anexos em task_stopped/task.listMessages e proposta de ingestão segura pelo SCP; implementação e upload progressivo permanecem não confirmados.
+- `BCE/sessoes/2026-11-28_sofia-manus-artifact-persistence-01.md` — checkpoint com fontes oficiais, classificação da evidência, arquitetura proposta e próximas verificações.
