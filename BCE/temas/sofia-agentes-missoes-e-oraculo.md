@@ -6,7 +6,7 @@
 |---|---|
 | ID curatorial | `DOM-06` |
 | Status | `REVISÃO` |
-| Versão do documento | `0.3.14` |
+| Versão do documento | `0.3.15` |
 | Última atualização | `2026-11-28` |
 | Curador(es) | Agente BCE MeshWave |
 | Confiança geral | `média-baixa` |
@@ -769,7 +769,7 @@ Na missão 63, o Manus gerou um infográfico na própria sandbox e o arquivo apa
 4. **Escopo de leitura:** a documentação distingue API key, OAuth standard e Trusted client. OAuth com create_task limita a leitura às tarefas criadas pelo mesmo client; Trusted client acessa as tarefas próprias do usuário; API key tem escopo mais amplo sobre tarefas visíveis à conta. O SCP deve manter a credencial no backend e usar o menor escopo compatível. Fonte: https://open.manus.ai/docs/v2/task.listMessages
 5. **Ciclo assíncrono:** task_id confirma criação, não início do trabalho. task.listMessages acompanha eventos/status; stopped deve ser analisado com task.detail, pois podem existir background jobs ativos. Fonte: https://open.manus.ai/docs/v2/task-lifecycle
 
-### Arquitetura proposta — ainda não implementada
+### Arquitetura de referência
 
 O SCP registra previamente a associação entre task_id, agente executor, usuário proprietário, missão e conta Manus usada para criar a tarefa. Ao receber webhook assinado, o SCP valida assinatura, timestamp, URL e corpo; deduplica event_id; localiza a associação previamente persistida; verifica se a missão e o usuário ainda autorizam a operação; recupera os anexos e os grava no Storage privado configurado para aquele usuário.
 
@@ -809,8 +809,41 @@ Permanecem em aberto upload intermediado pelo SCP versus URL assinada restrita a
 5. Verificar cadastro/automação de webhook sem alterar configuração até autorização.
 6. Decidir, com evidência, entre webhook terminal, polling de anexos, endpoint progressivo ou combinação.
 
+
+### Implementação inicial no SCP (29/11/2026 UTC)
+
+A inspeção do código e do Storage confirmou que o SCP já possuía um serviço de Storage privado para relatórios consolidados, mas não recuperava os anexos binários das mensagens Manus. Foi implementado o primeiro ciclo de persistência automática, escolhendo o modelo **SCP pull**: o agente não recebe segredo SCP nem precisa chamar endpoint de upload. O backend SCP consulta a API Manus autenticada com a credencial já cadastrada para o agente, recupera as URLs temporárias dos anexos e transfere os bytes ao Storage.
+
+**Código publicado diretamente em `meshwave65/SofiaControlPanel/main`:**
+- `19faae0fac04583b97ce133ec3c25243322358b0` — recuperação de anexos, upload privado, consulta de arquivos na tarefa e aba Arquivos.
+- `8202a7a292bc5b1ae5c5f0adc69f846693a73b23` — limita a nova rotina aos estados ativos de execução e preserva o estado `manual_pause_pending` em caso de falha de persistência.
+- `d0f9fb3d61cb844be09f01dde5ab6a313ac47234` — habilita a validação GitHub Actions também em pushes diretos à `main`, conforme o fluxo de trabalho adotado.
+
+**Fluxo implementado:**
+
+1. O SCP já conhece `task_id`, agente, proprietário e missão porque criou a tarefa Manus e persistiu esse vínculo.
+2. Durante execução, consulta `task.listMessages` com até 200 mensagens recentes; quando a tarefa para ou retorna erro, percorre as páginas disponíveis até o fim (limite operacional de 100 páginas).
+3. Processa somente `assistant_message.attachments[]`, isto é, saídas do agente; não copia anexos de entrada enviados pelo usuário.
+4. Usa `attachments[].url` para baixar os bytes. Nunca tenta baixar `attachments[].path`, que é caminho local da sandbox. O download exige HTTPS e host `*.manuscdn.com`, limita redirecionamentos e rejeita arquivos acima de 20 MB.
+5. Confere se o agente atribuído pertence ao proprietário efetivo da tarefa (`ownerUserId` ou, quando ausente, `createdBy`).
+6. Grava no bucket privado `sofia-controlpanel-artifacts`, em `users/{ownerId}/tasks/{taskId}/artifacts/{file_uid}_{version_uid}_{filename}`. O caminho é calculado no backend; o agente não escolhe usuário, bucket ou diretório.
+7. Usa `file_uid`/`version_uid` para idempotência, calcula SHA-256 e registra metadados de proveniência no objeto.
+8. Expõe a listagem por procedimento tRPC protegido, validado contra o proprietário da tarefa, com URLs assinadas de download de curta duração. A tela de detalhes da tarefa ganhou a aba **Arquivos**.
+9. Falha de upload impede declarar a missão concluída: o estado `artifact_sync_pending` mantém a tarefa em PAUSED para nova tentativa. Na pausa manual, preserva `manual_pause_pending` até a persistência ser concluída.
+
+**Configuração efetiva do Storage:** o bucket `sofia-controlpanel-artifacts` continua privado (`public=false`), mantém limite de 20 MB e teve a restrição de MIME removida (`allowed_mime_types=null`) para aceitar os formatos variados de artefatos. O bucket público `sofia_storage_user` não foi utilizado nem alterado.
+
+**Limites desta entrega:**
+- Não foi criado endpoint de upload direto agente→SCP; para Manus, a API autenticada e a recuperação das URLs de anexos tornam esse endpoint desnecessário no primeiro estágio.
+- Não foi configurado webhook Manus. O polling de `task.listMessages` é suficiente para a primeira versão e recupera o histórico completo no estado terminal.
+- O build de produção do Render para o commit `8202a7a` foi concluído e o deploy `dep-dc5o5thaekrs73dficq0` chegou a `live`. O teste de ponta a ponta com um novo arquivo gerado por agente ainda não foi executado; a compilação de produção não substitui a execução de `pnpm check` e `pnpm test`, cujo resultado deve ser verificado pelo workflow GitHub habilitado para pushes na `main`.
+- A missão 63 não foi usada como teste e não há objetos em `users/*/tasks/*/artifacts/*` no bucket após a implantação. A missão 64 permaneceu sem agente e sem tarefa Manus; nenhum despacho foi realizado.
+
+**Próximo teste controlado:** após o TR da missão 64 estar correto e validado e a missão ser despachada, gerar um arquivo pequeno, aguardar a sincronização, verificar o objeto no caminho privado da missão, conferir SHA-256/tamanho e baixar pela aba Arquivos. Só então registrar a primeira prova de ponta a ponta.
+
+
 ### Proveniência
 
-Documentação oficial Manus API v2 consultada em 2026-11-28 (links nas seções acima). Contexto operacional: investigação das missões SCP 63/64 e discussão com o responsável em 2026-11-28. Nenhuma transferência do arquivo da missão 63 ao Storage foi comprovada nesta atualização.
+Documentação oficial Manus API v2 consultada em 2026-11-28 (links nas seções acima). Contexto operacional: investigação das missões SCP 63/64 e discussão com o responsável em 2026-11-28. Nenhuma transferência do arquivo da missão 63 ao Storage foi comprovada; a implementação posterior descrita acima ainda aguarda um teste de ponta a ponta em nova execução.
 
 Ver checkpoint ../sessoes/2026-11-28_sofia-manus-artifact-persistence-01.md.
