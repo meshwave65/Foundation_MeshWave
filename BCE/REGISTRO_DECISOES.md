@@ -169,3 +169,14 @@ O registro é conceitual; não confirma a implementação do DID único, agrega�
 - **Motivo:** impedir que falha de consulta apague informação válida e impedir despacho concorrente para agente já selecionado; distinguir falha de entrega de falha de execução.
 - **Limites:** não presumir consumo de créditos sem evidência; falha de atualização não equivale a saldo zero. Ausência total de histórico é diferente de falha de refresh. A adoção não declara implementados todos os estados, heartbeat, reenvio, redispatch ou diagnóstico.
 - **Referências:** DOM-06 §19; checkpoint de 2026-11-28; SCP PR #39 e OR-20261128-0002.
+
+### DEC-BCE-015 — Workspace Operacional Federado por MeshWalker no SCP
+
+- **Data:** 2026-11-29
+- **Estado:** ADOTADA — definição conceitual e requisitos; implementação e validação técnica pendentes.
+- **Decisão:** O SCP deve montar, após autenticação, um Workspace Operacional lógico por MeshWalker, composto pelos agentes, bancos, storages/buckets, repositórios e recursos de infraestrutura que o proprietário configurar e autorizar. Nenhum provedor específico — inclusive GitHub ou Supabase — é obrigatório como storage ou banco universal.
+- **Separações obrigatórias:** backend/banco de controle do SCP versus recursos de trabalho do proprietário; Workspace versus BBC interna e BCE individual; credenciais do proprietário por recurso versus credenciais/tokens dos agentes.
+- **Diretrizes:** configuração variável por proprietário; conectores por adaptadores; segredos resolvidos exclusivamente no backend; isolamento por MeshWalker, menor privilégio, criptografia, auditoria, rotação e revogação; conexão sob demanda e tolerância a indisponibilidade parcial.
+- **Motivo:** evitar que o ambiente de execução do SCP imponha infraestrutura e credenciais globais a todos os proprietários e permitir que cada MeshWalker conecte recursos próprios ou de terceiros.
+- **Limites:** a decisão consolida a arquitetura conceitual e os requisitos. Não declara implementados Workspace Manager, Resource Registry, Credential Manager, adaptadores, schemas, migração ou montagem pós-login.
+- **Referências:** [DOM-06 §19.17](temas/sofia-agentes-missoes-e-oraculo.md#1917-workspace-operacional-federado-do-scp); [DOM-07 §13](temas/persistencia-memoria-e-base-vetorial.md#13-fronteira-com-o-workspace-operacional-federado-do-scp); [checkpoint 2026-11-29](sessoes/2026-11-29_workspace-operacional-federado-scp.md).
