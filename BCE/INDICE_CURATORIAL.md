@@ -237,3 +237,8 @@ Estes documentos são materiais de projeto para preparação e diálogo; não s�
 - [DEC-BCE-015](REGISTRO_DECISOES.md#dec-bce-015--workspace-operacional-federado-por-meshwalker-no-scp) registra a decisão conceitual e seus limites.
 - Checkpoint: [2026-11-29 — Workspace Operacional Federado do SCP](sessoes/2026-11-29_workspace-operacional-federado-scp.md).
 - Estado: definição conceitual persistida; implementação, schemas, adaptadores e validação técnica pendentes. A fila principal F3.3 não foi alterada.
+
+## Registro lateral — Fluxo direto na main para desenvolvimento do SCP (2026-11-29)
+- [DOM-06 §19.18](temas/sofia-agentes-missoes-e-oraculo.md#1918-fluxo-operacional-de-desenvolvimento-e-validacao-do-scp) registra a decisão operacional DEC-BCE-016: evolução do SCP diretamente na `main`, commits pequenos e reversíveis, CI/deploy verificados e aceite funcional pelo responsável; sem branches/PRs intermediários por padrão.
+- Decisão: [DEC-BCE-016](REGISTRO_DECISOES.md#dec-bce-016--fluxo-direto-na-main-para-evolucao-do-scp).
+- Checkpoint: [2026-11-29 — fluxo direto na main](sessoes/2026-11-29_scp-fluxo-direto-main.md).
