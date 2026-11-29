@@ -539,4 +539,7 @@ Critérios: registrar a referência exatamente sem reproduzir credenciais ou dad
 - **Motivo:** evitar branches não incorporadas e transferir ao responsável revisão técnica que não pode executar; o histórico da `main` preserva pontos estáveis para recuperação.
 - **Checkpoint:** [2026-11-29 — fluxo direto na main](sessoes/2026-11-29_scp-fluxo-direto-main.md).
 - **Estado:** decisão persistida; não altera a fila de curadoria F3.3.
-- **Próxima tarefa de execução SCP:** retomar correção do pipeline diretamente na `main`, após verificar o estado atual e limpar o PR/branch paralelo criado indevidamente nesta sessão. Não considerar a correção do PR #48 incorporada ou validada.
+- **Execução SCP retomada:** correção de recuperação de tarefas-folha em `PROGRESS` aguardando agente foi aplicada diretamente na `main` em quatro commits: `e6e528d`, `9c5eadc`, `4af66f7`, `cd695a2`. CI da branch temporária com conteúdo idêntico passou; deploy Vercel da main `dpl_JATMhrrgKkD2wUySqQBgZ4Y721Xv` está `READY` em produção. Teste funcional ainda pendente.
+- **PR #48:** fechado sem merge. A branch temporária permanece no GitHub porque a integração disponível não oferece exclusão de branch; commits foram aplicados diretamente na main.
+- **Checkpoint atualizado:** [2026-11-29 — fluxo direto na main](sessoes/2026-11-29_scp-fluxo-direto-main.md).
+- **Próxima tarefa de execução SCP:** realizar teste funcional controlado da recuperação: tarefa-folha em `PROGRESS`, estado explícito `waiting_for_available_agent` ou `waiting_for_pinned_agent`, sem `manusTaskId`; comprovar retorno a `STAGED`, novo despacho e transições seguintes. Não usar `dispatch_pending` como fixture.
