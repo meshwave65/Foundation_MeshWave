@@ -530,3 +530,13 @@ Critérios: registrar a referência exatamente sem reproduzir credenciais ou dad
 - **Classificação:** arquitetura conceitual; não confirma implementação de Workspace Manager, Resource Registry, Credential Manager, adaptadores, schemas ou montagem pós-login.
 - **Fila principal:** F3.3 permanece bloqueada em `MISSION_0011/F3.3-COORD-008`, aguardando seleção/aprovação formal de um único caminho físico. Nenhuma fonte bruta foi aberta e nenhum lock foi criado.
 - **Verificação desta atualização lateral:** read-back confirmou DOM-06 v0.3.16, DOM-07 v0.2.1, DEC-BCE-015, índice, controle e checkpoint; hashes finais constam no checkpoint. Atualização lateral concluída. Não avançar a fila F3.3 sem a seleção formal do caminho único.
+
+
+## Continuidade lateral — fluxo direto na main para o SCP (2026-11-29)
+
+- **Fonte temática:** [DOM-06 §19.18](temas/sofia-agentes-missoes-e-oraculo.md#1918-fluxo-operacional-de-desenvolvimento-e-validacao-do-scp), v0.3.17.
+- **Decisão:** [DEC-BCE-016](REGISTRO_DECISOES.md#dec-bce-016--fluxo-direto-na-main-para-evolucao-do-scp) — evolução do repositório `meshwave65/SofiaControlPanel` diretamente na `main`, sem branches/PRs intermediários por padrão; commits pequenos e reversíveis; CI/deploy verificados; aceite funcional pelo responsável.
+- **Motivo:** evitar branches não incorporadas e transferir ao responsável revisão técnica que não pode executar; o histórico da `main` preserva pontos estáveis para recuperação.
+- **Checkpoint:** [2026-11-29 — fluxo direto na main](sessoes/2026-11-29_scp-fluxo-direto-main.md).
+- **Estado:** decisão persistida; não altera a fila de curadoria F3.3.
+- **Próxima tarefa de execução SCP:** retomar correção do pipeline diretamente na `main`, após verificar o estado atual e limpar o PR/branch paralelo criado indevidamente nesta sessão. Não considerar a correção do PR #48 incorporada ou validada.
