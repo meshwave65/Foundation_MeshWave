@@ -496,3 +496,13 @@ Critérios: registrar a referência exatamente sem reproduzir credenciais ou dad
 - Estado: consumidores externos DESCONHECIDOS; nenhuma conclusão de ausência de uso.
 - Decisão operacional: preservar as rotas até inventário mais amplo e plano de migração compatível; nenhuma mudança funcional executada.
 - Próximo passo: buscar referências em outros repositórios MeshWave/documentação de clientes e avaliar cobertura de access logs. Esta atualização lateral não altera a fila principal F3.3.
+
+
+## Continuidade lateral — identidade Manus–SCP e persistência de artefatos (2026-11-28)
+
+- Fonte temática canônica: `BCE/temas/sofia-agentes-missoes-e-oraculo.md` §19.16, DOM-06 v0.3.14.
+- Checkpoint: `BCE/sessoes/2026-11-28_sofia-manus-artifact-persistence-01.md`.
+- Fatos documentados: webhooks Manus v2 assinados RSA-SHA256; task_stopped pode incluir anexos; task.listMessages expõe anexos durante o ciclo e URLs temporárias; caminho da sandbox não é endereço baixável.
+- Proposta: SCP associa previamente task_id a agente/usuário/missão/conta Manus, valida webhook, deduplica evento, recupera anexos e grava no Storage privado do usuário.
+- Limites: assinatura autentica webhook Manus, não chamadas arbitrárias do agente; endpoint de upload progressivo, mecanismo de callback por arquivo e integração de Storage existente no SCP ainda não foram confirmados.
+- Próximo passo: inspecionar código SCP e SWE para localizar consulta de anexos e upload já existente; depois testar geração, download via API, gravação privada e integridade. Nenhuma configuração, código, credencial, Storage ou missão foi alterada. Fila principal F3.3 permanece intacta.
