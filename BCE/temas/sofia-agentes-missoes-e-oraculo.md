@@ -847,3 +847,51 @@ A inspeção do código e do Storage confirmou que o SCP já possuía um serviç
 Documentação oficial Manus API v2 consultada em 2026-11-28 (links nas seções acima). Contexto operacional: investigação das missões SCP 63/64 e discussão com o responsável em 2026-11-28. Nenhuma transferência do arquivo da missão 63 ao Storage foi comprovada; a implementação posterior descrita acima ainda aguarda um teste de ponta a ponta em nova execução.
 
 Ver checkpoint ../sessoes/2026-11-28_sofia-manus-artifact-persistence-01.md.
+
+
+## 19.17 Workspace Operacional Federado do SCP (2026-11-29)
+
+O SCP deve montar logicamente, após a autenticação, o Workspace Operacional correspondente ao MeshWalker proprietário. O workspace reúne configurações e conexões aos recursos que esse proprietário disponibiliza ou autoriza para suas operações. **O workspace não é um ambiente global fixo definido por variáveis de ambiente do deploy, nem é sinônimo de GitHub, Supabase ou de qualquer fornecedor.**
+
+### Princípios e fronteiras
+
+- A configuração dos recursos pertence ao contexto do MeshWalker e deve ser administrável por ele. Variáveis globais do ambiente do SCP podem conter apenas configuração operacional própria do serviço; não devem impor a todos os proprietários um repositório, bucket, banco de trabalho ou credencial pessoal.
+- GitHub pode ser conectado como repositório ou integração, mas não é o storage universal/obrigatório do SCP. O proprietário pode escolher outros provedores ou infraestrutura própria.
+- O banco de controle do SCP permanece distinto dos bancos de trabalho conectados pelo proprietário. O primeiro sustenta identidade, missões, estados e metadados operacionais; os segundos são recursos do workspace e não substituem o backend de controle.
+- O Workspace Operacional não é a BCE nem a BBC interna. O workspace fornece recursos para operar; a BBC preserva artefatos internos; o Curador atualiza a BCE individual do MeshWalker. A infraestrutura compartilhada não autoriza misturar bases ou atravessar limites de propriedade.
+- Credenciais do proprietário associadas a recursos não se confundem com tokens/credenciais de agentes. Cada segredo deve permanecer associado ao proprietário, recurso, finalidade e escopo autorizados.
+
+### Componentes conceituais
+
+1. **Workspace Manager:** carrega a configuração do proprietário após login e monta a visão lógica dos recursos disponíveis.
+2. **Resource Registry:** mantém o registro dos recursos conectados, seus tipos, capacidades, referências e estado de configuração.
+3. **Credential Manager:** guarda referências e resolve segredos no backend, com isolamento por proprietário/recurso, criptografia, menor privilégio, rotação, revogação e auditoria.
+4. **Resource Adapters:** implementam contratos de acesso por classe/provedor, evitando acoplamento do SCP a um fornecedor único.
+5. **SCP Core:** administra missões e solicita recursos por meio do workspace, sem assumir que todos os conectores estejam permanentemente ativos.
+
+### Recursos e montagem
+
+O workspace pode conectar, conforme escolha e autorização do proprietário, agentes, bancos de dados, storages/buckets, repositórios e infraestrutura. Exemplos de tecnologias possíveis incluem Supabase, PostgreSQL, MySQL, AWS, S3, MinIO, GitHub, GitLab e servidores próprios ou locais. Essa lista é ilustrativa, não uma matriz de compatibilidade já implementada.
+
+No login, o SCP identifica o MeshWalker, carrega a configuração e as referências de credenciais autorizadas e prepara a resolução dos conectores necessários. A conexão efetiva pode ocorrer sob demanda; não é requisito abrir simultaneamente todos os recursos. Falha ou indisponibilidade de um conector deve ser isolada e reportada sem presumir automaticamente falha total do workspace.
+
+### Segurança e governança
+
+- Nunca enviar segredos ao frontend, ao agente ou ao conteúdo de uma missão.
+- Resolver credenciais exclusivamente no backend e somente para o recurso/ação autorizados.
+- Aplicar isolamento por MeshWalker, escopos mínimos, criptografia em repouso e em trânsito, trilha de auditoria e mecanismos de rotação/revogação.
+- Não usar identificadores de usuário ou de recurso como substitutos de credenciais.
+- Não assumir que a conexão a um provedor concede acesso a todos os seus recursos; validar autorização e escopo no momento do uso.
+
+### Estado de evidência e limites
+
+**Classificação: especificação conceitual/requisitos adotados pelo responsável; implementação não confirmada.** Os componentes e fluxos acima constituem arquitetura de referência para orientar a evolução do SCP. Não comprovam que o código atual já implemente Workspace Manager, Resource Registry, Credential Manager, adaptadores genéricos, montagem pós-login ou configuração multi-provedor. Também não estabelecem schema, formato de configuração, provedor de segredos ou plano de migração.
+
+A implementação deve começar por inventário do código e dos contratos atuais do SCP, separando configuração global do serviço, configuração por MeshWalker e credenciais por recurso. A primeira integração configurável deve ser escolhida a partir desse inventário, sem refatoração ampla nem migração de dados presumida.
+
+### Relações
+
+- [DOM-07 — Persistência, memória e bases de conhecimento por MeshWalker](persistencia-memoria-e-base-vetorial.md): fronteira entre workspace operacional, BBC interna e BCE individual.
+- [DOM-14 — Segurança, privacidade e governança](seguranca-privacidade-lgpd-e-governanca.md): proteção de segredos, isolamento e auditoria.
+- [DOM-15 — APIs, integrações e protocolos](apis-integracoes-e-protocolos.md): contratos e adaptadores de provedores.
+- [Checkpoint de 2026-11-29](../sessoes/2026-11-29_workspace-operacional-federado-scp.md): origem, classificação e estado da persistência desta definição.
