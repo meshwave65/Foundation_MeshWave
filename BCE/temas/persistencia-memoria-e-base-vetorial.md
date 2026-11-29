@@ -189,3 +189,18 @@ Regras obrigatórias:
 7. **Referência única e inequívoca:** atualizar os documentos e índices para apontar ao artefato canônico vigente; retirar referências concorrentes ou marcar claramente versões obsoletas.
 
 Este padrão aplica-se a todos os trabalhos do ecossistema MeshWave/SOFIA, não apenas ao infográfico deste DOM. A apresentação na conversa e a persistência do artefato são partes do mesmo resultado de trabalho.
+
+
+## 13. Fronteira com o Workspace Operacional Federado do SCP
+
+O Workspace Operacional é a composição de recursos que o MeshWalker autoriza para a operação do SCP; não é uma base de conhecimento e não altera a propriedade individual da BCE ou da BBC. A arquitetura, seus componentes, o carregamento após login e a gestão de credenciais por recurso estão definidos na fonte canônica [DOM-06 §19.17 — Workspace Operacional Federado do SCP](sofia-agentes-missoes-e-oraculo.md#1917-workspace-operacional-federado-do-scp).
+
+A separação permanece:
+
+- **Workspace:** recursos operacionais conectados pelo proprietário.
+- **BBC interna:** originais e artefatos produzidos pelo SOFIA/SCP, preservados com proveniência.
+- **BCE:** conhecimento evolutivo individual do MeshWalker, curado em DOMs e fragmentos semânticos.
+
+Conectar um storage, banco ou repositório ao workspace não o transforma automaticamente em BCE/BBC, não altera o ciclo de retenção do SWE e não autoriza compartilhamento entre MeshWalkers. A escolha de infraestrutura e as credenciais de acesso pertencem ao contexto operacional do proprietário; a governança de conteúdo e propriedade da BCE/BBC permanece regida por este DOM.
+
+**Estado:** fronteira conceitual consolidada; configuração, adaptadores, schemas e implementação integrada ainda não confirmados.
