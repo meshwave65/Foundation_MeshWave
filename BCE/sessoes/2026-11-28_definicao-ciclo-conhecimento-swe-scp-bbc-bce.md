@@ -9,7 +9,7 @@
 | Estado | Definições consolidadas; implementação a verificar |
 | DOM principal | DOM-07 — Persistência, memória e bases de conhecimento |
 | Repositório | `meshwave65/Foundation_MeshWave` |
-| Artefatos associados | DOM-07 e `BCE/artefatos/ciclo-conhecimento-meshwalker.svg` |
+| Artefatos associados | DOM-07 e `BCE/artefatos/Ciclo de Conhecimento do MeshWalker.png` |
 
 ## 1. Objetivo
 
@@ -105,3 +105,16 @@ O DOM-07 passa a ser o documento temático de referência para persistência e b
 - `BCE/sessoes/2026-11-28_definicao-ciclo-conhecimento-swe-scp-bbc-bce.md` — este relatório.
 - `BCE/INDICE_CURATORIAL.md` — atualizado para reconhecer o DOM-07.
 
+
+
+## 9. Correção da referência visual e padrão de persistência
+
+A referência visual canônica desta definição é agora:
+
+- `BCE/artefatos/Ciclo de Conhecimento do MeshWalker.png` — PNG original apresentado na conversa e posteriormente salvo no repositório.
+
+O SVG simplificado anteriormente publicado não corresponde à imagem apresentada na conversa e, por isso, não deve ser tratado como o artefato original nem como referência concorrente.
+
+Fica registrado como padrão geral para o ecossistema MeshWave/SOFIA que todo artefato apresentado como resultado na conversa deve ser persistido em sua forma original no destino canônico, com vínculo documental e verificação de recuperação. Derivados devem ser identificados como derivados; não podem substituir silenciosamente o original. A conclusão de uma atividade que produza arquivos depende da persistência efetiva e verificável desses arquivos. Se isso não for possível, a limitação deve ser declarada e a atividade não pode ser apresentada como integralmente concluída.
+
+A regra foi incorporada ao DOM-07, seção 12. O PNG foi localizado no caminho informado pelo responsável no branch `main`; a leitura binária integral e a comparação SHA-256 entre a cópia apresentada na conversa e a cópia do GitHub não foram executadas nesta atualização.
