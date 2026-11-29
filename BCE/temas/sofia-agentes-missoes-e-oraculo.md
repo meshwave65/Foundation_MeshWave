@@ -753,3 +753,64 @@ O responsável declarou não saber se existem consumidores externos. Estado: **D
 Próximas verificações: buscar host e paths em outros repositórios MeshWave e documentação de clientes/agentes; determinar a cobertura de access logs; se necessário, instrumentar telemetria observacional minimizada; então desenhar credencial individual por agente, autorização agente–missão e migração versionada.
 
 Ver checkpoint `../sessoes/2026-11-28_sofia-public-api-consumer-audit-01.md` e SCP OR-20261128-0012. Nenhuma rota, código, banco, credencial, agente, missão ou configuração de produção foi alterada nesta auditoria.
+
+
+## 19.16 Identidade Manus–SCP e persistência automatizada de artefatos (28/11/2026)
+
+### Contexto
+
+Na missão 63, o Manus gerou um infográfico na própria sandbox e o arquivo apareceu como anexo na conversa da tarefa. O caminho /home/ubuntu/... é uma referência local ao ambiente de execução, não um endereço de download acessível ao SCP. A persistência externa só está comprovada quando o arquivo é transferido e verificado no destino autorizado.
+
+### Fatos documentados na API Manus v2
+
+1. **Autenticidade de webhooks:** cada webhook é assinado com RSA-SHA256. O receptor verifica X-Webhook-Signature e X-Webhook-Timestamp, usando a chave pública Manus, sobre o conteúdo formado por timestamp, URL integral e hash SHA-256 do corpo bruto. Timestamps com mais de cinco minutos devem ser rejeitados. A chave pública pode ser obtida por endpoint autenticado e armazenada em cache. Fonte: https://open.manus.im/docs/v2/webhooks-security
+2. **Anexos no evento task_stopped:** o evento pode conter nome, URL segura para download e tamanho dos arquivos gerados. O evento ocorre quando a tarefa para, seja por conclusão ou por necessidade de input; não prova isoladamente conclusão definitiva. Fonte: https://open.manus.ai/docs/v2/webhooks-overview
+3. **Anexos durante a execução:** task.listMessages retorna eventos paginados e assistant_message.attachments com tipo, filename, URL, MIME, path, file_uid e version_uid. O path é referência à sandbox, não é baixável. Deve-se usar a URL; URLs são temporárias e podem ser renovadas por nova consulta. file_uid e version_uid servem para correlação, não para download. Fontes: https://open.manus.ai/docs/v2/task.listMessages e https://open.manus.im/docs/v2/attachments
+4. **Escopo de leitura:** a documentação distingue API key, OAuth standard e Trusted client. OAuth com create_task limita a leitura às tarefas criadas pelo mesmo client; Trusted client acessa as tarefas próprias do usuário; API key tem escopo mais amplo sobre tarefas visíveis à conta. O SCP deve manter a credencial no backend e usar o menor escopo compatível. Fonte: https://open.manus.ai/docs/v2/task.listMessages
+5. **Ciclo assíncrono:** task_id confirma criação, não início do trabalho. task.listMessages acompanha eventos/status; stopped deve ser analisado com task.detail, pois podem existir background jobs ativos. Fonte: https://open.manus.ai/docs/v2/task-lifecycle
+
+### Arquitetura proposta — ainda não implementada
+
+O SCP registra previamente a associação entre task_id, agente executor, usuário proprietário, missão e conta Manus usada para criar a tarefa. Ao receber webhook assinado, o SCP valida assinatura, timestamp, URL e corpo; deduplica event_id; localiza a associação previamente persistida; verifica se a missão e o usuário ainda autorizam a operação; recupera os anexos e os grava no Storage privado configurado para aquele usuário.
+
+Para anexos disponíveis antes da parada, o SCP pode consultar task.listMessages durante a execução. A assinatura do webhook autentica a notificação enviada pelo Manus, não qualquer chamada HTTP originada pelo agente. task_id é identificador de correlação, não segredo nem credencial. A autorização deriva do vínculo previamente registrado no SCP.
+
+### Endpoint genérico e upload progressivo
+
+Foi discutida uma capacidade genérica de ingestão para agentes de diferentes plataformas. O agente solicita autorização para uma missão e recebe um canal/token temporário de transferência restrito ao agente, usuário, missão e escopo autorizados. UUID pode identificar o usuário/destino, mas nunca funciona como credencial. O SCP resolve bucket e caminho internamente; o agente não escolhe destino arbitrário.
+
+Permanecem em aberto upload intermediado pelo SCP versus URL assinada restrita ao objeto. Não foi demonstrado que o Manus forneça credencial SCP ao agente ou callback por arquivo. Também não está documentado que webhook seja emitido a cada arquivo: task_stopped é evento de ciclo de vida. Para captura anterior ao encerramento, a alternativa documentada é consultar task.listMessages.
+
+### Classificação
+
+- **Documentado:** assinatura RSA-SHA256; esquema task_stopped; anexos e URLs em task.listMessages; URLs temporárias; escopos de autenticação.
+- **Observado no caso SCP:** infográfico gerado na sandbox Manus e visualizado como anexo na conversa da tarefa.
+- **Proposto:** ingestão controlada pelo SCP, autorização por tarefa e persistência no Storage privado do usuário.
+- **Hipótese a testar:** recuperar anexos usando a credencial Manus já cadastrada no SCP e transferi-los ao Storage sem configuração adicional na conta Manus.
+- **Não confirmado:** código SCP existente para download/persistência de anexos; upload progressivo; configuração de destino privado por usuário; reutilização do mecanismo de upload do SWE.
+
+### Requisitos de segurança propostos
+
+- Manter credenciais Manus e Supabase exclusivamente no backend.
+- Validar assinatura, timestamp, URL integral e hash do corpo bruto.
+- Deduplicar event_id e tornar a persistência idempotente por tarefa/arquivo/versão.
+- Resolver agente, usuário, missão e destino a partir de registros internos; não confiar isoladamente em UUID, agentId, task_id ou nome de arquivo.
+- Validar a origem da URL de download e impedir SSRF; não aceitar URL arbitrária enviada pelo agente.
+- Restringir tamanho, MIME, quantidade, nomes e caminhos; impedir traversal e colisões.
+- Manter bucket privado e registrar metadados, hash e recibo de persistência.
+- Considerar arquivo persistido somente após confirmação do Storage e verificação posterior.
+
+### Próximas verificações
+
+1. Inspecionar no SCP criação Manus, task.listMessages, tratamento de anexos e integração com Supabase Storage.
+2. Inspecionar o upload do SWE e identificar o que pode ser reutilizado, sem presumir equivalência.
+3. Confirmar configuração de bucket, caminho, credencial e políticas privadas por usuário.
+4. Executar teste controlado de geração, download via API, upload privado e validação de tamanho/hash.
+5. Verificar cadastro/automação de webhook sem alterar configuração até autorização.
+6. Decidir, com evidência, entre webhook terminal, polling de anexos, endpoint progressivo ou combinação.
+
+### Proveniência
+
+Documentação oficial Manus API v2 consultada em 2026-11-28 (links nas seções acima). Contexto operacional: investigação das missões SCP 63/64 e discussão com o responsável em 2026-11-28. Nenhuma transferência do arquivo da missão 63 ao Storage foi comprovada nesta atualização.
+
+Ver checkpoint ../sessoes/2026-11-28_sofia-manus-artifact-persistence-01.md.
