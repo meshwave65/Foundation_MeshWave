@@ -6,7 +6,7 @@
 |---|---|
 | ID curatorial | `DOM-06` |
 | Status | `REVISÃO` |
-| Versão do documento | `0.3.16` |
+| Versão do documento | `0.3.17` |
 | Última atualização | `2026-11-29` |
 | Curador(es) | Agente BCE MeshWave |
 | Confiança geral | `média-baixa` |
@@ -895,3 +895,35 @@ A implementação deve começar por inventário do código e dos contratos atuai
 - [DOM-14 — Segurança, privacidade e governança](seguranca-privacidade-lgpd-e-governanca.md): proteção de segredos, isolamento e auditoria.
 - [DOM-15 — APIs, integrações e protocolos](apis-integracoes-e-protocolos.md): contratos e adaptadores de provedores.
 - [Checkpoint de 2026-11-29](../sessoes/2026-11-29_workspace-operacional-federado-scp.md): origem, classificação e estado da persistência desta definição.
+
+
+## 19.18 Fluxo operacional de desenvolvimento e validação do SCP (2026-11-29)
+
+**Decisão operacional explícita do responsável:** a evolução corretiva do repositório `meshwave65/SofiaControlPanel` deve ocorrer diretamente na branch `main`, sem branches paralelas de desenvolvimento/teste nem PRs intermediários como fluxo padrão. O motivo é evitar acumular branches não incorporadas, dispersar correções e transferir ao responsável a tarefa de comparar e selecionar alterações que ele não tem condições técnicas de auditar. A branch `main` e o histórico de commits do GitHub são a linha principal de evolução e preservam pontos anteriores estáveis para recuperação.
+
+### Ciclo de trabalho
+
+1. O agente inspeciona o estado real da `main`, identifica a menor alteração necessária e modifica diretamente essa branch.
+2. Cada unidade lógica deve ser registrada em commit rastreável, pequeno e reversível. Não acumular frentes independentes.
+3. O mecanismo de CI/deploy já configurado para a `main` executa as validações e publica a versão correspondente em produção, conforme sua configuração efetiva. Não presumir sucesso: verificar o resultado do workflow e o estado do deploy.
+4. O responsável valida o comportamento funcional no sistema. Sua função principal é avaliar o resultado observável, não revisar diffs, resolver conflitos de branches ou decidir merges.
+5. Se o comportamento não estiver correto, o agente investiga a evidência, corrige diretamente na `main` e repete o ciclo. Quando apropriado, pode-se restaurar um commit estável conhecido, preservando o histórico.
+
+### Limites e salvaguardas
+
+- Não criar branches de trabalho, branches de teste ou PRs por hábito. Uma exceção só deve ocorrer quando houver impedimento técnico concreto, exigência de proteção do repositório ou autorização explícita do responsável.
+- Não fazer force-push nem reescrever o histórico publicado. Reversões devem preservar rastreabilidade, preferencialmente por commits de revert ou restauração controlada.
+- Não declarar produção atualizada apenas porque o commit foi publicado; confirmar CI, deploy e versão ativa.
+- Testes automatizados continuam obrigatórios quando existentes e pertinentes; trabalhar diretamente na `main` não elimina CI nem validação técnica.
+- O aceite funcional do responsável é distinto de compilação/testes automatizados. Ambos devem ser registrados separadamente.
+- A regra se aplica ao fluxo de desenvolvimento do SCP no repositório indicado; não deve ser generalizada automaticamente a outros repositórios ou pipelines.
+
+### Classificação
+
+Decisão operacional adotada pelo responsável em 2026-11-29. A regra substitui, para o fluxo padrão do SCP, a orientação anterior de preparar branches de correção e aguardar análise/merge de PR. O histórico Git permanece como mecanismo de recuperação; branches antigas já existentes não são, por si, prova de que suas alterações estejam incorporadas à `main`.
+
+### Relações
+
+- [DEC-BCE-016 — Fluxo direto na main para evolução do SCP](../REGISTRO_DECISOES.md#dec-bce-016--fluxo-direto-na-main-para-evolucao-do-scp).
+- [Protocolo de recontextualização e continuidade](../../PROTOCOLO_RECONTEXTUALIZACAO.md).
+- [Checkpoint 2026-11-29 — fluxo direto na main](../sessoes/2026-11-29_scp-fluxo-direto-main.md).
