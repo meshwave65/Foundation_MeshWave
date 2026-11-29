@@ -19,3 +19,11 @@ Repositório de documentação e materiais do ecossistema MeshWave.
 ## Estado e cautela
 
 Os documentos sobre MWN, mercado próprio e governança são preliminares. A documentação não comprova que uma exchange própria, matching engine, mercado secundário ou prioridade técnica de ordens já estejam implementados. As aquisições primárias devem ser distinguidas de negociações secundárias. Os documentos não constituem oferta de investimento, promessa de liquidez ou valorização, nem parecer jurídico.
+
+## Retomada e continuidade do trabalho
+
+Este repositório também mantém um protocolo permanente para recuperar contexto entre sessões e preservar a continuidade das atividades, sem depender do histórico de conversa.
+
+- [Protocolo de recontextualização e continuidade](PROTOCOLO_RECONTEXTUALIZACAO.md)
+
+Ao retomar um trabalho, consulte esse protocolo, localize as fontes canônicas e verifique o estado real da tarefa principal. Ideias e decisões laterais devem ser persistidas na documentação adequada; depois, a execução deve retornar ao ponto em que estava, sem ampliação automática de escopo.
