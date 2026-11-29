@@ -48,7 +48,7 @@ Este índice define a arquitetura documental da Base de Conhecimento Evolutivo. 
 | ID | Documento-alvo | Pergunta central | Fontes candidatas observadas | Status |
 |---|---|---|---|---|
 | DOM-06 | `BCE/temas/sofia-agentes-missoes-e-oraculo.md` | O que é SOFIA, como agentes recebem/executam missões e como o conhecimento persiste? | Escopo F2.6: 23 fontes prioritárias de visão SOFIA, agentes, API, missões, oráculo, contexto, reabilitação e onboarding | REVISÃO — v0.3.8; 23/23 fontes F2.6 auditadas; F3.1/L002-05 reaudita F2.6-02. Atualização lateral de 2026-11-28 formaliza preservação do saldo conhecido e protocolo de despacho. Auditoria estática SCP (OR-20261128-0003) confirmou preservação do saldo, mas identificou divergências no status PROGRESS prematuro, ordem da reserva local, ausência de recuperação de dispatch_failed e monitoramento de DISPATCHED. Ver DOM-06 §19.6–19.11 e checkpoints de auditoria. |
-| DOM-07 | `BCE/temas/persistencia-memoria-e-base-vetorial.md` | Como são armazenados, sincronizados, recuperados e atualizados os conhecimentos? | “Sistema de Persistência e Sincronização”, Chroma deployment, DB vetorial e Sofia API | PENDENTE |
+| DOM-07 | `BCE/temas/persistencia-memoria-e-base-vetorial.md` | Como se separam ingestão externa transitória, BBC interna preservada e BCE individual por MeshWalker? | Definições do responsável em 2026-11-28; relatório `BCE/sessoes/2026-11-28_definicao-ciclo-conhecimento-swe-scp-bbc-bce.md`; infográfico `BCE/artefatos/ciclo-conhecimento-meshwalker.svg` | CONCEITO CONSOLIDADO — v0.1.0; requisitos definidos, implementação de SWE/SCP/Curador ainda a verificar |
 | DOM-08 | `BCE/temas/aplicacao-appmeshwave-e-interfaces.md` | Quais são as funcionalidades, telas, fluxos e decisões de UX do aplicativo/site? | “AppMeshWave Funcionalidades”, protótipos Android, site colaborativo, mockups e imagens | PENDENTE |
 | DOM-09 | `BCE/temas/simuladores-e-visualizacoes.md` | Quais simuladores existem, que modelos executam e como os resultados são visualizados? | “Criar site com simulador”, “Como criar um simulador gráfico”, inconsistências entre simulador e código, gráficos não exibidos | PENDENTE |
 | DOM-10 | `BCE/temas/android-dispositivos-e-compatibilidade.md` | Como Android, dispositivos obsoletos, Bluetooth e versões de bibliotecas entram no sistema? | erros de build Android, dispositivos antigos, compatibilidade de bibliotecas/APIs | PENDENTE |
@@ -219,3 +219,11 @@ Estes documentos são materiais de projeto para preparação e diálogo; não s�
 - Checkpoint: `BCE/sessoes/2026-11-28_sofia-manus-artifact-persistence-implementation-01.md`.
 - Estratégia inicial: SCP consulta `task.listMessages`, baixa `assistant_message.attachments[].url` e persiste os bytes no diretório privado do proprietário/tarefa; não há segredo SCP entregue ao agente nem endpoint de upload Manus específico.
 - Estado: código no main e deploy Render live; build concluído. Teste ponta a ponta com nova execução e verificação de integridade pendentes.
+
+
+## Registro lateral — ciclo de conhecimento por MeshWalker (2026-11-28)
+
+- `BCE/temas/persistencia-memoria-e-base-vetorial.md` — DOM-07 v0.1.0 criado como referência para BCE individual, extrações externas transitórias do SWE, BBC interna preservada pelo SCP e curadoria isolada por MeshWalker.
+- `BCE/sessoes/2026-11-28_definicao-ciclo-conhecimento-swe-scp-bbc-bce.md` — relatório da definição arquitetural e requisitos derivados.
+- `BCE/artefatos/ciclo-conhecimento-meshwalker.svg` — infográfico vetorial dos dois ciclos e do isolamento por identidade.
+- Estado: definições conceituais consolidadas; implementação, schemas, buckets, triggers e políticas ainda exigem auditoria técnica. Não declara conformidade de produção.
