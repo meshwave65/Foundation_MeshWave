@@ -180,3 +180,15 @@ O registro é conceitual; não confirma a implementação do DID único, agrega�
 - **Motivo:** evitar que o ambiente de execução do SCP imponha infraestrutura e credenciais globais a todos os proprietários e permitir que cada MeshWalker conecte recursos próprios ou de terceiros.
 - **Limites:** a decisão consolida a arquitetura conceitual e os requisitos. Não declara implementados Workspace Manager, Resource Registry, Credential Manager, adaptadores, schemas, migração ou montagem pós-login.
 - **Referências:** [DOM-06 §19.17](temas/sofia-agentes-missoes-e-oraculo.md#1917-workspace-operacional-federado-do-scp); [DOM-07 §13](temas/persistencia-memoria-e-base-vetorial.md#13-fronteira-com-o-workspace-operacional-federado-do-scp); [checkpoint 2026-11-29](sessoes/2026-11-29_workspace-operacional-federado-scp.md).
+
+
+### DEC-BCE-016 — Fluxo direto na main para evolução do SCP
+
+- **Data:** 2026-11-29
+- **Estado:** ADOTADA — regra operacional para o repositório `meshwave65/SofiaControlPanel`.
+- **Decisão:** O fluxo padrão de desenvolvimento corretivo do SCP ocorre diretamente na branch `main`. Não criar branches paralelas de desenvolvimento/teste nem PRs intermediários por padrão. O agente realiza alterações pequenas e rastreáveis em commits na `main`; CI e deploy configurados são verificados; o responsável valida o resultado funcional em produção. Se houver falha, o agente corrige na própria `main` ou restaura um commit estável de forma rastreável.
+- **Motivo:** evitar acúmulo de branches que nunca são incorporadas, duplicação de trabalho e transferência ao responsável de uma revisão técnica de diffs/merges que ele não tem condições de executar. O histórico de commits da `main` preserva os pontos anteriores e permite recuperação controlada.
+- **Responsabilidades:** o agente responde pela análise técnica, implementação, CI, deploy, diagnóstico e reversão. O responsável avalia o comportamento observável e informa se o resultado funcional atende ao esperado.
+- **Salvaguardas:** não usar force-push nem reescrever histórico publicado; confirmar CI e deploy efetivos; distinguir testes automatizados do aceite funcional; manter commits pequenos e reversíveis. Exceções de branch/PR somente diante de impedimento técnico concreto, exigência de proteção do repositório ou autorização explícita.
+- **Limite:** decisão específica do fluxo de desenvolvimento do SCP; não generalizar automaticamente para outros repositórios/pipelines. A decisão não declara que branches antigas estejam incorporadas à `main`.
+- **Referências:** [DOM-06 §19.18](temas/sofia-agentes-missoes-e-oraculo.md#1918-fluxo-operacional-de-desenvolvimento-e-validacao-do-scp); [checkpoint 2026-11-29](sessoes/2026-11-29_scp-fluxo-direto-main.md); [protocolo de recontextualização](../PROTOCOLO_RECONTEXTUALIZACAO.md).
