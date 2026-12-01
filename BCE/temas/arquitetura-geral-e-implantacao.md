@@ -6,8 +6,8 @@
 |---|---|
 | ID curatorial | `DOM-02` |
 | Status | `REVISÃO` — síntese conceitual; arquitetura, cronograma e implantação não validados |
-| Versão do documento | `0.1.3` |
-| Última atualização | `2026-10-26` |
+| Versão do documento | `0.1.4` |
+| Última atualização | `2026-12-01` |
 | Curador | `Manus — curadoria BCE MeshWave` |
 | Confiança geral | Média para a existência da proposta arquitetural; baixa para vigência, implantação e funcionamento |
 | Documento relacionado no índice | `BCE/INDICE_CURATORIAL.md` — DOM-02 |
@@ -203,7 +203,7 @@ O usuário identificou o desenho CLA como referência visual para continuidade, 
 - `DOM-03` — definir enlaces, encaminhamento, CLA/CPA/Geohash, roteamento e fallback.
 - `DOM-04` — SSI/DIDs, identidade de nós e privacidade de dados contextuais.
 - `DOM-05` — ARC, Bayes, reputação e segurança contextual.
-- `DOM-06` — SOFIA e seus papéis de agentes/orquestração; a proposta de modularização lógica interna (SCP como core de controle/orquestração e execução fatorável) está detalhada em [DOM-06 §19.19](sofia-agentes-missoes-e-oraculo.md#1919-modularizacao-logica-interna-da-sofia); não implica microsserviços nem comprova implementação.
+- `DOM-06` — SOFIA e seus papéis de agentes/orquestração; a proposta de modularização lógica interna (SCP como core de controle/orquestração e execução fatorável) está detalhada em [DOM-06 §19.19](sofia-agentes-missoes-e-oraculo.md#1919-modularizacao-logica-interna-da-sofia). O modelo operacional de Workers generalistas que assumem Personas e carregam Skills/ferramentas por missão, com evolução orientada por OR/FOR/Oráculo, está registrado em [DOM-06 §19.21](sofia-agentes-missoes-e-oraculo.md#1921-modelo-operacional-de-workers-generalistas-personas-e-evolucao-continua). São definições conceituais; não implicam microsserviços nem comprovam implementação.
 - `DOM-11` — hardware/dispositivos e recursos edge.
 - `DOM-12` — repositórios, versões e alegado protótipo Python.
 - `DOM-14` — segurança, privacidade e governança.
@@ -234,6 +234,7 @@ Os `links.txt` de E02, E04 e E06 têm zero bytes. Busca no repositório não loc
 | `0.1.1` | 2026-10-19 | Integra a auditoria direta F3.1/E003, confirma a natureza visual da grade e qualifica como ausentes a planilha, o contexto e parâmetros que definiriam a interpretação. | Classificação `BCE/fontes/CLASSIFICACAO_F3_1_DOM01_E003.md`; pré-registro `BCE/sessoes/2026-10-19_f3-1-dom01-e003-abertura.md`; atualização desta sessão. |
 | `0.1.2` | 2026-10-26 | Integra a auditoria direta F3.1/L002-03: confirma matriz de fases/segmentos, duplicação visual e ausência dos roteiros/código; reforça a classificação de roadmap não implantado e acrescenta C11/E09. | `BCE/fontes/CLASSIFICACAO_F3_1_L002-03.md`; `BCE/sessoes/2026-10-26_f3-1-l002-03-abertura.md`; commit desta atualização. |
 | `0.1.3` | 2026-11-29 | Acrescenta referência cruzada à proposta conceitual de modularização lógica interna da SOFIA, cuja fonte canônica é DOM-06 §19.19; não altera a arquitetura geral nem declara módulos implementados. | DOM-06 §19.19; checkpoint `BCE/sessoes/2026-11-29_sofia-modularizacao-logica.md`. |
+| `0.1.4` | 2026-12-01 | Acrescenta referência cruzada ao modelo operacional conceitual de Workers generalistas, Personas por missão, Skills/ferramentas contextuais e evolução OR/FOR/Oráculo, cuja fonte canônica é DOM-06 §19.21; não altera a arquitetura geral nem declara implementação. | DOM-06 §19.21; checkpoint `BCE/sessoes/2026-12-01_modelo-operacional-sofia-e-comparacao-anthropic.md`. |
 
 ## 14. Próximo passo de curadoria
 
