@@ -6,8 +6,8 @@
 |---|---|
 | ID curatorial | `DOM-06` |
 | Status | `REVISÃO` |
-| Versão do documento | `0.3.19` |
-| Última atualização | `2026-11-29` |
+| Versão do documento | `0.3.20` |
+| Última atualização | `2026-12-01` |
 | Curador(es) | Agente BCE MeshWave |
 | Confiança geral | `média-baixa` |
 | Documento relacionado no índice | [`BCE/INDICE_CURATORIAL.md`](../INDICE_CURATORIAL.md) |
@@ -596,6 +596,8 @@ F2.6-09 usa o rótulo “Ciclo de Processamento Atômico (CPA)”, mas não desc
 | `0.3.12` | `2026-11-28` | Consolida proposta técnica incremental para reserva local/DB, status DISPATCHED, agente busy/fail, aceite Manus running, reconciliação de timeout, retry/redispatch, testes e pendências de compatibilidade da API pública. | Checkpoint `BCE/sessoes/2026-11-28_sofia-dispatch-recovery-design-01.md`; SCP OR-20261128-0011; DEC-BCE-014 e auditorias 01–08. |
 
 | `0.3.18` | `2026-11-29` | Registra a proposta conceitual de modularização lógica interna da SOFIA: SCP como core de controle/orquestração, execução fatorável em módulo especializado provisoriamente chamado SExc e possibilidade de outros módulos coesos; separa modularização lógica de microsserviços/deployments e mantém nomes, contratos e implementação em aberto. | Checkpoint `BCE/sessoes/2026-11-29_sofia-modularizacao-logica.md`; conversa com o responsável em 2026-11-29. |
+| `0.3.19` | `2026-11-29` | Acrescenta §19.20 para reservar o inventário de propostas abandonadas e caminhos sem saída; a auditoria histórica permanece pendente. | Checkpoint `BCE/sessoes/2026-11-29_memoria-institucional-caminhos-abandonados.md`. |
+| `0.3.20` | `2026-12-01` | Registra em §19.21 o modelo operacional de Workers generalistas, Personas por missão, carregamento contextual de Skills/ferramentas, agentes como abstração de visualização e ciclo de evolução OR/FOR/Oráculo; separa avaliação comparativa com a Anthropic de fato externo comprovado e preserva o retorno à tarefa de dispatch do SCP. | Checkpoint `BCE/sessoes/2026-12-01_modelo-operacional-sofia-e-comparacao-anthropic.md`; conversa com o responsável em 2026-12-01. |
 
 > A convenção comunicada para versionamento do sistema MeshWave considera o estado atual dos módulos como versão `1.0` e incrementos futuros como `1.01`, `1.02` etc. Essa convenção de versão de produto não altera retroativamente o histórico numérico deste documento curatorial; a versão do módulo SOFIA/API em si permanece **não confirmada** nas fontes analisadas.
 
@@ -987,4 +989,67 @@ Cada caso identificado deverá preservar formulação original, origem/data, con
 - [DOM-02 — Arquitetura geral e implantação](arquitetura-geral-e-implantacao.md): referência à decomposição lógica interna do SOFIA no contexto da arquitetura geral.
 - [DOM-15 — APIs, integrações e protocolos](apis-integracoes-e-protocolos.md): contratos entre módulos deverão ser registrados aqui quando forem efetivamente especificados; esta conversa ainda não os define.
 - [Checkpoint — modularização lógica interna da SOFIA](../sessoes/2026-11-29_sofia-modularizacao-logica.md): proveniência, classificação, limites e impactos desta atualização.
+
+## 19.21 Modelo operacional de Workers generalistas, Personas e evolução contínua (2026-12-01)
+
+### Contexto
+
+Durante uma tarefa principal de diagnóstico do pipeline de despacho do SCP, surgiu uma discussão lateral sobre a semelhança entre a sistemática da SOFIA e a abordagem da Anthropic. O responsável afirmou que a abordagem da SOFIA é equivalente à discutida da Anthropic e, em determinados aspectos, mais avançada. O conteúdo conceitual foi registrado aqui para preservar o conhecimento sem alterar a prioridade da tarefa principal.
+
+### Modelo operacional descrito pelo responsável
+
+- **Worker generalista:** unidade executora de propósito geral. Não é concebida como especialista fixa de um domínio.
+- **Persona:** configuração contextual que o Worker assume para atender a uma missão específica, definindo papel, comportamento, responsabilidades e modo de atuação. “Persona” é a terminologia original utilizada na concepção; não deve ser substituída por “Skill”.
+- **Skills:** capacidades, procedimentos ou conhecimentos reutilizáveis que o Worker carrega conforme as necessidades da missão. Skill e Persona são dimensões distintas: uma configura como o Worker atua; a outra fornece capacidade para executar partes do trabalho.
+- **Ferramentas:** recursos e interfaces operacionais selecionados/carregados conforme a missão. Não são Personas nem Skills.
+- **Missão:** objetivo contextualizado que determina o trabalho, as entradas, as restrições e o resultado esperado.
+- **Agente:** abstração humana de organização e visualização do processo. A existência de um rótulo ou representação de agente não implica, por si só, uma entidade cognitiva autônoma e permanentemente especializada.
+- **OR, FOR e Oráculo:** componentes do ciclo proposto de avaliação, feedback e evolução do sistema. OR/FOR fornecem registros para análise; o Oráculo consome esses registros e orienta a melhoria de Personas, Skills, protocolos e do próprio sistema. As expansões exatas das siglas OR e FOR não foram reconstituídas nesta conversa e permanecem sem expansão neste registro.
+
+### Ciclo operacional e evolutivo proposto
+
+1. A missão é interpretada e contextualizada.
+2. A orquestração seleciona ou compõe a Persona adequada.
+3. Um Worker generalista assume essa Persona.
+4. O Worker carrega as Skills e ferramentas pertinentes, conforme a missão.
+5. A execução produz resultados e registros operacionais.
+6. OR/FOR alimentam a avaliação.
+7. O Oráculo identifica padrões, problemas e oportunidades de melhoria e orienta atualizações de Personas, Skills, protocolos e sistema.
+8. As capacidades atualizadas ficam disponíveis para missões posteriores.
+
+A proposta busca evolução contínua sem exigir intervenção humana em cada ciclo de análise. Isso não significa autonomia irrestrita para alterar produção, dados, políticas, credenciais ou código. Os limites de ação, validação, versionamento, aprovação, auditoria e rollback do Oráculo ainda precisam ser confrontados com as fontes canônicas e a implementação efetiva.
+
+### Relação com a abordagem da Anthropic
+
+A comparação foi formulada pelo responsável como equivalência de sistemática e possível avanço da SOFIA em alguns aspectos. A correspondência sugerida nesta conversa é de princípios de composição contextual do executor: base generalista, configuração por Persona, seleção de capacidades/ferramentas por missão e mecanismos de melhoria contínua.
+
+**Classificação:** avaliação comparativa/hipótese do responsável, não conclusão externa comprovada. Nesta unidade não foi recuperada uma URL, versão ou documento oficial específico da Anthropic que permita comparar mecanismos em nível de implementação. Uma conclusão de equivalência ou superioridade exige matriz comparativa explícita, fontes oficiais datadas e critérios equivalentes; não inferir identidade técnica apenas por semelhança terminológica.
+
+### Referência histórica ao Snapshot SOFIA
+
+Uma resposta anterior da conversa atribuiu ao Snapshot SOFIA v1.0, datado de 2025-08-21, um modelo em que o RH analisa a missão e atribui uma Persona; um executor generalista/“Especialista” incorpora essa Persona, consulta um índice e seleciona/carrega Skills; e Oráculos fornecem definições de Personas, Skills e protocolos.
+
+Essa referência é mediada pelo histórico conversacional. O arquivo original do Snapshot não foi localizado nem reaberto nesta atualização. A descrição deve ser confrontada com o documento original e os arquivos locais citados pelo responsável antes de ser tratada como evidência primária.
+
+### Skills e artefatos relacionados
+
+O repositório publicado já contém `skills/meshwave-bce-curation/SKILL.md`, uma skill específica para curadoria BCE, consultada nesta sessão. A conversa também menciona uma skill incipiente relacionada ao modelo operacional aqui descrito, cujos arquivos relevantes estariam em outra máquina e ainda não estavam disponíveis no repositório consultado. Não há evidência suficiente para afirmar que se trata da mesma skill. A identificação, leitura e integração desse material local permanecem pendentes; não substituir nem reclassificar a skill BCE por inferência.
+
+### Classificação e limites
+
+**Classificação:**
+- **Formulações do responsável:** Workers generalistas; Personas assumidas por missão; Skills e ferramentas carregadas contextualmente; agentes como abstração de visualização; evolução contínua por OR/FOR/Oráculo.
+- **Avaliação do responsável:** a sistemática é equivalente à discutida da Anthropic e, em alguns aspectos, mais avançada.
+- **Proposta conceitual:** ciclo de evolução contínua com Oráculo.
+- **Referência histórica mediada:** descrição do Snapshot de 2025-08-21, ainda sem fonte original reaberta.
+- **Não comprovado:** implementação integral do modelo, execução autônoma do ciclo, correspondência exata com mecanismos Anthropic ou superioridade técnica.
+- **Não decidido:** renomeação de Personas, arquitetura nova, alteração de código, automação irrestrita ou mudança de políticas.
+
+Nenhuma alteração de código, skill operacional, infraestrutura, dado ou deployment foi realizada por esta atualização documental.
+
+### Relações documentais
+
+- [DOM-02 — Arquitetura geral e implantação](arquitetura-geral-e-implantacao.md): referência ao modelo de composição operacional da SOFIA.
+- [DOM-15 — APIs, integrações e protocolos](apis-integracoes-e-protocolos.md): contratos de ferramentas e integração somente quando especificados.
+- [Checkpoint de 2026-12-01 — modelo operacional SOFIA e comparação Anthropic](../sessoes/2026-12-01_modelo-operacional-sofia-e-comparacao-anthropic.md): proveniência, classificação, limites e retorno à tarefa principal.
 
