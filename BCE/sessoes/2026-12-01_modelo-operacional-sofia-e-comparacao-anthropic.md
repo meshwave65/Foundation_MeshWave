@@ -79,30 +79,44 @@ A conversa também menciona uma skill incipiente relacionada ao modelo em discus
 
 ## 8. Tarefa principal interrompida — retorno obrigatório
 
-A tarefa principal interrompida é **limpar e diagnosticar o pipeline de despacho do SCP**, no repositório `meshwave65/SofiaControlPanel`. A prioridade explicitada pelo responsável em 2026-11-30 é descobrir por que o dispatch falhou antes de avançar para outras melhorias.
+A tarefa principal correta é **restringir a exposição pública do ecossistema MeshWave/SOFIA**, iniciada em 2026-11-21. A discussão Anthropic/Personas/Workers foi um desvio lateral e não substitui essa prioridade.
 
-### Estado recuperado da conversa
+### Objetivo e restrições originais do responsável
 
-- Supabase project ref: `ufylccbdjfzydbwhpmpp`; schema/tabela: `sofia.tasks`.
-- As missões 63–65 e 100 foram identificadas no contexto operacional.
-- Missões 65 e 100: `dispatch_failed`.
-- Missões 63 e 64: interrompidas.
-- Missão 65: falha `ERR_INVALID_ARG_TYPE` no pool de agentes; `Buffer.byteLength` recebeu o número `26`.
-- Missão 100: entrada estimada excedeu o limite de 5.000 tokens.
-- Missão 63: BP inválido e credenciais não descriptografadas.
-- Falha HTTP 401 no espelhamento GitHub foi registrada separadamente; não a tratar como causa comprovada dos erros de dispatch.
-- Último commit recente encontrado na pesquisa do repositório SCP: `0fe9b5d16c2115a7d1f4883ee53c6f31531777f4` (30/11/2026). A ponta atual de `main`, o estado local e alterações pendentes ainda precisam ser verificados na retomada.
+- Manter `Foundation_MeshWave` como a única área pública visualizável autorizada.
+- Proteger especialmente `meshwave65/SofiaControlPanel` e os demais repositórios que contenham código ou revelem estruturas internas.
+- Avaliar se é possível permitir listagem/catálogo sem conceder leitura ou download do conteúdo protegido; não presumir que o GitHub ofereça permissões públicas distintas para diretório e conteúdo.
+- Criar, em etapa própria e fora dos DOMs da BCE, um diretório de conhecimento institucional com documentos vivos e histórico sanitizado sobre MeshWave, SOFIA, projetos e informações autorizadas sobre o operador.
+- Não publicar código, estrutura interna, estratégias reservadas, credenciais, vulnerabilidades exploráveis ou informações confidenciais.
+- A proteção efetiva dos ativos depende da auditoria, da classificação e da validação humana; não privatizar repositórios, alterar permissões, políticas, endpoints, banco ou produção durante a MISSION_0030.
 
-### Próximo passo único
+### Organização canônica da tarefa
 
-Inspecionar, no estado atual de `SofiaControlPanel`, `SofiaOrchestrator.startTask`, a consulta/seleção do agente e a montagem da mensagem enviada ao Manus. Correlacionar cada falha com o caminho de código e os dados efetivos; começar pela causa do erro da missão 65 (`Buffer.byteLength` recebendo número), sem corrigir por inferência e sem avançar para otimizações até entender o dispatch.
+- **MISSION_0030 — auditoria:** tarefa operacional raiz `SCP-TASK-000054`.
+- **MISSION_0031 — proteção e diretório público de conhecimento:** tarefa operacional raiz `SCP-TASK-000055`; depende da auditoria e da aprovação humana das classificações e do plano de remediação.
+- As duas tarefas existem no Supabase MeshWave65, projeto `ufylccbdjfzydbwhpmpp`, schema `sofia`, tabela `tasks`.
+- Ambas estavam com status `PAUSED`, sem agente atribuído, na consulta read-only realizada em 2026-12-01.
+- O TR da MISSION_0030 está na versão 1, estado `AWAITING_HUMAN_VALIDATION`. O TR da MISSION_0031 também aguarda validação, mas não pode avançar antes da conclusão/aprovação da MISSION_0030.
+
+### Reconciliação Supabase/GitHub observada em 2026-12-01
+
+- `sofia.tasks` registra a tarefa 54 com `githubSyncStatus=failed` e erro HTTP 401; a tarefa 55 apresenta o mesmo problema.
+- `missions/SCP-TASK-000054.md` e `missions/SCP-TASK-000055.md` não existem na branch `main` consultada.
+- As pastas `governance/missions/0030/` e `governance/missions/0031/` também não estão presentes na árvore publicada do repositório, embora o `MISSIONS_INDEX.md` registre que seus artefatos existem no Supabase e aguardam reconciliação no GitHub.
+- O arquivo `MISSIONS_INDEX.md` informa que a série operacional tem diferença entre registros Supabase e espelhos GitHub. A sincronização é uma pendência real, não deve ser tratada como concluída.
+- Os documentos originais e TRs foram lidos diretamente das versões persistidas em `sofia.missionDocuments` / `sofia.missionDocumentVersions`. O conteúdo do TR M30 explicita auditoria sem alterações de produção, classificação PUBLICÁVEL/LISTAGEM LIMITADA/PRIVADO/RESTRITO, inventário GitHub, auditoria de SofiaControlPanel, Supabase/APIs e proposta documental sanitizada.
+
+### Próximo passo inequívoco
+
+**Submeter ao responsável a validação humana do TR da MISSION_0030.** A versão 1 do TR cobre a solicitação original e define uma auditoria baseada em evidências, com limites claros contra alterações de produção. A auditoria ainda não foi iniciada. Depois da validação, reconciliar os artefatos faltantes entre Supabase e GitHub conforme a regra de persistência dupla e executar a auditoria dentro do escopo aprovado.
 
 ### Limites para a retomada
 
-1. Confirmar branch, commit e estado de trabalho do repositório SCP antes de editar.
-2. Reabrir logs/linhas de código e dados necessários; os estados acima são contexto recuperado da conversa, não uma nova consulta ao Supabase nesta unidade.
-3. Não misturar a falha HTTP 401 do espelhamento GitHub com as falhas de dispatch sem evidência causal.
-4. Não ampliar escopo para refatoração, otimização ou redesign.
-5. Após o diagnóstico, executar a menor correção necessária, testar e registrar o resultado no fluxo canônico do SCP.
+1. Não confundir MISSION_0030/0031 com os IDs operacionais SCP-TASK-000054/000055.
+2. Não aprovar TR, retomar tarefa PAUSED, atribuir agente ou iniciar execução sem a validação/autorização humana exigida.
+3. Não alterar visibilidade de repositórios, RLS, grants, policies, endpoints, dados ou configurações de produção durante a auditoria.
+4. Não tratar o HTTP 401 de espelhamento como prova de falha de autenticação de usuários nem como evidência sobre exposição pública; é uma falha de sincronização GitHub distinta.
+5. Preservar a exigência do responsável de que Supabase e GitHub sejam persistidos e verificados em conjunto; os espelhos faltantes permanecem pendentes.
+6. A MISSION_0031 só poderá executar remediações depois da auditoria, da validação humana das classificações/plano e das autorizações específicas previstas no seu TR.
 
-**Retorno explícito:** a discussão Anthropic/Personas/Workers foi persistida como atualização lateral. A prioridade principal continua sendo o diagnóstico do dispatch do SCP, a partir de `SofiaOrchestrator.startTask`, seleção de agente e construção da mensagem Manus.
+**Retorno explícito:** a atualização lateral sobre Anthropic/Workers/Personas foi persistida. A tarefa principal retomada é a MISSION_0030 — auditoria da exposição pública MeshWave/SOFIA — e seu próximo gate é a validação humana do TR; nenhuma alteração de acesso ou produção foi realizada.
