@@ -6,7 +6,7 @@
 |---|---|
 | ID curatorial | `DOM-06` |
 | Status | `REVISÃO` |
-| Versão do documento | `0.3.20` |
+| Versão do documento | `0.3.21` |
 | Última atualização | `2026-12-01` |
 | Curador(es) | Agente BCE MeshWave |
 | Confiança geral | `média-baixa` |
@@ -598,6 +598,7 @@ F2.6-09 usa o rótulo “Ciclo de Processamento Atômico (CPA)”, mas não desc
 | `0.3.18` | `2026-11-29` | Registra a proposta conceitual de modularização lógica interna da SOFIA: SCP como core de controle/orquestração, execução fatorável em módulo especializado provisoriamente chamado SExc e possibilidade de outros módulos coesos; separa modularização lógica de microsserviços/deployments e mantém nomes, contratos e implementação em aberto. | Checkpoint `BCE/sessoes/2026-11-29_sofia-modularizacao-logica.md`; conversa com o responsável em 2026-11-29. |
 | `0.3.19` | `2026-11-29` | Acrescenta §19.20 para reservar o inventário de propostas abandonadas e caminhos sem saída; a auditoria histórica permanece pendente. | Checkpoint `BCE/sessoes/2026-11-29_memoria-institucional-caminhos-abandonados.md`. |
 | `0.3.20` | `2026-12-01` | Registra em §19.21 o modelo operacional de Workers generalistas, Personas por missão, carregamento contextual de Skills/ferramentas, agentes como abstração de visualização e ciclo de evolução OR/FOR/Oráculo; separa avaliação comparativa com a Anthropic de fato externo comprovado e preserva o retorno à tarefa de dispatch do SCP. | Checkpoint `BCE/sessoes/2026-12-01_modelo-operacional-sofia-e-comparacao-anthropic.md`; conversa com o responsável em 2026-12-01. |
+| `0.3.21` | `2026-12-01` | Corrige o checkpoint e a referência à tarefa principal interrompida: trata-se da MISSION_0030 (auditoria da exposição pública MeshWave/SOFIA; SCP-TASK-000054), não do diagnóstico do dispatch SCP. A comparação Anthropic/Workers/Personas permanece atualização lateral. | Checkpoint `BCE/sessoes/2026-12-01_modelo-operacional-sofia-e-comparacao-anthropic.md`; reconciliação do histórico em 2026-12-01. |
 
 > A convenção comunicada para versionamento do sistema MeshWave considera o estado atual dos módulos como versão `1.0` e incrementos futuros como `1.01`, `1.02` etc. Essa convenção de versão de produto não altera retroativamente o histórico numérico deste documento curatorial; a versão do módulo SOFIA/API em si permanece **não confirmada** nas fontes analisadas.
 
@@ -994,7 +995,7 @@ Cada caso identificado deverá preservar formulação original, origem/data, con
 
 ### Contexto
 
-Durante uma tarefa principal de diagnóstico do pipeline de despacho do SCP, surgiu uma discussão lateral sobre a semelhança entre a sistemática da SOFIA e a abordagem da Anthropic. O responsável afirmou que a abordagem da SOFIA é equivalente à discutida da Anthropic e, em determinados aspectos, mais avançada. O conteúdo conceitual foi registrado aqui para preservar o conhecimento sem alterar a prioridade da tarefa principal.
+Durante a tarefa principal de restringir a exposição pública do ecossistema MeshWave/SOFIA (MISSION_0030 — auditoria; SCP-TASK-000054), surgiu uma discussão lateral sobre a semelhança entre a sistemática da SOFIA e a abordagem da Anthropic. O responsável afirmou que a abordagem da SOFIA é equivalente à discutida da Anthropic e, em determinados aspectos, mais avançada. O conteúdo conceitual foi registrado aqui para preservar o conhecimento sem alterar a prioridade da auditoria de exposição pública.
 
 ### Modelo operacional descrito pelo responsável
 
