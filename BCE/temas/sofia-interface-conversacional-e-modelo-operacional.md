@@ -6,8 +6,8 @@
 |---|---|
 | ID curatorial | `DOM-08` |
 | Status | `CONCEITO CONSOLIDADO — especificação inicial; implementação a verificar` |
-| Versão do documento | `0.1.0` |
-| Última atualização | `2026-12-01` |
+| Versão do documento | `0.2.0` |
+| Última atualização | `2026-12-02` |
 | Origem | Visão e definições do responsável, registradas em conversa em 2026-12-01 |
 | Confiança sobre a visão | Alta — definição explícita do responsável |
 | Confiança sobre o estado implementado | Não avaliada neste documento |
@@ -52,58 +52,64 @@ A imagem original deve ser preservada sem alterações e usada como referência 
 
 ### 3.2 Três áreas funcionais
 
-A interface é composta por três áreas que podem coexistir no desktop e funcionar individualmente em telas menores:
+A interface é composta por três painéis adjacentes, na ordem fixa **EM → CT → DV**. Eles pertencem à mesma experiência e sessão, e não são aplicações independentes:
 
-**Área A — Navegação (lateral esquerda)**
-- acesso a conversas e áreas do sistema, como Missões, Agentes, ManagerMessage, Relatórios, Documentos, Configurações e Ajuda;
-- recolhível no desktop;
-- no smartphone, aberta sob demanda como uma cortina/drawer;
+**EM — Esquerda / Menu**
+- navegação por conversas e áreas do sistema, como Missões, Agentes, ManagerMessage, Relatórios, Documentos, Configurações e Ajuda;
+- painel lateral esquerdo, expansível e recolhível por uma aba persistente;
 - itens e nomenclaturas definitivos devem respeitar a organização real do SCP; a lista do mockup é referência visual, não inventário confirmado de funcionalidades.
 
-**Área B — Conversação (região central)**
-- histórico e continuidade da conversa;
-- mensagens do usuário e de SOFIA;
+**CT — Centro / Texto**
+- painel central de conversação, que permanece sempre visível;
+- histórico e continuidade da conversa, mensagens do usuário e de SOFIA;
 - apresentação de interpretações, perguntas de esclarecimento, confirmações, resultados, tabelas, indicadores, documentos e arquivos;
 - entrada textual, anexos e controles de voz;
-- possibilidade de abrir conteúdo contextual, como lista ou detalhes de missões, sem transformar a navegação administrativa na experiência obrigatória.
+- possibilidade de apresentar conteúdo contextual, como lista ou detalhes de missões.
 
-**Área C — SOFIA e contexto visual (região direita)**
-- representação visual/ avatar de SOFIA;
-- estados visuais da interação por voz;
-- mensagens ou indicadores contextuais da assistente;
-- resumo do sistema e informações operacionais relevantes;
-- painéis adicionais devem aparecer conforme a necessidade, sem competir com a conversa.
+**DV — Direita / Voz**
+- painel lateral direito dedicado à interação por voz;
+- representação visual/avatar de SOFIA e estados da interação por voz;
+- mensagens ou indicadores contextuais da assistente, resumo do sistema e informações operacionais relevantes;
+- expansível e recolhível por uma aba persistente.
 
-As três áreas são perspectivas da mesma experiência e sessão, não aplicações independentes.
+As três áreas permanecem na mesma composição horizontal. O CT não é substituído quando EM ou DV são recolhidos; ele recebe o espaço liberado.
 
 ## 4. Comportamento responsivo e PWA
 
-### 4.1 Desktop
+### 4.1 Regra comum a desktop e smartphone/PWA
 
-No desktop, as três áreas podem permanecer visíveis simultaneamente, seguindo a composição do mockup oficial: navegação à esquerda, conversa ao centro e SOFIA/contexto visual à direita. A navegação pode ser recolhida para ampliar a área conversacional.
+O modelo de três painéis redimensionáveis é o mesmo em desktop e smartphone/PWA. A adaptação ocorre pela largura física disponível, não pela substituição da interface por três páginas independentes. A ordem horizontal permanece **EM → CT → DV** e o painel CT permanece sempre visível.
 
-### 4.2 Smartphone
+### 4.2 Abas laterais e recolhimento
 
-No smartphone, não se deve simplesmente comprimir as três colunas do desktop. Apenas uma das três áreas principais fica em primeiro plano por vez, com transição entre elas:
+- EM possui uma aba de recolhimento/expansão junto à borda esquerda do CT. Ao acioná-la, EM recolhe ou expande horizontalmente; o CT redimensiona-se para receber ou devolver o espaço correspondente.
+- DV possui uma aba de recolhimento/expansão junto à borda direita do CT. Ao acioná-la, DV recolhe ou expande horizontalmente; o CT redimensiona-se para receber ou devolver o espaço correspondente.
+- EM e DV são controlados independentemente. As duas laterais podem estar abertas, apenas uma aberta ou ambas recolhidas.
+- O conteúdo dos painéis permanece preservado ao recolher; recolher não encerra sessão, não apaga conteúdo e não reinicia a interação.
 
-- **Navegação:** aparece quando o usuário abre a cortina lateral; ao selecionar um destino, a área correspondente assume a tela.
-- **Conversação:** é a tela padrão no uso textual; ocupa a área útil e mantém acesso contextual à navegação e a conteúdos como missões.
-- **SOFIA:** pode ocupar a tela quando o usuário escolhe a visualização da assistente ou quando o modo de voz é iniciado.
+### 4.3 Dimensionamento de referência
 
-A navegação entre áreas não deve interromper a sessão, apagar a conversa ou reiniciar o contexto. A apresentação de listas e detalhes, como missões, pode ocorrer como visualização contextual dentro do fluxo conversacional ou como área dedicada, conforme a interação exigir.
+Para raciocinar sobre a geometria, considera-se a largura total normalizada em 100 unidades. Cada painel aberto ocupa nominalmente cerca de 33 unidades; cada painel lateral recolhido conserva uma aba de 3 unidades. O espaço liberado pela lateral recolhida é transferido ao CT, sem sobreposição ou deslocamento para outra camada.
 
-### 4.3 Modo texto
+| Estado | EM | CT | DV | Regra |
+|---|---:|---:|---:|---|
+| Todos abertos | 33 | 33 | 33 | Três áreas com aproximadamente 1/3 cada |
+| EM recolhida | 3 | 63 | 33 | As 30 unidades liberadas por EM passam ao CT; CT começa após a aba esquerda |
+| DV recolhida | 33 | 63 | 3 | As 30 unidades liberadas por DV passam ao CT; CT termina antes da aba direita |
+| EM e DV recolhidas | 3 | 94 | 3 | CT ocupa todo o espaço entre as duas abas |
 
-- A conversa central é a apresentação prioritária.
-- O usuário pode abrir a navegação lateral e acessar Missões ou outras áreas.
-- A visualização de SOFIA e o resumo do sistema continuam acessíveis, mas não precisam ocupar a tela durante toda a conversa textual.
+Os valores 33 são aproximações de 1/3; por isso, os estados com apenas uma lateral recolhida somam 99 unidades na representação inteira. A implementação deve resolver a fração residual por dimensionamento proporcional/flexível, sem alterar a regra conceitual de transferência integral do espaço liberado ao CT.
 
-### 4.4 Modo voz
+### 4.4 Transição e geometria — sem sobreposição
 
-- A área visual de SOFIA assume o primeiro plano no smartphone.
-- A representação de SOFIA acompanha a interação enquanto ouve, processa e responde, com estados visuais inteligíveis.
-- A conversa e seu contexto permanecem contínuos; a voz é outra modalidade da mesma sessão, não uma conversa separada.
-- O acesso a texto, navegação ou informações complementares deve continuar disponível sem encerrar a interação por voz.
+Expandir ou recolher EM/DV provoca uma transição animada de redimensionamento dos painéis adjacentes. Os três painéis continuam lado a lado, cada um ocupando sua própria faixa de largura. Não há drawer sobreposto, camada flutuante ou painel cobrindo o CT. A aba permanece acessível na borda do painel recolhido.
+
+### 4.5 Prioridade dos modos texto e voz
+
+- O CT é a área padrão e permanente da interação textual.
+- EM fornece navegação e acesso a áreas do sistema sem substituir a conversa central.
+- DV fornece a interação por voz e a representação visual de SOFIA; pode ser expandida quando o usuário quiser interagir por voz.
+- Texto e voz continuam vinculados à mesma sessão e ao mesmo contexto; expandir ou recolher painéis não cria outra conversa.
 
 ## 5. Modelo operacional conversacional
 
@@ -165,12 +171,14 @@ Quando o usuário solicitar uma informação, SOFIA pode apresentá-la diretamen
 |---|---|---|
 | UX-01 | Conversação textual como experiência principal | Aceito conceitualmente |
 | UX-02 | Três áreas: navegação, conversa e SOFIA/contexto visual | Aceito conceitualmente |
-| UX-03 | Desktop pode exibir as três áreas simultaneamente | Aceito conceitualmente |
-| UX-04 | Smartphone apresenta uma área principal por vez | Aceito conceitualmente |
-| UX-05 | Navegação mobile abre sob demanda como cortina/drawer | Aceito conceitualmente |
-| UX-06 | Modo texto prioriza a conversa | Aceito conceitualmente |
-| UX-07 | Modo voz prioriza a representação visual de SOFIA | Aceito conceitualmente |
-| UX-08 | Alternar áreas/modos preserva a mesma sessão e contexto | Aceito conceitualmente |
+| UX-03 | Desktop apresenta EM, CT e DV lado a lado, com largura redimensionável | Aceito conceitualmente |
+| UX-04 | Smartphone/PWA usa o mesmo modelo de três painéis adjacentes, adaptado à largura disponível | Aceito conceitualmente |
+| UX-05 | EM e DV possuem abas persistentes para recolhimento/expansão independentes | Aceito conceitualmente |
+| UX-06 | CT permanece sempre visível e recebe o espaço liberado pelas laterais recolhidas | Aceito conceitualmente |
+| UX-07 | Recolhimento/expansão redimensiona os painéis; não há sobreposição | Aceito conceitualmente |
+| UX-08 | Alternar estados dos painéis preserva a mesma sessão e contexto | Aceito conceitualmente |
+| UX-09 | EM, CT e DV seguem a ordem horizontal fixa e os dimensionamentos de referência do §4.3 | Aceito conceitualmente |
+| UX-10 | Modo texto prioriza CT; modo voz utiliza DV | Aceito conceitualmente |
 | OP-01 | Usuário expressa necessidades sem conhecer estruturas internas do SCP | Aceito conceitualmente |
 | OP-02 | SOFIA interpreta a intenção e conduz os fluxos internos | Aceito conceitualmente |
 | OP-03 | Aprovação natural inequívoca pode equivaler à ação formal correspondente | Aceito conceitualmente; regras de autorização a especificar |
@@ -205,6 +213,7 @@ Também não afirma que qualquer requisito esteja implementado no SCP atual. A a
 | Versão | Data | Alteração |
 |---|---|---|
 | 0.1.0 | 2026-12-01 | Registro inicial da visão conversacional de SOFIA, das três áreas de interface, do comportamento desktop/PWA mobile, dos modos texto/voz e da tradução de intenções em fluxos internos do SCP. |
+| 0.2.0 | 2026-12-02 | Refinamento aprovado do modelo responsivo: EM/CT/DV como painéis adjacentes redimensionáveis, abas laterais independentes, CT sempre visível e sem sobreposição; inclusão das proporções de referência e dos estados de recolhimento. |
 
 ## 12. Auditoria preliminar e próximo passo
 
