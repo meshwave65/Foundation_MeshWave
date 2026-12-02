@@ -100,7 +100,9 @@ O mockup de SOFIA foi identificado no DOM-08 por nome e hash, mas o binário ain
 - Oferece mecanismos de aprovação humana inline e adaptadores para diferentes backends, incluindo runtime customizado.
 - O projeto já utiliza React 19 e shadcn/ui; o repositório declara integração com o ecossistema React e fornece componentes personalizáveis.
 
-**Avaliação preliminar:** é o candidato mais aderente para evitar construir manualmente a camada de chat. Deve ser testado em uma rota/protótipo isolado, preservando a identidade visual do mockup. Não adotar automaticamente o backend Vercel AI SDK: primeiro testar integração com o backend tRPC e o modelo de mensagens já existente.
+**Detalhe técnico confirmado na documentação oficial:** o `LocalRuntime` conecta um backend próprio por meio de um `ChatModelAdapter`, sem exigir reescrita do backend. O runtime pode gerir a experiência de chat e o adaptador traduzir a solicitação para a API existente. Para persistência durável, é necessário configurar um adapter de histórico ou integrar o runtime ao estado externo já mantido pelo SCP. Os adapters de speech/dictation cobrem leitura de respostas em voz alta e ditado no composer; isso não equivale, por si só, a uma conversa full-duplex em tempo real.
+
+**Avaliação preliminar:** é o candidato mais aderente para evitar construir manualmente a camada de chat. Deve ser testado em uma rota/protótipo isolado, preservando a identidade visual do mockup. A integração com o backend tRPC e a persistência atual é tecnicamente plausível via adaptador customizado; precisa ser comprovada em um spike pequeno. Não adotar automaticamente o backend Vercel AI SDK.
 
 Fontes: README/repositório oficial e documentação do projeto, consultados em 2026-12-02.
 
@@ -146,7 +148,7 @@ Fonte: documentação oficial AI SDK UI, consultada em 2026-12-02.
 ## 4. Recomendação de menor esforço
 
 1. **Preservar a base atual:** React/Vite, Tailwind, shadcn/ui, tRPC, Supabase Auth, Drizzle e PWA.
-2. **Prototipar assistant-ui isoladamente:** verificar se pode substituir a camada visual/composer de Messages sem substituir a persistência, os procedimentos tRPC ou o serviço de IA.
+2. **Prototipar assistant-ui isoladamente:** usar `LocalRuntime` com `ChatModelAdapter` customizado ou `ExternalStoreRuntime`, conforme o teste de integração indicar; preservar persistência, procedimentos tRPC e serviço de IA. O adapter de histórico deve ser testado para garantir continuidade entre sessões.
 3. **Usar a conversa geral existente como ponto de integração:** evitar criar um segundo sistema de mensagens antes de avaliar os limites do modelo atual.
 4. **Evoluir o layout a partir do DashboardLayout:** avaliar a composição de três áreas, sem reescrever navegação ou rotas administrativas que já funcionam.
 5. **Manter as áreas administrativas acessíveis:** Missões, Agentes e Message Manager continuam disponíveis como visões especializadas, mas deixam de ser a interface obrigatória para o usuário comum.
@@ -169,6 +171,8 @@ Fonte: documentação oficial AI SDK UI, consultada em 2026-12-02.
 
 A hipótese de que precisamos construir todo o Shangrillah do zero está incorreta. O SCP já contém a base tecnológica, navegação recolhível, PWA inicial, autenticação Supabase, persistência de mensagens e ferramentas de SOFIA para consultar e operar o sistema.
 
-A maior oportunidade de reutilização identificada é **assistant-ui para a experiência de chat**, conectado inicialmente ao backend existente. Para voz em tempo real, **LiveKit** é um candidato para avaliação posterior.
+A maior oportunidade de reutilização identificada é **assistant-ui para a experiência de chat**, conectado inicialmente ao backend existente por um adapter customizado. A documentação oficial descreve exatamente esse cenário: chat em cima de uma API própria, sem reescrever o backend. A persistência existente deve continuar sendo a fonte durável do histórico; o protótipo precisa comprovar essa integração antes de qualquer adoção.
+
+Os adapters de speech/dictation do assistant-ui podem cobrir leitura de respostas e ditado, mas não resolvem a experiência de voz conversacional em tempo real. Para essa etapa posterior, **LiveKit** é candidato a avaliação.
 
 Nenhuma alteração foi feita no repositório SofiaControlPanel. Este relatório registra apenas evidências de código e pesquisa; as recomendações ainda precisam ser validadas por um protótipo técnico pequeno e pelos testes dos fluxos pendentes.
