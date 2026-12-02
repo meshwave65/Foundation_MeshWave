@@ -6,7 +6,7 @@
 |---|---|
 | ID curatorial | `DOM-06` |
 | Status | `REVISÃO` |
-| Versão do documento | `0.3.22` |
+| Versão do documento | `0.3.23` |
 | Última atualização | `2026-12-02` |
 | Curador(es) | Agente BCE MeshWave |
 | Confiança geral | `média-baixa` |
@@ -600,6 +600,7 @@ F2.6-09 usa o rótulo “Ciclo de Processamento Atômico (CPA)”, mas não desc
 | `0.3.20` | `2026-12-01` | Registra em §19.21 o modelo operacional de Workers generalistas, Personas por missão, carregamento contextual de Skills/ferramentas, agentes como abstração de visualização e ciclo de evolução OR/FOR/Oráculo; separa avaliação comparativa com a Anthropic de fato externo comprovado e preserva o retorno à tarefa de dispatch do SCP. | Checkpoint `BCE/sessoes/2026-12-01_modelo-operacional-sofia-e-comparacao-anthropic.md`; conversa com o responsável em 2026-12-01. |
 | `0.3.21` | `2026-12-01` | Corrige o checkpoint e a referência à tarefa principal interrompida: trata-se da MISSION_0030 (auditoria da exposição pública MeshWave/SOFIA; SCP-TASK-000054), não do diagnóstico do dispatch SCP. A comparação Anthropic/Workers/Personas permanece atualização lateral. | Checkpoint `BCE/sessoes/2026-12-01_modelo-operacional-sofia-e-comparacao-anthropic.md`; reconciliação do histórico em 2026-12-01. |
 | `0.3.22` | `2026-12-02` | Registra a prioridade explícita de estabilizar e comprovar o pipeline SCP com uma missão real ponta a ponta antes de implementar lógica da UI; separa o critério de aceite, salvaguardas e achados históricos que precisam ser revalidados. | DEC-BCE-019; checkpoint `BCE/sessoes/2026-12-02_prioridade-pipeline-missoes-ponta-a-ponta.md`. |
+| `0.3.23` | `2026-12-02` | Registra a primeira inspeção estática read-only do código atual do SCP: fluxo de criação, callback, claim, Manus e sincronização; confirma PROGRESS antes do POST/`manusTaskId` e lista evidências de runtime ainda ausentes. | Checkpoint `BCE/sessoes/2026-12-02_auditoria-estatica-inicial-pipeline-scp.md`; blobs de código registrados em §19.23. |
 
 > A convenção comunicada para versionamento do sistema MeshWave considera o estado atual dos módulos como versão `1.0` e incrementos futuros como `1.01`, `1.02` etc. Essa convenção de versão de produto não altera retroativamente o histórico numérico deste documento curatorial; a versão do módulo SOFIA/API em si permanece **não confirmada** nas fontes analisadas.
 
@@ -991,6 +992,53 @@ Cada caso identificado deverá preservar formulação original, origem/data, con
 - [DOM-02 — Arquitetura geral e implantação](arquitetura-geral-e-implantacao.md): referência à decomposição lógica interna do SOFIA no contexto da arquitetura geral.
 - [DOM-15 — APIs, integrações e protocolos](apis-integracoes-e-protocolos.md): contratos entre módulos deverão ser registrados aqui quando forem efetivamente especificados; esta conversa ainda não os define.
 - [Checkpoint — modularização lógica interna da SOFIA](../sessoes/2026-11-29_sofia-modularizacao-logica.md): proveniência, classificação, limites e impactos desta atualização.
+
+## 19.23 Primeira inspeção estática do pipeline atual em main (2026-12-02)
+
+Inspeção somente de leitura do código versionado em `meshwave65/SofiaControlPanel`, branch `main`. Nenhum banco, missão, agente, serviço, deployment ou código foi alterado. Este registro é um diagnóstico estático inicial, não prova de execução em produção nem identificação definitiva da causa raiz.
+
+### Fluxo observado no código
+
+1. **Criação humana via conversa geral:** `createMissionFromGeneralMessage` persiste solicitação original e TR; a missão nasce `PAUSED` com `manusStatus=awaiting_tr_validation`. O operador valida o TR em `tasks.documents.validateTR`, que grava a versão VALIDATED, move a missão para `STAGED` e define `dispatch_pending`.
+2. **Criação sistêmica:** `tasks.createSystem` gera TR automaticamente; `createMissionWithInitialDocuments` persiste solicitação/TR e cria FR inicial, valida o TR e move a missão para `STAGED`. Após a transação, o código tenta espelhar no GitHub e atualiza o marcador de despacho conforme o resultado.
+3. **Callback de despacho:** a migration `0003_automatic_task_dispatch.sql` instala trigger após INSERT/UPDATE de `statusId` ou `agentId` quando a tarefa entra em `STAGED`; o trigger define `dispatch_pending`, lê URL/segredo do Vault e chama `/api/internal/task-dispatch` via `net.http_post`. O endpoint valida o segredo e chama `SofiaOrchestrator.startTask`.
+4. **Reserva e criação da execução externa:** `startTask` valida autorização/TR e prepara o prompt; `claimStagedTaskWithAvailableAgent` faz claim transacional, atribui agente e muda a tarefa de `STAGED` para `PROGRESS`. Só depois o orquestrador chama `createManusTask`, que faz o POST à API Manus e persiste o `manusTaskId`.
+5. **Acompanhamento e conclusão:** o heartbeat chama periodicamente `syncRunningManusTasks`, `syncCompletedManusTaskReports` e retomada de tarefas bloqueadas por créditos. A sincronização recupera mensagens/anexos, persiste documentos do protocolo e somente permite DONE quando os critérios de conteúdo/etapas e artefatos exigidos são satisfeitos.
+
+### Divergência estática confirmada
+
+O código atual faz a transição da missão para `PROGRESS` durante o claim transacional, antes do POST de criação da tarefa Manus e antes de existir `manusTaskId`. Isso está explícito em `server/db.ts` (`claimStagedTaskWithAvailableAgent`) e na ordem de chamadas em `server/sofiaOrchestrator.ts` (`startTask`). Os testes unitários de `SofiaOrchestrator` também esperam esse comportamento e usam mocks para a criação Manus.
+
+Essa semântica conflita com o requisito operacional registrado em DOM-06 §19.3 e reforçado em DEC-BCE-019: PROGRESS deve representar aceite/início real pelo executor, não apenas reserva local/pré-despacho. É uma divergência de implementação comprovada pela leitura estática; ainda não está provado que seja a causa única ou direta das missões não concluírem ponta a ponta.
+
+### Pontos que ainda precisam de evidência de runtime
+
+- Se o trigger está instalado e ativo no Supabase de produção, e qual resposta/estado HTTP produz ao chamar o Render.
+- Se URL e segredo no Vault correspondem ao serviço/rota atualmente implantados e se o callback é recebido.
+- Se há corrida entre o trigger de STAGED e a sincronização GitHub no caminho de criação sistêmica; o código atual deve ser confrontado com logs/ordenação real antes de classificar como falha.
+- Se o POST Manus é aceito, se `manusTaskId` é persistido e se o polling recupera mensagens e anexos.
+- Se o protocolo `SOFIA_MISSION_UPDATE` é produzido e parseado, se BP/FR/FOR/OR/CHECKPOINT/HANDOFF ficam vinculados ao TR vigente e se os artefatos são realmente recuperáveis.
+- Se os workflows de teste cobrem o encadeamento real. Nos testes de orquestrador/Manus examinados nesta passagem, a API externa é mockada; isso valida unidades isoladas, não o caminho Supabase trigger → Render → Manus → polling → Storage.
+
+### Evidência de código consultada
+
+| Arquivo | Blob SHA |
+|---|---|
+| `server/routers.ts` | `68fc7e32d53fa933c2c51febcd6c9d6e8bf5e3db` |
+| `server/db.ts` | `a35a54706b1018e211e00c74761a952501e9a2b1` |
+| `server/sofiaOrchestrator.ts` | `07f1e4dfa9f8c0f0b4bf78549973b809b900670b` |
+| `server/dispatchEndpoint.ts` | `6401930f7bb09f06af0f32e47f71e4289558d16f` |
+| `server/heartbeat.ts` | `fddff6f07d13824d92ccc38d3ae4ef3c6254631d` |
+| `server/manusExecutionService.ts` | `85903d4a4aeb856b242dff4f79599e420ebee31f` |
+| `drizzle/0003_automatic_task_dispatch.sql` | `28a4379a51e32c13474097b33c57a575e69fb144` |
+| `drizzle/0016_dispatch_after_validated_tr.sql` | `d41abf1f7ccd19f6031e5d76dec63d682f36e1de` |
+| `drizzle/0017_mission_fr_and_agent_protocol_gate.sql` | `01798723b8be67f103f4c35b15e99b7a9b1af88f` |
+| `server/sofiaOrchestrator.test.ts` | `da47689ef81e3b8312cefa6cfebc56654d79207e` |
+| `server/manusExecutionService.test.ts` | `e4414d3981aaa319e253b2a0b7d980d0d6beee5a` |
+
+### Próximo passo exato
+
+Continuar somente em leitura: reconciliar a definição/estado real do trigger Supabase e os logs do serviço Render para uma única tentativa identificável; correlacionar task ID, callback HTTP, logs do `startTask`, resposta Manus e persistência de `manusTaskId`. Não criar missão de teste nem alterar estados/dados antes de confirmar qual execução existente pode ser usada sem interferir em trabalho ativo. Não alterar código nesta etapa.
 
 ## 19.22 Prioridade: estabilizar e comprovar o pipeline de missões ponta a ponta (2026-12-02)
 
