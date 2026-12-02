@@ -36,7 +36,7 @@ O SCP já usa o componente Sidebar do shadcn/ui, com:
 - navegação inferior fixa no mobile;
 - itens atuais: Painel, Agentes, Missões e Mensagens.
 
-**Diferença para DOM-08:** o layout ainda é um shell de painel administrativo. No mobile, a navegação inferior fixa mantém quatro destinos visíveis; não implementa o modelo de três áreas mutuamente apresentadas (Navegação, Conversação e SOFIA). Não foi encontrado, no trecho inspecionado, o painel visual lateral de SOFIA.
+**Diferença para DOM-08:** o layout ainda é um shell de painel administrativo. No mobile, a navegação lateral já usa o componente Sheet (drawer) do shadcn/ui, mas também mantém uma navegação inferior fixa com quatro destinos; portanto, ainda não implementa o modelo de três áreas mutuamente apresentadas (Navegação, Conversação e SOFIA). Não foi encontrado, nos arquivos examinados, o painel visual lateral de SOFIA.
 
 ### 1.3 Home autenticada
 
@@ -51,7 +51,8 @@ A Home autenticada apresenta um Command Center com indicadores operacionais, cr�
 Arquivos inspecionados:
 - `client/src/pages/Messages.tsx`
 - `server/routers.ts`
-- `server/messageService.ts` (referenciado pelos routers; requer leitura dedicada para auditoria completa dos prompts e ferramentas).
+- `server/messageService.ts`
+- `client/src/pages/TaskDetail.tsx` (apresentação, correção e aprovação formal do TR).
 
 Já existe uma base funcional importante:
 - conversa geral sem missão vinculada;
@@ -67,9 +68,10 @@ Já existe uma base funcional importante:
 **Diferenças para DOM-08:**
 - A tela exige selecionar um tipo de interação (Mensagem, Ordem, Resposta, Relatório ou Criar missão).
 - A interface expõe a seleção de contexto/missão como controle operacional.
-- A criação de missão pelo caminho explícito `create-task` é tratada por uma ramificação própria, não como interpretação indistinta de qualquer intenção natural.
+- Para uma missão operacional criada por usuário, o caminho observado depende do tipo explícito `create-task`; a criação é uma ramificação própria, não uma interpretação indistinta de qualquer intenção natural. O tool call geral `create_system_mission` é separado e exige administrador.
 - A resposta é processada em uma mutation tRPC e persistida; a tela consulta novamente as mensagens em intervalos de cinco segundos. O fluxo inspecionado não é uma experiência de resposta em streaming.
-- O retorno da criação informa que o TR aguarda validação, mas a auditoria ainda não verificou toda a experiência de apresentação, correção e aprovação do conteúdo do TR em linguagem natural.
+- A tela de detalhe da missão já apresenta o TR, permite editar/corrigir seu conteúdo criando nova versão e oferece o botão explícito “Aprovar TR e despachar automaticamente”. A mutation `validateTR` atualiza documentos e missão; a interface informa que o TR foi validado, o FR inicial criado e a missão encaminhada ao despacho automático.
+- A aprovação conversacional natural do TR ainda não foi encontrada: o fluxo observado depende do botão formal na tela de detalhe. A equivalência segura entre “sim” e a aprovação precisa ser implementada vinculando a confirmação à versão exata apresentada.
 
 **Conclusão:** o SCP já possui uma semente real de SOFIA conversacional e chamadas de ferramentas. O trabalho não começa do zero. O principal descompasso está na experiência e na mediação da intenção, não na inexistência de backend conversacional.
 
@@ -153,8 +155,8 @@ Fonte: documentação oficial AI SDK UI, consultada em 2026-12-02.
 
 ## 5. O que ainda falta auditar antes de especificar implementação
 
-- Fluxo completo de apresentação, edição/correção e aprovação de TR.
-- Contratos e ferramentas de `messageService.ts`.
+- Testes funcionais do fluxo completo de apresentação, edição/correção e aprovação do TR, incluindo concorrência e versão exata aprovada.
+- Revisão de segurança e autorização das ferramentas de `messageService.ts` e do fluxo de confirmação conversacional.
 - Persistência e recuperação de histórico/conversas por usuário.
 - Uploads e apresentação de anexos na conversa.
 - Componentes de tarefas, detalhes, documentos e artefatos.
