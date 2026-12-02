@@ -6,8 +6,8 @@
 |---|---|
 | ID curatorial | `DOM-06` |
 | Status | `REVISÃO` |
-| Versão do documento | `0.3.21` |
-| Última atualização | `2026-12-01` |
+| Versão do documento | `0.3.22` |
+| Última atualização | `2026-12-02` |
 | Curador(es) | Agente BCE MeshWave |
 | Confiança geral | `média-baixa` |
 | Documento relacionado no índice | [`BCE/INDICE_CURATORIAL.md`](../INDICE_CURATORIAL.md) |
@@ -599,6 +599,7 @@ F2.6-09 usa o rótulo “Ciclo de Processamento Atômico (CPA)”, mas não desc
 | `0.3.19` | `2026-11-29` | Acrescenta §19.20 para reservar o inventário de propostas abandonadas e caminhos sem saída; a auditoria histórica permanece pendente. | Checkpoint `BCE/sessoes/2026-11-29_memoria-institucional-caminhos-abandonados.md`. |
 | `0.3.20` | `2026-12-01` | Registra em §19.21 o modelo operacional de Workers generalistas, Personas por missão, carregamento contextual de Skills/ferramentas, agentes como abstração de visualização e ciclo de evolução OR/FOR/Oráculo; separa avaliação comparativa com a Anthropic de fato externo comprovado e preserva o retorno à tarefa de dispatch do SCP. | Checkpoint `BCE/sessoes/2026-12-01_modelo-operacional-sofia-e-comparacao-anthropic.md`; conversa com o responsável em 2026-12-01. |
 | `0.3.21` | `2026-12-01` | Corrige o checkpoint e a referência à tarefa principal interrompida: trata-se da MISSION_0030 (auditoria da exposição pública MeshWave/SOFIA; SCP-TASK-000054), não do diagnóstico do dispatch SCP. A comparação Anthropic/Workers/Personas permanece atualização lateral. | Checkpoint `BCE/sessoes/2026-12-01_modelo-operacional-sofia-e-comparacao-anthropic.md`; reconciliação do histórico em 2026-12-01. |
+| `0.3.22` | `2026-12-02` | Registra a prioridade explícita de estabilizar e comprovar o pipeline SCP com uma missão real ponta a ponta antes de implementar lógica da UI; separa o critério de aceite, salvaguardas e achados históricos que precisam ser revalidados. | DEC-BCE-019; checkpoint `BCE/sessoes/2026-12-02_prioridade-pipeline-missoes-ponta-a-ponta.md`. |
 
 > A convenção comunicada para versionamento do sistema MeshWave considera o estado atual dos módulos como versão `1.0` e incrementos futuros como `1.01`, `1.02` etc. Essa convenção de versão de produto não altera retroativamente o histórico numérico deste documento curatorial; a versão do módulo SOFIA/API em si permanece **não confirmada** nas fontes analisadas.
 
@@ -990,6 +991,56 @@ Cada caso identificado deverá preservar formulação original, origem/data, con
 - [DOM-02 — Arquitetura geral e implantação](arquitetura-geral-e-implantacao.md): referência à decomposição lógica interna do SOFIA no contexto da arquitetura geral.
 - [DOM-15 — APIs, integrações e protocolos](apis-integracoes-e-protocolos.md): contratos entre módulos deverão ser registrados aqui quando forem efetivamente especificados; esta conversa ainda não os define.
 - [Checkpoint — modularização lógica interna da SOFIA](../sessoes/2026-11-29_sofia-modularizacao-logica.md): proveniência, classificação, limites e impactos desta atualização.
+
+## 19.22 Prioridade: estabilizar e comprovar o pipeline de missões ponta a ponta (2026-12-02)
+
+O responsável definiu que a evolução da interface conversacional/visual da SOFIA deve aguardar. Antes de implementar lógica de UI, é necessário limpar, estabilizar e comprovar o pipeline operacional existente do SCP. A interface não deve ser usada para mascarar, contornar ou substituir etapas ainda não confiáveis do fluxo real.
+
+### Prioridade e critério de aceite
+
+O SCP deve completar uma missão real, do início ao fim, mantendo rastreabilidade e persistência em cada etapa. O ciclo funcional esperado é:
+
+1. Criar a missão e persistir sua identidade/solicitação.
+2. Produzir, apresentar e persistir o TR e os documentos obrigatórios aplicáveis, respeitando os gates de aprovação.
+3. Designar o agente/executor conforme as regras de elegibilidade e disponibilidade.
+4. Despachar a missão e obter confirmação real de recebimento/aceite do executor.
+5. Executar as etapas previstas, com atualização de estado baseada em eventos reais do executor, não em antecipação do despachante.
+6. Persistir artefatos/resultados no destino correto e associá-los à missão.
+7. Atualizar os estados e registrar erros, pausas, retomadas e recuperação de forma coerente.
+8. Concluir a missão em estado terminal, com resultado e histórico recuperáveis.
+
+**Aceite:** uma execução controlada e reproduzível de uma missão real percorre o ciclo completo; cada transição relevante possui evidência correlacionável (identificador da missão/tarefa, request/response ou evento, timestamp, estado persistido e artefatos); o resultado pode ser recuperado pela própria aplicação. Build/deploy, cartão de replay, atualização manual de status ou sucesso isolado de uma etapa não equivalem a prova ponta a ponta.
+
+### Ordem de trabalho e salvaguardas
+
+- Primeiro rastrear o fluxo efetivamente implementado, do ponto de criação até a conclusão, identificando contratos, serviços, workers, integrações, persistência, estados e logs.
+- Separar fatos observados, requisitos decididos, hipóteses e falhas reproduzidas. Não reutilizar como fato correções ou arquiteturas apenas propostas em transcrições antigas.
+- Identificar o ponto real de ruptura e priorizar uma intervenção por vez; validar cada correção antes de avançar.
+- Não criar atalhos, simular aceite/execução, forçar estados, inserir resultados manualmente ou contornar o pipeline para produzir uma aparência de sucesso.
+- Não manipular dados de produção ou alterar banco para fabricar condições de teste. Qualquer intervenção técnica deve ser justificada pelo diagnóstico, limitada ao escopo e validada por evidência.
+- Não iniciar a implementação da UI conversacional/painéis EM/CT/DV enquanto o pipeline de missões não tiver um teste ponta a ponta aprovado pelo responsável.
+
+### Contexto técnico já registrado — não presumir que continue atual
+
+A auditoria estática documentada em §19.6–§19.16 identificou divergências no despacho, sem provar o estado atual após alterações posteriores:
+- reserva no banco movia a missão diretamente de STAGED para PROGRESS, sem estado DISPATCHED;
+- PROGRESS era persistido antes do POST à Manus e antes de existir manusTaskId;
+- falha de criação da execução externa não acionava a recuperação completa e redispatch descritos no protocolo;
+- heartbeat não reconciliava todos os casos de despacho parado;
+- os estados observados em produção foram STAGED, PROGRESS, PAUSED, DONE e FAIL; DISPATCHED não constava no enum consultado;
+- o teste ponta a ponta de geração, sincronização, verificação de integridade e download de artefato ainda estava pendente no checkpoint de 2026-11-28.
+
+Esses achados são uma linha de base histórica, não diagnóstico confirmado do código/deploy atual. Devem ser revalidados antes de qualquer correção.
+
+### Relação com outras frentes
+
+- A prioridade do pipeline é uma decisão de produto/execução e não reclassifica automaticamente a fila de curadoria BCE F3.3 nem altera o item MISSION_0030 / SCP-TASK-000054, que possui escopo próprio de auditoria de exposição pública.
+- A visão de interface e a geometria EM/CT/DV permanecem registradas em DOM-08 e DEC-BCE-017/018, mas sua implementação fica subordinada ao critério de aceite deste protocolo.
+- Esta decisão não declara que o pipeline esteja corrigido nem que uma missão ponta a ponta já tenha sido concluída.
+
+### Proveniência
+
+Decisão explícita do responsável em 2026-12-02, complementada pelas restrições operacionais já registradas na conversa de 2026-11-30 e pelas auditorias/checkpoints de despacho e persistência de artefatos de 2026-11-28. Referências: §§19.3–19.16 e checkpoints `2026-11-28_sofia-dispatch-agent-recovery-audit-01.md`, `2026-11-28_sofia-manus-artifact-persistence-01.md`, além do contexto de retomada de 2026-11-30.
 
 ## 19.21 Modelo operacional de Workers generalistas, Personas e evolução contínua (2026-12-01)
 
