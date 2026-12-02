@@ -214,3 +214,15 @@ O registro é conceitual; não confirma a implementação do DID único, agrega�
 - **Relação com decisão anterior:** esta decisão detalha e substitui, no que diz respeito ao comportamento responsivo e à geometria dos painéis, a formulação mais genérica de DEC-BCE-017. Os demais princípios de visão conversacional e continuidade de sessão permanecem válidos.
 - **Limites:** decisão de produto/UX; não confirma implementação, não escolhe biblioteca ou técnica CSS/React e não define ainda os limites mínimos de largura, gestos ou comportamento em larguras extremas.
 - **Referência canônica:** [DOM-08 — SOFIA: interface conversacional e modelo operacional](temas/sofia-interface-conversacional-e-modelo-operacional.md), §§3.2–4.5.
+
+### DEC-BCE-019 — Priorizar a estabilização do pipeline de missões ponta a ponta antes da UI
+
+- **Data:** 2026-12-02
+- **Estado:** ADOTADA — prioridade de produto e critério de aceite operacional; correções técnicas ainda não iniciadas nesta decisão.
+- **Decisão:** Antes de implementar lógica na UI conversacional/painéis EM/CT/DV, estabilizar e comprovar o pipeline existente do SCP com uma missão real, desde a criação até a conclusão e recuperação do resultado. O ciclo inclui criação/persistência, TR e documentos obrigatórios aplicáveis, designação, despacho, aceite real do executor, execução das etapas, persistência de artefatos, atualização coerente de estados e conclusão com histórico recuperável.
+- **Critério de aceite:** execução controlada e reproduzível de ponta a ponta, com evidência correlacionável de cada transição (IDs, eventos ou requests/responses, timestamps, estado persistido e artefatos recuperáveis pela aplicação). Build/deploy ou sucesso isolado de uma etapa não bastam.
+- **Método:** rastrear primeiro a implementação e os logs atuais; separar fatos, requisitos, hipóteses e falhas reproduzidas; corrigir uma causa por vez e validar cada intervenção antes de avançar.
+- **Salvaguardas:** não simular execução/aceite, forçar estados, inserir resultados manualmente, contornar o pipeline ou manipular dados de produção para fabricar teste. Não presumir que propostas/correções narradas em fontes antigas estejam aplicadas. Qualquer mudança técnica deve decorrer do diagnóstico e ser validada por evidência.
+- **Dependência da UI:** a implementação da UI conversacional e dos painéis EM/CT/DV permanece subordinada ao aceite ponta a ponta do pipeline.
+- **Limites de escopo:** esta decisão não reclassifica automaticamente a fila de curadoria F3.3 e não altera a MISSION_0030 / SCP-TASK-000054 de auditoria de exposição pública. O estado atual do código e do deploy ainda precisa ser revalidado.
+- **Referência canônica:** [DOM-06 §19.22 — Prioridade: estabilizar e comprovar o pipeline de missões ponta a ponta](temas/sofia-agentes-missoes-e-oraculo.md#1922-prioridade-estabilizar-e-comprovar-o-pipeline-de-missoes-ponta-a-ponta-2026-12-02).
