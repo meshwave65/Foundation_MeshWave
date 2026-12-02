@@ -203,3 +203,14 @@ O registro é conceitual; não confirma a implementação do DID único, agrega�
 - **Motivo:** tornar a conversa a interface principal e reduzir a necessidade de o usuário aprender a estrutura operacional do SCP, mantendo rastreabilidade e governança internas.
 - **Limites:** esta decisão consolida a visão e os requisitos conceituais; não escolhe tecnologias, bibliotecas, frameworks ou arquitetura de implementação e não declara os requisitos implementados. O mockup original é a referência visual exata; seu arquivo foi identificado por nome e SHA-256 no DOM-08, mas o binário ainda não foi incorporado ao repositório.
 - **Referência canônica:** [DOM-08 — SOFIA: interface conversacional e modelo operacional](temas/sofia-interface-conversacional-e-modelo-operacional.md).
+
+### DEC-BCE-018 — Definir painéis responsivos redimensionáveis da interface SOFIA
+
+- **Data:** 2026-12-02
+- **Estado:** ADOTADA — especificação conceitual de interface; implementação e validação técnica pendentes.
+- **Decisão:** Refinar o modelo de interface aprovado em DEC-BCE-017. A composição possui três painéis adjacentes em ordem fixa: EM (Esquerda/Menu), CT (Centro/Texto) e DV (Direita/Voz). CT permanece sempre visível. EM e DV possuem abas persistentes e podem ser recolhidos/expandidos independentemente. Recolher uma lateral mantém sua aba de 3 unidades e transfere as 30 unidades liberadas ao CT. Referência normalizada de 100 unidades: todos abertos 33/33/33; EM recolhida 3/63/33; DV recolhida 33/63/3; ambas recolhidas 3/94/3. Os valores 33 são aproximados; a fração residual deve ser resolvida pelo dimensionamento proporcional sem alterar a regra de transferência.
+- **Comportamento obrigatório:** o recolhimento/expansão redimensiona horizontalmente os painéis adjacentes com transição animada. Não há sobreposição, drawer por cima do CT, nem troca para páginas independentes. O conteúdo e a sessão permanecem preservados. A mesma regra de interação vale para desktop e smartphone/PWA, adaptada à largura física disponível.
+- **Motivo:** manter a conversa textual como área permanente e permitir acesso independente ao menu e à interação por voz, aproveitando dinamicamente o espaço disponível sem interromper a continuidade.
+- **Relação com decisão anterior:** esta decisão detalha e substitui, no que diz respeito ao comportamento responsivo e à geometria dos painéis, a formulação mais genérica de DEC-BCE-017. Os demais princípios de visão conversacional e continuidade de sessão permanecem válidos.
+- **Limites:** decisão de produto/UX; não confirma implementação, não escolhe biblioteca ou técnica CSS/React e não define ainda os limites mínimos de largura, gestos ou comportamento em larguras extremas.
+- **Referência canônica:** [DOM-08 — SOFIA: interface conversacional e modelo operacional](temas/sofia-interface-conversacional-e-modelo-operacional.md), §§3.2–4.5.
