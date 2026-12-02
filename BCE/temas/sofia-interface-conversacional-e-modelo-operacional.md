@@ -214,6 +214,8 @@ Conclusões iniciais:
 - O SCP já possui React/Vite, Tailwind, shadcn/ui, tRPC, Supabase Auth, persistência de mensagens, ferramentas conversacionais da SOFIA e configuração PWA.
 - A tela autenticada ainda prioriza um Command Center; a conversa existe no Message Manager, mas expõe seletores de tipo e contexto operacional.
 - O modelo das três áreas e a experiência visual do mockup ainda não estão implementados como descritos neste DOM.
+- O drawer mobile já existe via Sheet/shadcn, embora a navegação inferior fixa atual ainda não corresponda ao modelo mobile de três áreas.
+- A apresentação, correção/versionamento e aprovação formal do TR já existem em TaskDetail; a aprovação conversacional vinculada à versão exata ainda não foi encontrada no fluxo observado.
 - assistant-ui é o candidato prioritário para prototipar a camada de chat sobre o backend atual.
 - LiveKit é candidato para uma etapa posterior de voz em tempo real; não deve ser introduzido na primeira etapa textual.
 - Nenhuma alteração foi feita no código do SCP durante a auditoria.
