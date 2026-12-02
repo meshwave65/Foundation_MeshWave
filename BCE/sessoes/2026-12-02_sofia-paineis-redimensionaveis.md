@@ -61,4 +61,13 @@ A atualização é lateral e não altera a fila principal F3.3, o item em andame
 
 ## 7. Publicação
 
-Os commits de cada arquivo atualizado serão registrados após a publicação. Este checkpoint será atualizado com os hashes efetivos e o estado final da branch `main`.
+As alterações documentais foram gravadas diretamente na branch `main` por commits independentes:
+
+| Artefato | Commit |
+|---|---|
+| DOM-08 v0.2.0 | `9d5e5e2d6b1077a24b48980954e71c37327473bf` |
+| DEC-BCE-018 em `REGISTRO_DECISOES.md` | `e5e1f1356892d76c515a8e5d34dd815d7c3cade5` |
+| Índice curatorial | `1e682ebe3c826e3f4172d782421a187b3e8981bb` |
+| Controle mestre (primeira atualização desta unidade) | `b6f325f273d679f34961b1d968dbdd3222254ab8` |
+
+O checkpoint foi criado e depois atualizado para incluir esta rastreabilidade. A fila principal F3.3 permanece inalterada. Nenhum código do SCP foi modificado.
