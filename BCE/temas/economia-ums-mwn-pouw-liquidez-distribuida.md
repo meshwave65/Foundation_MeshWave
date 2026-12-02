@@ -460,3 +460,77 @@ Documento de referência: [Módulo de Aferição de Serviços, Qualidade e Priva
 O detalhamento da contribuição cooperativa de agentes/capacidade e a clarificação consolidada sobre a natureza, restrições e conversão da UMS estão no documento canônico [DOM-24 — Cooperativa de capacidade computacional e contribuição voluntária de agentes](cooperativa-capacidade-computacional-agentes-ums.md#5-natureza-e-limites-da-ums-no-modelo-cooperativo).
 
 Esta seção é apenas uma referência temática; não replica as definições do DOM-24. O histórico anterior deste DOM permanece preservado.
+
+
+## 19. Referência comparativa: VeloxCoin (VLX) e possíveis aplicações à UMS — 2026-12-02
+
+**Classificação:** análise comparativa externa e recomendações para avaliação; não constitui adoção do modelo VLX, decisão de emissão, especificação final da UMS ou comprovação de implementação.
+
+**Fonte examinada:** [Whitepaper oficial VeloxCoin (VLX)](https://veloxgroup.app/veloxcoin/whitepaper/), versão 1.2, publicada em 2026-11-29. O site publica o SHA-256 do PDF: `34684ab202ff548fdb183d60ffd3a82c22e48f6b92619eb6dd3c4d9506f28b1e`. A análise considera as declarações do whitepaper; não realizou auditoria independente dos contratos, das carteiras ou das operações on-chain.
+
+### 19.1 Síntese do modelo VeloxCoin
+
+O whitepaper descreve a VLX como token de utilidade comum aos produtos Velox Group, com oferta fixa de 1.000.000.000 unidades, padrão ERC-20 na Polygon PoS, 18 casas decimais e contrato sem função de emissão adicional, administrador, pausa, congelamento ou atualização por proxy. O documento também descreve queima voluntária pelo titular, autorização por assinatura EIP-2612 e um contrato separado, VeloxLock, para bloqueios com liberação programada ao beneficiário.
+
+A distribuição declarada divide a oferta em sete destinações: rodada privada 1 (6,8%), rodadas futuras (23,2%), liquidez (10%), uso no ecossistema (15%), fundador/equipe (15%), parcerias/marketing (10%) e reserva da empresa (20%). Cada fatia possui endereço publicado na Polygon. A VeloxWallet é descrita como não custodial.
+
+A utilidade projetada é transversal: pagamentos, transferências, corridas/serviços, assinaturas e créditos de IA. O whitepaper anuncia desconto de 15% para pagamentos em VLX. A integração dos produtos ocorre por fases; portanto, a lista de utilidades não deve ser interpretada como prova de que todos os aplicativos já aceitam VLX em produção. O próprio documento declara que os contratos ainda não passaram por auditoria externa e reconhece riscos de concentração, dependência da Polygon e imutabilidade sem possibilidade de correção do contrato.
+
+### 19.2 Paralelos e diferenças estruturais
+
+| Dimensão | VeloxCoin (conforme whitepaper) | MeshWave / UMS |
+|---|---|---|
+| Unidade comum | Um token de utilidade para os aplicativos do grupo | Uma unidade interna comum de contabilização e pagamento dos produtos e serviços da MeshWave |
+| Origem do saldo | Oferta fixa pré-criada e distribuída por destinações | Reconhecimento de contribuições úteis comprovadas por PoUW; Genesis também vinculada a contribuições úteis iniciais |
+| Natureza | Token ERC-20 transferível na Polygon | Unidade interna; não é, por si só, ativo cripto livremente transferível ou negociável |
+| Circulação interna | A VLX é o próprio meio de pagamento/transferência | Produtos e serviços internos são cotados e pagos em UMS; movimentação direta entre carteiras comuns de participantes é vedada |
+| Fronteira externa | O token opera diretamente na rede Polygon e pode ser negociado onde houver mercado | MWN é o ativo cripto de fronteira; MWX é o gateway exclusivo MeshWave para a passagem UMS↔MWN |
+| Emissão | Oferta fixa de 1 bilhão, sem mint futuro | UMS reconhecida conforme PoUW elegível e regras de Genesis; não importar oferta fixa ou alocação de token como se fosse regra da UMS |
+| Governança | Contrato descrito como imutável e sem administrador; decisões dos aplicativos permanecem com a empresa | Regras de reconhecimento, mensuração, contestação e governança de PoUW/UMS ainda exigem especificação verificável |
+| Incentivo comercial | Desconto de 15% para pagamentos em VLX | Não há necessidade de duplicar preço ou criar desconto por moeda: a UMS é a unidade obrigatória de cotação e pagamento interno |
+| Bloqueios | VeloxLock bloqueia VLX até datas fixadas | Mecanismo potencialmente reutilizável para MWN, vesting e incentivos; não transforma UMS interna em token bloqueado |
+| Carteira | Carteira não custodial descrita pela Velox | Carteira MeshWalker deve consolidar a economia de todos os nós associados ao DID, preservando rastreabilidade por nó |
+
+### 19.3 Componentes que podem ser aproveitados
+
+1. **Unidade de conta comum entre produtos:** aproveitar o princípio de uma unidade econômica compartilhada por todo o ecossistema. Na MeshWave isso já é mais estrito: todo produto ou serviço interno, inclusive de parceiros externos integrados, deve ser denominado e pago exclusivamente em UMS.
+2. **Carteira e experiência unificadas:** aproveitar a experiência de um saldo comum e de pagamentos simples. A implementação MeshWave deve respeitar a carteira lógica do MeshWalker/DID, consolidando nós do mesmo titular sem criar carteiras econômicas independentes por equipamento.
+3. **Transparência verificável:** publicar endereços, regras, eventos, alocações e trilhas de auditoria para os ativos e contratos que efetivamente existirem. Aplicar versionamento documental, data e hash criptográfico às versões de whitepapers e especificações.
+4. **Bloqueios programáveis:** avaliar um contrato de lock independente para MWN, alocações de parceiros, vesting e incentivos com cronograma público. O desenho deve prever recuperação de acesso, beneficiário, falha operacional e auditoria antes de qualquer implantação.
+5. **Separação entre contrato e produto:** separar as regras técnicas do ativo de fronteira das regras comerciais dos aplicativos. Na MeshWave, isso também exige separar o ledger interno UMS, o ativo MWN e o gateway MWX.
+6. **Autorizações por assinatura:** avaliar padrões como EIP-2612 para operações compatíveis com tokens EVM, especialmente MWN, caso a rede e a carteira escolhidas suportem o padrão. Não é requisito para a contabilização interna de UMS.
+7. **Roteiro faseado e comunicação de riscos:** aproveitar a estrutura de fases, os riscos explícitos, a indicação do que está implementado versus planejado e a publicação de versões verificáveis.
+
+### 19.4 Componentes que não devem ser copiados para a UMS
+
+- **Oferta fixa pré-mintada:** incompatível com o conceito de UMS reconhecida por contribuições úteis PoUW. A Genesis deve reconhecer contribuições úteis iniciais; não deve ser confundida com uma distribuição arbitrária de token.
+- **Contrato ERC-20 público para a própria UMS:** não é a arquitetura conceitual vigente. A UMS é unidade interna de contabilização; o ativo transferível/negociável de fronteira é MWN.
+- **Transferência direta entre participantes:** não deve ser importada da VLX. A UMS não é vendida nem transferida diretamente entre participantes.
+- **Conversão direta VLX→UMS ou de qualquer outro token→UMS:** proibida pela arquitetura vigente. A entrada externa deve seguir ativo externo → MWN → UMS, processada pelo gateway exclusivo MWX; a saída segue UMS → MWN. Nenhum token de terceiro recebe conversão direta para UMS.
+- **Desconto de 15% como mecanismo de adoção:** não é necessário quando todos os preços internos já são denominados em UMS. A política de preço não deve criar duas tabelas ou sugerir equivalência monetária externa garantida.
+- **Ausência absoluta de governança para o ledger UMS:** não copiar a imutabilidade como dogma. As regras de PoUW, mensuração, contestação e integridade precisam de governança auditável; eventual imutabilidade de contratos MWN é decisão separada.
+- **Distribuição percentual da VLX:** não importar percentuais ou categorias de alocação da Velox. Qualquer reserva, vesting ou distribuição MeshWave deve decorrer de necessidades e regras próprias, sem confundir UMS reconhecida por PoUW com token de captação.
+
+### 19.5 Arquitetura de referência recomendada para avaliação
+
+A comparação sugere manter três componentes distintos:
+
+- **Ledger UMS interno:** registro contábil auditável por MeshWalker/DID, com eventos de crédito por PoUW validado, débitos por consumo de serviços, ajustes autorizados, reservas e trilha de proveniência. A UMS permanece unidade de conta e liquidação interna, não token livremente transferível.
+- **Ativo MWN:** ativo cripto de fronteira, sujeito à especificação própria de emissão, oferta, custódia, transferência, liquidez, contratos, segurança e governança. Recursos como contrato ERC-20, lock, autorização por assinatura e endereços públicos podem ser avaliados aqui, sem presumir adoção da Polygon ou de qualquer padrão específico.
+- **Gateway MWX:** plataforma permanente de negócios vinculada à MeshWave, responsável exclusivamente pela ponte entre a economia interna e o ativo de fronteira. Entrada: ativo externo → MWN → UMS. Saída: UMS → MWN. O gateway valida operações, autorizações, liquidação, limites e reconciliação. Não deve ser confundido com um token adicional nem com uma exchange genérica.
+
+A implementação do ledger pode ser inicialmente centralizada/operacional, desde que mantenha livro-razão consistente, eventos idempotentes, segregação de permissões, reconciliação e possibilidade de auditoria. O uso de blockchain para MWN ou para ancorar provas/hashes não exige que cada lançamento interno de UMS seja uma transação on-chain. Esta é uma recomendação arquitetural a avaliar, não uma decisão de implementação já aprovada.
+
+### 19.6 Oportunidade de integração com a Velox Group
+
+A Velox pode ser avaliada como participante/provedora de serviços do ecossistema MeshWave. Produtos, assinaturas, créditos de IA ou serviços que venham a ser integrados seriam ofertados e pagos em UMS, sob os contratos e regras aplicáveis. A Velox poderia receber UMS como receita interna e, se desejar realizar valor fora da rede, utilizar o fluxo institucional MWX → MWN, sujeito a autorização, liquidação e condições vigentes.
+
+A VLX não deve ser convertida diretamente em UMS. Uma eventual integração de VLX como ativo externo aceito pelo gateway exigiria análise própria de suporte, liquidez, risco, compliance e liquidação; não decorre automaticamente desta comparação nem altera a rota obrigatória via MWN.
+
+A experiência da Velox em carteira, contratos, locks, pagamentos e integração de aplicativos pode ser explorada como colaboração técnica. Isso não significa adotar a VLX como moeda da MeshWave, compartilhar governança ou fundir os dois ecossistemas.
+
+### 19.7 Lacunas para uma especificação própria da UMS
+
+Antes de implementação, ainda será necessário definir e validar: (a) esquema e invariantes do ledger UMS; (b) catálogo de categorias PoUW, evidências e critérios de utilidade; (c) mensuração e escala de remuneração por categoria; (d) Genesis e inventário de contribuições reconhecidas; (e) prevenção de fraude, duplicidade e demanda artificial; (f) regras de reservas, débitos, ajustes e contestação; (g) contrato, oferta, custódia e liquidez de MWN; (h) responsabilidades, estados, autorizações e reconciliação do gateway MWX; (i) integração com carteiras e provedores externos; e (j) avaliação jurídica/tributária das operações concretas.
+
+**Conclusão:** VeloxCoin é uma referência útil de tokenização, transparência, carteira, locks e integração de pagamentos. A UMS deve preservar sua natureza distinta: unidade interna originada de contribuições úteis reconhecidas, usada para precificar e liquidar serviços dentro da MeshWave. O que pode ser reaproveitado é principalmente a infraestrutura e a disciplina de transparência — não o modelo de emissão, circulação ou oferta fixa da VLX.
