@@ -275,3 +275,8 @@ Estes documentos são materiais de projeto para preparação e diálogo; não s�
 - O [DOM-06 §19.20](temas/sofia-agentes-missoes-e-oraculo.md#1920-propostas-abandonadas-e-caminhos-sem-saida--inventario-pendente) contém a primeira aplicação, com inventário explicitamente pendente de auditoria histórica.
 - Princípio: preservar formulação, contexto, percurso comprovado, motivo do encerramento, aprendizados e condições de reconsideração. Não inventar motivos nem tratar abandono como invalidação eterna.
 - Checkpoint: [2026-11-29 — memória institucional de caminhos abandonados](sessoes/2026-11-29_memoria-institucional-caminhos-abandonados.md).
+
+
+### Referência comparativa externa — VeloxCoin
+
+- [DOM-20 §19 — Referência comparativa VeloxCoin (VLX) e possíveis aplicações à UMS](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#19-referência-comparativa-veloxcoin-vlx-e-possíveis-aplicações-à-ums): análise do whitepaper oficial v1.2 (2026-11-29), paralelos, componentes potencialmente reutilizáveis, incompatibilidades com a natureza interna da UMS e oportunidade de integração com a Velox Group. **Referência em avaliação; nenhuma adoção da VLX ou mudança das regras UMS/MWN/MWX foi decidida.**
