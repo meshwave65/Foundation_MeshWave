@@ -48,7 +48,7 @@ A imagem de mockup enviada pelo responsável em 2026-12-01, identificada visualm
 - cartões contextuais, incluindo resumo do sistema;
 - campo de mensagem com entrada textual, anexo, envio e acesso ao microfone.
 
-A imagem original deve ser preservada sem alterações e usada como referência visual nas evoluções. Este registro identifica a imagem de origem, mas não declara que o binário da imagem já esteja versionado neste repositório.
+A imagem original deve ser preservada sem alterações e usada como referência visual nas evoluções. Arquivo de origem recebido nesta sessão: `Dashboard futurista da SOFIA em neon(1).png` (PNG, 1672 × 941, SHA-256 `df6fa43bcfb72f99b4e5492d3d21a56292251f051e7f81e75559e324d1f01c39`). Este registro identifica e permite conferir a imagem exata; o binário ainda não foi incorporado ao repositório.
 
 ### 3.2 Três áreas funcionais
 
