@@ -206,6 +206,18 @@ Também não afirma que qualquer requisito esteja implementado no SCP atual. A a
 |---|---|---|
 | 0.1.0 | 2026-12-01 | Registro inicial da visão conversacional de SOFIA, das três áreas de interface, do comportamento desktop/PWA mobile, dos modos texto/voz e da tradução de intenções em fluxos internos do SCP. |
 
-## 12. Próximo passo
+## 12. Auditoria preliminar e próximo passo
 
-Auditar o frontend e os fluxos atuais do SCP para mapear cada requisito UX-01–UX-08 e OP-01–OP-05 contra o que já existe; em paralelo, pesquisar componentes maduros e open source que possam ser integrados. Não iniciar redesign nem escolher tecnologias antes dessa comparação.
+A primeira inspeção está registrada em [Auditoria preliminar de aderência do SofiaControlPanel à visão Shangrillah](auditoria-preliminar-aderencia-sofia-control-panel-shangrillah.md), versão 0.1.0, de 2026-12-02.
+
+Conclusões iniciais:
+- O SCP já possui React/Vite, Tailwind, shadcn/ui, tRPC, Supabase Auth, persistência de mensagens, ferramentas conversacionais da SOFIA e configuração PWA.
+- A tela autenticada ainda prioriza um Command Center; a conversa existe no Message Manager, mas expõe seletores de tipo e contexto operacional.
+- O modelo das três áreas e a experiência visual do mockup ainda não estão implementados como descritos neste DOM.
+- assistant-ui é o candidato prioritário para prototipar a camada de chat sobre o backend atual.
+- LiveKit é candidato para uma etapa posterior de voz em tempo real; não deve ser introduzido na primeira etapa textual.
+- Nenhuma alteração foi feita no código do SCP durante a auditoria.
+
+A auditoria é preliminar e baseada nos arquivos listados no relatório. Permanecem pendentes: ciclo completo de aprovação do TR, ferramentas e contratos do messageService, anexos, histórico, estado real do service worker/PWA, notificações proativas e configuração de produção no Render.
+
+**Próximo passo recomendado:** executar um protótipo técnico pequeno de assistant-ui conectado à conversa geral existente via tRPC, sem trocar o backend, sem alterar a persistência e sem redesenhar todo o SCP. Antes de implementar, confirmar os contratos do messageService e a experiência completa de validação do TR.
