@@ -47,12 +47,16 @@ DOM-06 §§19.6–19.16 e os checkpoints de 2026-11-28 registraram divergências
 
 Esta decisão não altera a fila de curadoria F3.3 nem a MISSION_0030 / SCP-TASK-000054, que mantém o escopo de auditoria de exposição pública. Não declara o pipeline corrigido ou uma missão ponta a ponta concluída.
 
-## 7. Artefatos BCE
+## 7. Publicação e rastreabilidade
 
-- DOM-06 v0.3.22, §19.22.
-- DEC-BCE-019.
-- Índice curatorial atualizado.
-- Controle mestre atualizado com prioridade de produto/execução.
-- DOM-08 e DEC-BCE-017/018 permanecem como visão conceitual, subordinada ao aceite do pipeline.
+As alterações documentais foram publicadas na branch `main`:
 
-Nenhum código, banco, missão de produção, agente ou deployment foi alterado por este checkpoint.
+| Artefato | Commit |
+|---|---|
+| DOM-06 v0.3.22, §19.22 | `6b261947c6688154a5720e49707da8f5d3a048ca` |
+| DEC-BCE-019 | `db95516cc36aa60edd9d41c29c279bf0ef1d3345` |
+| Índice curatorial | `38c4ae3a6de3596c4492702809f288c9c021c64f` |
+| Controle mestre | `9d53825e891110e38b1f103a97d8448f3fbe90c4` |
+| Este checkpoint | `71659a65009afcde3feec5bc9ecd60e0ccb5360c` |
+
+DOM-08 e DEC-BCE-017/018 permanecem como visão conceitual, subordinada ao aceite do pipeline. Nenhum código, banco, missão de produção, agente ou deployment foi alterado por este checkpoint.
