@@ -62,3 +62,12 @@ Blobs consultados (branch `main` de SofiaControlPanel):
 | `server/manusExecutionService.test.ts` | `e4414d3981aaa319e253b2a0b7d980d0d6beee5a` |
 
 Nenhuma correção foi aplicada; nenhum teste ou execução de produção foi iniciado nesta unidade.
+
+## 7. Publicação BCE
+
+- DOM-06 v0.3.23 / §19.23: commit `a2ecd82fea9fde73f959dc9aa3d3ddcf6887ae7a`.
+- Índice curatorial: commit `da0e8c8c20cc6144a7aa9c36574695a2f4f24ec2`.
+- Controle mestre: commit `6237779644bc0cff076889380c45cd2a92957bf4`.
+- Checkpoint inicial: commit `ea43b45a53e19cfcf8307b559c8eda266e3d4fcb`.
+
+A fila F3.3 e a MISSION_0030 não foram alteradas. Nenhum código SCP, banco, missão, agente ou deployment foi modificado.
