@@ -36,6 +36,8 @@ Nenhuma decisão de adoção da VLX, alteração de regra monetária, definiçã
 ## Validação e publicação
 
 - Alterações realizadas por GitHub API na branch dedicada, partindo do commit-base acima.
-- A branch ainda não foi incorporada a `main`; validação de diff e criação de PR são os próximos passos.
+- PR documental #1 aberto: https://github.com/meshwave65/Foundation_MeshWave/pull/1.
+- Comparação `main...branch`: 4 commits antes da abertura do PR, 4 arquivos, 121 inserções e nenhuma exclusão; `behind 0`. O PR foi reconsultado e reportou `mergeable: true`.
+- A branch/PR ainda não foi incorporada a `main`; nenhuma publicação em `main` é declarada.
 - Fila de curadoria F3.3 e MISSION_0030 permanecem inalteradas.
-- Próximo passo único: revisar o diff da branch e abrir PR documental para integração em `main`.
+- Próximo passo único: revisão e merge do PR #1 para incorporar o registro à `main`.
