@@ -48,7 +48,7 @@ A imagem de mockup enviada pelo responsável em 2026-12-01, identificada visualm
 - cartões contextuais, incluindo resumo do sistema;
 - campo de mensagem com entrada textual, anexo, envio e acesso ao microfone.
 
-A imagem original deve ser preservada sem alterações e usada como referência visual nas evoluções. Arquivo de origem recebido nesta sessão: `Dashboard futurista da SOFIA em neon(1).png` (PNG, 1672 × 941, SHA-256 `df6fa43bcfb72f99b4e5492d3d21a56292251f051e7f81e75559e324d1f01c39`). Este registro identifica e permite conferir a imagem exata; o binário ainda não foi incorporado ao repositório.
+A imagem original deve ser preservada sem alterações e usada como referência visual nas evoluções. Arquivo original persistido no repositório `Foundation_MeshWave`, na raiz: [`Dashboard futurista da SOFIA em neon.png`](../../Dashboard%20futurista%20da%20SOFIA%20em%20neon.png) (PNG, 1672 × 941). Blob SHA do Git: `81fa9c89291ee91d3b0c3184461ab9c04b846363`. O arquivo foi conferido diretamente na branch `main`; esta é a referência visual oficial e deve ser preservada sem alterações.
 
 ### 3.2 Três áreas funcionais
 
