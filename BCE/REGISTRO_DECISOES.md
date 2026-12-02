@@ -192,3 +192,14 @@ O registro é conceitual; não confirma a implementação do DID único, agrega�
 - **Salvaguardas:** não usar force-push nem reescrever histórico publicado; confirmar CI e deploy efetivos; distinguir testes automatizados do aceite funcional; manter commits pequenos e reversíveis. Exceções de branch/PR somente diante de impedimento técnico concreto, exigência de proteção do repositório ou autorização explícita.
 - **Limite:** decisão específica do fluxo de desenvolvimento do SCP; não generalizar automaticamente para outros repositórios/pipelines. A decisão não declara que branches antigas estejam incorporadas à `main`.
 - **Referências:** [DOM-06 §19.18](temas/sofia-agentes-missoes-e-oraculo.md#1918-fluxo-operacional-de-desenvolvimento-e-validacao-do-scp); [checkpoint 2026-11-29](sessoes/2026-11-29_scp-fluxo-direto-main.md); [protocolo de recontextualização](../PROTOCOLO_RECONTEXTUALIZACAO.md).
+
+
+### DEC-BCE-017 — Adotar a visão conversacional e as três áreas responsivas da SOFIA
+
+- **Data:** 2026-12-01
+- **Estado:** ADOTADA — visão de produto e requisitos conceituais; implementação e validação técnica pendentes.
+- **Decisão:** Adotar como modelo de referência do SCP/Shangrillah a experiência conversacional da SOFIA descrita no DOM-08: navegação lateral, conversa central e área visual de SOFIA/contexto; no desktop, as três áreas podem coexistir; no smartphone/PWA, uma área principal é apresentada por vez. O modo textual prioriza a conversa; o modo de voz prioriza a representação visual de SOFIA. A alternância preserva a mesma sessão e contexto.
+- **Modelo operacional:** o usuário expressa necessidades em linguagem natural sem precisar conhecer missões, tarefas, agentes, TR, dispatch, checkpoints, handoffs, BP, FR, FOR ou infraestrutura. SOFIA interpreta a intenção e conduz os fluxos internos do SCP, apresentando interpretações e solicitando validações compreensíveis. Uma aprovação conversacional inequívoca, vinculada ao conteúdo e à versão apresentados, equivale à ação formal correspondente; não concede autorização genérica.
+- **Motivo:** tornar a conversa a interface principal e reduzir a necessidade de o usuário aprender a estrutura operacional do SCP, mantendo rastreabilidade e governança internas.
+- **Limites:** esta decisão consolida a visão e os requisitos conceituais; não escolhe tecnologias, bibliotecas, frameworks ou arquitetura de implementação e não declara os requisitos implementados. O mockup original é a referência visual exata; seu arquivo foi identificado por nome e SHA-256 no DOM-08, mas o binário ainda não foi incorporado ao repositório.
+- **Referência canônica:** [DOM-08 — SOFIA: interface conversacional e modelo operacional](temas/sofia-interface-conversacional-e-modelo-operacional.md).
