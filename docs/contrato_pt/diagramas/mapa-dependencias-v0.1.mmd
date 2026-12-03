@@ -1,0 +1,31 @@
+flowchart TD
+    A[Proposta original v1.0\nARCHIVED] --> B[Análise inicial v1.0\nREVIEW]
+    B --> C[Matriz de requisitos v0.1]
+    C --> D[Emissor e jurisdição]
+    C --> E[Direito dos 0,3%]
+    C --> F[Classes A e B]
+    C --> G[UMS e MWN]
+    C --> H[Due diligence]
+    D --> I[Contrato individual]
+    E --> I
+    F --> I
+    G --> I
+    H --> I
+    I --> J[Proposta revisada]
+    I --> K[Estatutos + acordo de acionistas]
+    I --> L[Instrumento UMS]
+    J --> M{Revisão jurídica externa}
+    K --> M
+    L --> M
+    M -->|Aprovado| N[Versão para assinatura]
+    M -->|Pendências| C
+
+    classDef archived fill:#e5e7eb,stroke:#6b7280,color:#111827;
+    classDef blocked fill:#fee2e2,stroke:#dc2626,color:#111827;
+    classDef review fill:#fef3c7,stroke:#d97706,color:#111827;
+    classDef final fill:#dcfce7,stroke:#16a34a,color:#111827;
+    class A archived;
+    class B,C review;
+    class D,E,F,G,H,I blocked;
+    class J,K,L,M review;
+    class N final;
