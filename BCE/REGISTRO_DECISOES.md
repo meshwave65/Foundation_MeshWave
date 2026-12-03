@@ -226,3 +226,17 @@ O registro é conceitual; não confirma a implementação do DID único, agrega�
 - **Dependência da UI:** a implementação da UI conversacional e dos painéis EM/CT/DV permanece subordinada ao aceite ponta a ponta do pipeline.
 - **Limites de escopo:** esta decisão não reclassifica automaticamente a fila de curadoria F3.3 e não altera a MISSION_0030 / SCP-TASK-000054 de auditoria de exposição pública. O estado atual do código e do deploy ainda precisa ser revalidado.
 - **Referência canônica:** [DOM-06 §19.22 — Prioridade: estabilizar e comprovar o pipeline de missões ponta a ponta](temas/sofia-agentes-missoes-e-oraculo.md#1922-prioridade-estabilizar-e-comprovar-o-pipeline-de-missoes-ponta-a-ponta-2026-12-02).
+
+
+### DEC-BCE-020 — TR como otimizador da solicitação, autonomia do BP e Oráculo evolutivo
+
+- **Data:** 2026-12-03
+- **Estado:** ADOTADA — diretriz conceitual e arquitetural; implementação e validação técnica pendentes.
+- **Decisão:** O TR tem a responsabilidade de otimizar progressivamente a solicitação humana, transformando uma intenção vaga ou genérica em uma descrição contextualizada e executável. O TR é incremental: diante de ambiguidade impeditiva, apresenta somente a pergunta necessária; após cada esclarecimento, atualiza sua versão. A informação principal apresentada ao usuário é a síntese do entendimento atual da SOFIA.
+- **Separação de responsabilidades:** o TR registra o que o usuário deseja; o agente elabora autonomamente o BP, que define como pretende executar a missão; o Oráculo mantém e evolui o acervo de Skills, ferramentas, procedimentos, protocolos e conhecimentos que apoiam a execução. A SOFIA não deve impor no TR o método, as etapas ou os recursos de execução do agente.
+- **Confirmação:** a confirmação do entendimento valida a compreensão da demanda, não equivale automaticamente à aprovação do BP nem a autorização irrestrita para ações sujeitas a controles próprios.
+- **Evolução do conhecimento:** correções, desambiguações e aprendizados devem preservar contexto, proveniência, aplicabilidade e confiança; não devem ser generalizados automaticamente para todos os usuários ou situações.
+- **Recontextualização:** aplicar o [Protocolo de recontextualização e continuidade](../PROTOCOLO_RECONTEXTUALIZACAO.md), preservando formulações laterais na fonte canônica e retomando a tarefa principal do ponto exato. A cadeia de `parent_id` deve ser reconstruída recursivamente para recuperar contexto e artefatos pertinentes, sem misturar histórico com escopo vigente.
+- **Limites:** a decisão não declara implementados o interpretador, o aprendizado automático do Oráculo, a recuperação recursiva ou qualquer mecanismo específico de armazenamento/versionamento. Não autoriza autonomia irrestrita para alterar políticas, código, dados ou produção.
+- **Referência canônica:** [DOM-06 §19.24](temas/sofia-agentes-missoes-e-oraculo.md#1924-tr-como-otimizador-da-solicitacao-autonomia-do-bp-e-oraculo-evolutivo-2026-12-03).
+- **Checkpoint:** [2026-12-03 — TR, BP, Oráculo e recontextualização](sessoes/2026-12-03_tr-bp-oraculo-recontextualizacao.md).
