@@ -40,7 +40,7 @@ O fluxo seguinte mostra quando um artefato permanece bloqueado e quando pode ava
 
 ## Regra de versionamento
 
-Cada artefato deve conter versão, data, estado, responsável pela próxima ação e lista de mudanças. Versões publicadas não devem ser sobrescritas; uma alteração cria novo arquivo ou novo commit. O arquivo [`artefatos/00-matriz-requisitos-v0.1.md`](./artefatos/00-matriz-requisitos-v0.1.md) é o índice operacional dos bloqueios.
+Cada artefato deve conter versão, data, estado, responsável pela próxima ação e lista de mudanças. Versões publicadas não devem ser sobrescritas; uma alteração cria novo arquivo ou novo commit. As versões `v0.2` dos arquivos em [`artefatos/`](./artefatos/) são os documentos de trabalho para as respostas do promotor. Elas contêm blocos identificados como **PROMOTOR — OBSERVAÇÃO EM CAIXA ALTA**; escreva diretamente nesses blocos, sem criar um arquivo separado de respostas. A versão `v0.1` permanece como histórico.
 
 ## Legenda de estados
 

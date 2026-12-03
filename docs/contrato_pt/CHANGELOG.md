@@ -17,3 +17,11 @@
 ### Decisão de segurança documental
 
 A proposta original não foi alterada. Nenhum novo artefato é apresentado como contrato pronto para assinatura. Todos os pontos juridicamente materiais permanecem visíveis como pendências até revisão externa.
+
+## 2026-12-03 — v0.2 dos artefatos de resposta
+
+### Alterado
+
+- Criadas versões v0.2 da matriz, das especificações dos 0,3%, Classes A/B e UMS, do checklist de due diligence e do template contratual.
+- Incluídos blocos internos para o promotor responder em CAIXA ALTA diretamente após cada grupo de perguntas.
+- A v0.1 permanece preservada como histórico; a v0.2 é a versão de trabalho para as respostas.
