@@ -6,8 +6,8 @@
 |---|---|
 | ID curatorial | `DOM-06` |
 | Status | `REVISÃO` |
-| Versão do documento | `0.3.23` |
-| Última atualização | `2026-12-02` |
+| Versão do documento | `0.3.24` |
+| Última atualização | `2026-12-03` |
 | Curador(es) | Agente BCE MeshWave |
 | Confiança geral | `média-baixa` |
 | Documento relacionado no índice | [`BCE/INDICE_CURATORIAL.md`](../INDICE_CURATORIAL.md) |
@@ -1153,3 +1153,75 @@ Nenhuma alteração de código, skill operacional, infraestrutura, dado ou deplo
 - [DOM-15 — APIs, integrações e protocolos](apis-integracoes-e-protocolos.md): contratos de ferramentas e integração somente quando especificados.
 - [Checkpoint de 2026-12-01 — modelo operacional SOFIA e comparação Anthropic](../sessoes/2026-12-01_modelo-operacional-sofia-e-comparacao-anthropic.md): proveniência, classificação, limites e retorno à tarefa principal.
 
+
+
+## 19.24 TR como otimizador da solicitação, autonomia do BP e Oráculo evolutivo (2026-12-03)
+
+### Contexto e classificação
+
+Definição conceitual aprovada pelo responsável durante a evolução da interface conversacional da SOFIA. Esta seção registra a separação de responsabilidades entre TR, BP, agente e Oráculo. É uma diretriz arquitetural; não declara que todo o fluxo esteja implementado ou validado em produção.
+
+### TR — transformação da intenção em solicitação executável
+
+O Termo de Referência não é o plano de execução da missão, nem um relatório exaustivo de lacunas, hipóteses, metodologia, cronograma ou critérios que o usuário não solicitou.
+
+Sua função é otimizar a solicitação: transformar progressivamente a formulação humana, que pode ser vaga ou genérica, em uma descrição contextualizada, coerente e suficientemente clara para ser executada por um agente.
+
+O TR é incremental e versionado. Cada interação relevante pode refinar a compreensão. Quando existir ambiguidade que impeça uma interpretação confiável, a primeira versão deve conter apenas a pergunta de esclarecimento necessária; não se deve elaborar um TR extenso antes de compreender a demanda.
+
+Exemplo:
+- Solicitação original: “Me fale sobre a BCE”.
+- TR inicial: “Você se refere à Base de Conhecimento Evolutivo da MeshWave ou ao Banco Central Europeu?”
+- Após esclarecimento, o TR evolui para uma descrição consistente do que o usuário deseja conhecer sobre a BCE da MeshWave, incluindo os aspectos explicitamente solicitados ou necessários para representar fielmente sua intenção.
+
+A primeira informação apresentada ao usuário deve ser sempre a síntese do entendimento atual da SOFIA. O usuário não precisa ler documentos internos de planejamento para verificar se foi compreendido.
+
+O TR não pode ampliar unilateralmente o escopo, inventar motivação, público-alvo, entregáveis, profundidade, formato ou critérios de aceitação. Pode propor contextualização quando necessária para tornar a solicitação executável, mas deve preservar a intenção original e distinguir o que foi informado do que ainda precisa ser esclarecido.
+
+### BP — planejamento autônomo do agente
+
+Após receber uma solicitação suficientemente contextualizada pelo TR, o agente responsável elabora seu próprio Blueprint (BP), definindo como pretende executar a missão.
+
+O TR determina o que o usuário deseja; não determina como o agente deve trabalhar. A SOFIA não deve antecipar, impor ou embutir no TR metodologia, sequência de etapas, seleção de ferramentas, composição de recursos ou estratégia de execução que pertencem ao planejamento do agente.
+
+O agente mantém autonomia para analisar a demanda, elaborar o BP e selecionar os recursos pertinentes, respeitando as regras, permissões, políticas e limites operacionais aplicáveis.
+
+A confirmação do entendimento pelo usuário valida a compreensão da demanda. Não equivale, por si só, à aprovação de um BP, autorização irrestrita ou aprovação de ações que tenham controles próprios.
+
+### Oráculo — conhecimento evolutivo para apoiar a execução
+
+O Oráculo mantém e evolui o acervo de conhecimento e recursos que orienta a capacidade de execução do sistema. Esse acervo pode incluir Skills, ferramentas, procedimentos, protocolos, instruções especializadas, conhecimento técnico e operacional, experiências e aprendizados de execuções anteriores.
+
+Esses recursos devem ser versionados, contextualizados e disponibilizados aos agentes conforme a pertinência para cada missão. O Oráculo aprimora a qualidade das capacidades disponíveis; não substitui o julgamento operacional do agente nem converte automaticamente toda experiência isolada em regra universal.
+
+O aprendizado deve preservar proveniência, contexto, aplicabilidade e grau de confiança. Deve distinguir conhecimento institucional, conhecimento específico de usuário, convenções gerais, observações operacionais, hipóteses e decisões aprovadas. Correções e desambiguações podem melhorar interpretações futuras, sem generalização indevida entre contextos.
+
+### Toda interação como missão e evolução incremental
+
+Internamente, cada interação do usuário é tratada como uma solicitação/missão a compreender e conduzir, ainda que a experiência externa seja uma conversa simples. A complexidade do processamento é proporcional à demanda; isso não autoriza burocratizar perguntas triviais nem ampliar seu escopo.
+
+O TR evolui com as mensagens e esclarecimentos do usuário até representar adequadamente a intenção. A partir daí, o agente planeja no BP e executa utilizando os recursos pertinentes do Oráculo. A resposta conversacional é a interface desse processo, não um fluxo operacional paralelo.
+
+### Recontextualização e continuidade
+
+A adoção desta diretriz deve observar o [Protocolo de recontextualização e continuidade do trabalho](../../PROTOCOLO_RECONTEXTUALIZACAO.md). Formulações laterais devem ser preservadas na fonte canônica adequada, classificadas e referenciadas, sem provocar desvio automático da tarefa principal. Depois do registro, a sessão deve recuperar o checkpoint da tarefa principal, verificar seu estado real e retomar do próximo passo inequívoco.
+
+Na continuidade contextual das missões, `parent_id` representa a relação genealógica entre interações/missões. A recontextualização deve percorrer recursivamente essa cadeia e recuperar os registros e artefatos relacionados — incluindo TRs, BPs, handoffs, ORs, FORs e demais resultados pertinentes — para reconstruir o contexto necessário. Essa recuperação não significa incorporar indiscriminadamente todo o histórico ao escopo atual: devem ser preservadas as distinções entre contexto herdado, solicitação vigente, decisões válidas, registros históricos e assuntos laterais.
+
+### Separação canônica de responsabilidades
+
+- **TR:** o que o usuário quer; otimização progressiva da solicitação até torná-la clara e executável.
+- **BP:** como o agente pretende executar; planejamento produzido pelo próprio agente.
+- **Agente:** interpreta o TR consolidado, elabora o BP e conduz a execução com autonomia operacional dentro dos controles aplicáveis.
+- **Oráculo:** conhecimento e recursos evolutivos que apoiam e aperfeiçoam a capacidade de execução.
+- **Recontextualização:** preserva continuidade e contexto pertinente, registra formulações laterais e retorna à tarefa principal sem desvio de escopo.
+
+### Limites e estado
+
+Esta definição não especifica algoritmo de interpretação, arquitetura de armazenamento, mecanismo automático de aprendizagem, critérios técnicos de promoção de conhecimento, nem implementação de versionamento ou recuperação recursiva. Esses aspectos devem ser especificados e validados em seus documentos e componentes próprios. Não se deve afirmar que a evolução autônoma do Oráculo esteja integralmente implementada.
+
+### Relações documentais
+
+- [Protocolo de recontextualização e continuidade](../../PROTOCOLO_RECONTEXTUALIZACAO.md).
+- [DEC-BCE-020 — TR como otimizador da solicitação, autonomia do BP e Oráculo evolutivo](../REGISTRO_DECISOES.md#dec-bce-020--tr-como-otimizador-da-solicitacao-autonomia-do-bp-e-oraculo-evolutivo).
+- [Checkpoint de 2026-12-03 — TR, BP, Oráculo e recontextualização](../sessoes/2026-12-03_tr-bp-oraculo-recontextualizacao.md).
