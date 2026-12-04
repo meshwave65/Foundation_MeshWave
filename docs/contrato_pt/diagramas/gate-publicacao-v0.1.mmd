@@ -1,0 +1,19 @@
+flowchart LR
+    A[Documento de trabalho] --> B{Requisitos R-01 a R-04 completos?}
+    B -->|Não| C[BLOCKED\nNão publicar nem captar]
+    B -->|Sim| D[REVIEW\nRevisão societária e regulatória]
+    D --> E{R-05 a R-12 com evidência?}
+    E -->|Não| F[REVISÃO\nAtualizar matriz e anexos]
+    F --> D
+    E -->|Sim| G[Revisão jurídica externa]
+    G --> H{Parecer e documentos coerentes?}
+    H -->|Não| I[Corrigir e criar nova versão]
+    I --> D
+    H -->|Sim| J[Versão para assinatura\nSomente com controle de versão]
+
+    classDef blocked fill:#fee2e2,stroke:#dc2626,color:#111827;
+    classDef review fill:#fef3c7,stroke:#d97706,color:#111827;
+    classDef ready fill:#dcfce7,stroke:#16a34a,color:#111827;
+    class C blocked;
+    class A,D,F,G,I review;
+    class J ready;
