@@ -18,6 +18,15 @@ A proposta original permanece preservada em [`contrato_pt.md`](./contrato_pt.md)
 - [`decisoes/`](./decisoes/) — decisões de escopo, bloqueios e aprovações pendentes.
 - [`diagramas/`](./diagramas/) — fontes Mermaid e imagens renderizadas dos fluxos documentais.
 
+### Novos artefatos de consolidação — 2026-12-04
+
+- [`BCE/temas/tese-patrimonial-pouw-genesis-e-capitalizacao-investidores-v0.2.md`](../../BCE/temas/tese-patrimonial-pouw-genesis-e-capitalizacao-investidores-v0.2.md) — DOM-25 atualizado: capital social de €50.000, integralização diferida do fundador e separação entre UMS, opção e sociedade.
+- [`artefatos/01-especificacao-direito-0-3-v0.3.md`](./artefatos/01-especificacao-direito-0-3-v0.3.md) — opção condicionada de 0,3% por unidade.
+- [`artefatos/02-especificacao-classes-acoes-v0.3.md`](./artefatos/02-especificacao-classes-acoes-v0.3.md) — Classes A/B e responsabilidade de integralização.
+- [`artefatos/03-especificacao-ums-v0.3.md`](./artefatos/03-especificacao-ums-v0.3.md) — UMS separada de ações e MWN.
+- [`artefatos/06-instrumento-contribuicao-ums-opcao-societaria-v0.1.md`](./artefatos/06-instrumento-contribuicao-ums-opcao-societaria-v0.1.md) — minuta preliminar do instrumento-base.
+- [`artefatos/07-matriz-operacional-contribuicao-opcao-eventos-v0.1.md`](./artefatos/07-matriz-operacional-contribuicao-opcao-eventos-v0.1.md) — matriz dos três blocos operacionais.
+
 ## Visão visual
 
 O mapa abaixo mostra as dependências entre a proposta, os documentos societários, a UMS e os gates de revisão:
