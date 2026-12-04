@@ -10,6 +10,7 @@ created: 2026-12-03
 ## Objetivo
 
 Definir se a UMS é unidade de utilização, crédito contratual, token ou outro ativo, e impedir que uma promessa de conversão seja publicada sem fórmula, emissor, infraestrutura e classificação regulatória.
+TEMOS DOCUMENTOS EXPLICANDO EM DETALHES O QUE SÃO AS UMS E SUA FUNÇÃO DENTRO DO ECOSSISTEMA
 
 ## Decisões obrigatórias
 
