@@ -2,7 +2,7 @@
 
 **Tipo:** documento curado de estado conceitual e regras propostas para a oferta  
 **ID curatorial:** DOM-25  
-**Versão:** 0.1.0  
+**Versão:** 0.2.0  
 **Última atualização:** 2026-12-06  
 **Estado:** CONCEITO CONSOLIDADO — especificação contratual, jurídica, econômica e operacional pendente  
 **Origem principal:** esclarecimentos expressos do responsável durante a sessão de 2026-12-06; proposta contratual anterior em `docs/contrato_pt/contrato_pt.md`.  
@@ -77,13 +77,28 @@ Fluxo pretendido:
 
 O documento emitido antes da confirmação deve distinguir claramente a operação pendente/reservada da aquisição confirmada. O sistema deve impedir atribuição concorrente da mesma numeração durante a reserva.
 
-### 5.1 Prazo de confirmação
+### 5.1 Prazos operacionais e estados da aquisição
 
-- Regra geral: a confirmação da MeshWave deve ocorrer em até 24 horas da operação, sob pena de cancelamento e necessidade de iniciar nova operação.
-- Exceção para operações iniciadas em **31/03/2027**: a confirmação deverá ocorrer até **23:59:59 do próprio dia**, independentemente do prazo geral de 24 horas.
-- O procedimento deverá registrar timestamps da emissão do documento, depósito/comprovante, recebimento e confirmação/cancelamento.
+Os prazos são contados a partir da emissão do documento numerado, usando o horário oficial registrado pelo sistema:
 
-O marco exato de início da janela de 24 horas e o tratamento de comprovante enviado próximo ao limite precisam ser definidos no instrumento e no sistema.
+- **T0 — emissão da aquisição:** documento emitido e cotas reservadas; inicia a contagem.
+- **T+24h — transferência:** o comprador deve realizar a transferência até 23:59:59 do dia seguinte ao limite de 24 horas. O prazo refere-se à realização da transferência, não ao envio do comprovante.
+- **T+48h — comprovante:** o comprador deve enviar o comprovante até 23:59:59 do segundo dia seguinte à emissão. O não envio até esse limite provoca o cancelamento automático da operação e a liberação das cotas reservadas.
+- **T+72h — confirmação MeshWave:** a MeshWave deve procurar confirmar a operação em até 24 horas após o envio do comprovante, cujo prazo máximo ordinário é T+48h.
+
+Exemplo: aquisição emitida às 12:00 de 06/12. A transferência deve ser realizada até 11:59:59 de 07/12; o comprovante deve ser enviado até 11:59:59 de 08/12; e a MeshWave deve procurar concluir sua confirmação até 11:59:59 de 09/12.
+
+**A confirmação da MeshWave é uma atribuição administrativa da própria MeshWave.** O descumprimento do prazo interno de confirmação não cancela, não extingue e não prejudica o direito do MeshWalker. A operação permanece pendente de validação até decisão da MeshWave, mesmo que essa decisão ocorra depois do prazo operacional de 24 horas.
+
+O prazo de 24 horas para transferência é uma condição cujo eventual descumprimento pode ser relevado pela MeshWave, a seu critério. Se o comprovante for enviado dentro das 48 horas, a operação não é automaticamente cancelada apenas porque a transferência ocorreu após as primeiras 24 horas; a MeshWave avaliará a data efetiva da transferência e poderá aceitá-la ou recusá-la.
+
+O prazo de 48 horas para envio do comprovante é o gatilho de cancelamento automático do sistema. Se o comprovante não for enviado dentro desse prazo, a operação é cancelada e suas cotas liberadas, mesmo que a transferência tenha sido feita tempestivamente. Nessa situação, o usuário deverá iniciar nova operação; a transferência anterior poderá ser apresentada e considerada pela MeshWave na análise da nova operação.
+
+A eventual tolerância a prazo não altera os registros originais: emissão, horário efetivo da transferência, envio do comprovante, análise, decisão e eventual cancelamento devem permanecer auditáveis.
+
+A rotina de validação da transferência permanece manual nesta fase. A possibilidade de automatizar a identificação e conciliação de pagamentos — por exemplo, usando identificadores específicos de PIX — fica registrada como evolução futura, sem alterar o fluxo manual atual.
+
+Para operações iniciadas em **31/03/2027**, mantém-se a regra especial já definida: a confirmação da aquisição pela MeshWave deverá ocorrer até **23:59:59 do próprio dia**. Essa regra especial deve ser aplicada sem retirar do MeshWalker o direito quando eventual atraso decorrer exclusivamente da atuação interna da MeshWave.
 
 ## 6. Elegibilidade de Meshwalkers sem aquisição formal
 
@@ -197,10 +212,10 @@ A proposta contratual anterior é fonte histórica relevante, mas deve ser recon
 | C-25-03 | Quantidade de 191.085.298 UMS por cota não foi confirmada nesta sessão por fonte de cotação auditável | Evitar tratá-la como valor fixo | Registrar metodologia e snapshot oficial de referência |
 | C-25-04 | Critério de prioridade em timestamp idêntico ou elegibilidade simultânea | Pode gerar disputa na fila | Definir desempate objetivo e auditável |
 | C-25-05 | Destino das posições para as quais o titular escolhe bônus em UMS no exercício parcial | Altera disponibilidade das cotas para os próximos da fila | Definir se posições são consumidas, liberadas ou tratadas de outra forma |
-| C-25-06 | Marco inicial exato das 24 horas de confirmação e eventos de fronteira | Pode causar cancelamento contestável | Definir evento de início, fuso horário e protocolo de recebimento |
+| C-25-06 | Definir fuso horário oficial, regras de fronteira de segundos e eventual tratamento de comprovante recebido exatamente no limite | Afeta a interpretação dos prazos | Fixar o fuso e o protocolo técnico de timestamp no sistema e no documento |
 | C-25-07 | Metodologia de preço/paridade, mercado elegível e conversão cambial | Afeta constituição e liquidação dos direitos | Especificar metodologia no DOM-20 e no instrumento complementar |
 | C-25-08 | Documentação, elegibilidade e forma jurídica de ingresso societário | Afeta execução da opção por ações | Definir documentação e procedimento até 09/04/2027 |
-| C-25-09 | Mecanismo de reserva temporária, expiração, confirmação e liberação de numeração | Afeta concorrência por cotas e integridade da aquisição | Especificar estados e transições do fluxo de compra |
+| C-25-09 | Mecanismo de reserva, cancelamento automático em T+48h por falta de comprovante e tratamento de transferências fora de T+24h | Afeta concorrência por cotas e integridade da aquisição | Implementar estados separados para prazo de transferência, prazo de comprovante e validação administrativa |
 | C-25-10 | Relação entre direito por saldo de UMS e aquisição formal de cota quando as cotas disponíveis são menores que a fila elegível | Afeta exercício e alocação | Definir processamento sequencial, parcial e encerramento da fila |
 
 ## 15. Relações com outros documentos
@@ -214,7 +229,7 @@ A proposta contratual anterior é fonte histórica relevante, mas deve ser recon
 
 | Versão | Data | Alteração | Fonte |
 |---|---|---|---|
-| 0.1.0 | 2026-12-06 | Consolidação inicial da oferta, aquisição, preferência, fila, referência dinâmica, opção societária/bônus e prazos a partir das definições do responsável | Sessão 2026-12-06; proposta contratual PT v1.0 como fonte histórica |
+| 0.1.0 | 2026-12-06 | Consolidação inicial da oferta, aquisição, preferência, fila, referência dinâmica, opção societária/bônus e prazos a partir das definições do responsável | Sessão 2026-12-06; proposta contratual PT v1.0 como fonte histórica |\n| 0.2.0 | 2026-12-06 | Separação dos prazos T+24h para transferência, T+48h para envio do comprovante e até 24h adicionais para confirmação administrativa; confirmação tardia da MeshWave não prejudica o MeshWalker; tolerância discricionária para transferência fora do prazo; cancelamento automático somente por ausência de comprovante no limite | Esclarecimentos do responsável na sessão de 2026-12-06 |
 
 ## 17. Próximo passo de curadoria
 
