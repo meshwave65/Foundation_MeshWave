@@ -4,6 +4,7 @@
 **Tipo:** documento temático conceitual  
 **Data do registro:** 2026-11-27  
 **Estado:** CONCEITO REGISTRADO — modelo econômico-operacional preliminar; conformidade externa, regras definitivas e implementação não confirmadas  
+**Última atualização:** 2026-12-06 — alinhamento da seção 5 à definição canônica de isolamento UMS/MWN no DOM-20 §19  
 **Relações:** DOM-20 (PoUW, UMS e MWN); DOM-22 (economia centrada no MeshWalker); DOM-23 (aferição de serviços); missão SCP-TASK-000007 / PoUW-01  
 **Registro operacional relacionado:** OR-COOP-UMS-001, documento 75, versão 1, publicado no SCP em 2026-11-27.
 
@@ -66,17 +67,19 @@ A capacidade agregada real dependeria de limites individuais, janelas de renova�
 
 ### 5.1 Natureza interna
 
-Conforme esclarecimento expresso do responsável em 2026-11-27, a UMS é uma unidade interna da MeshWave, utilizada para permitir que seu titular opere dentro da rede. A UMS não possui, por si só, valor financeiro inerente ou livre circulação dentro do ambiente MeshWave.
+A UMS é uma unidade de utilidade e contabilização interna, pessoal e vinculada à carteira individual do Meshwalker. Sua natureza e seu uso no contexto cooperativo devem respeitar o princípio de isolamento operacional: UMS não circula diretamente entre carteiras de participantes nem atravessa a fronteira externa como UMS.
 
-### 5.2 Proibição de venda ou transferência direta
+### 5.2 Proibição de transferência direta
 
-A UMS não pode ser vendida nem transferida diretamente entre participantes no ambiente interno da MeshWave. Portanto, a contribuição cooperativa não deve ser descrita como compra e venda direta de UMS entre participantes, nem como transferência direta de UMS de uma carteira de participante para outra.
+A contribuição cooperativa não constitui compra e venda de UMS entre participantes. Não existe mecanismo de transferência direta de UMS entre carteiras individuais. A movimentação de capacidade/valor entre titulares exige conversão em MWN no Gateway MW-Ex e transferência do MWN no ambiente externo.
 
-### 5.3 Conversão em ativo cripto
+### 5.3 Conversão e fronteira UMS/MWN
 
-Para que o valor contabilizado em UMS possa ingressar em uma forma transferível ou negociável, é necessário primeiro realizar a conversão prevista pelo protocolo em um ativo de criptomoeda. Somente o ativo cripto resultante dessa conversão poderá, depois, ser transferido ou negociado livremente, conforme as regras do ativo, do protocolo e da legislação aplicável.
+O MW-Ex é o gateway técnico entre o ambiente interno e o externo. A UMS permanece no ecossistema; o ativo que atravessa a fronteira e pode circular externamente é MWN. O MW-Ex não é marketplace interno, não oferece livro de ofertas ou matching entre participantes e não liquida financeiramente acordos privados realizados fora do sistema.
 
-A conversão não deve ser confundida com transferência direta de UMS. A denominação, o ticker, a taxa, as condições de conversão, a disponibilidade de liquidez e o mecanismo de emissão/resgate devem ser confirmados na especificação econômica vigente; este documento não os presume.
+A eventual reconversão de MWN em UMS na carteira de destino depende das funcionalidades e regras efetivamente disponíveis. Não se presume reconversão automática ou obrigatória.
+
+A definição econômica e arquitetural completa, incluindo o fluxo e a analogia do pacote MWN, está concentrada na fonte canônica [DOM-20 §19 — Isolamento operacional das UMS e pacote MWN](economia-ums-mwn-pouw-liquidez-distribuida.md#19-isolamento-operacional-das-ums-e-pacote-mwn-2026-12-06).
 
 ### 5.4 Interpretação econômica pretendida
 
