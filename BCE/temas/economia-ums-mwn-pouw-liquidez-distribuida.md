@@ -567,3 +567,53 @@ O modelo considera que movimentos de preço podem gerar forças de compensação
 - **Não verificado:** reservas efetivamente existentes, saldos, custódia, conversibilidade, mecanismos de emissão/queima, liquidez, operações de mercado e qualquer capacidade real de estabilização.
 - **Relações canônicas:** [DOM-21 — Governança do Mercado MWN e prioridade dos Meshwalkers](governanca-mercado-mwn-prioridade-meshwalkers.md); [DOM-25 — Oferta Genesis UMS, aquisição e direitos por cota](oferta-genesis-ums-aquisicao-e-direitos-por-cota.md).
 
+
+
+## 21. Referência econômica em EUR, conversão cambial e dashboard comparativo — 2026-12-06
+
+**Classificação:** princípio conceitual definido expressamente pelo responsável. Esta seção estabelece a base de cálculo e a representação comparativa; não afirma que o serviço cambial ou dashboard já estejam implementados.
+
+### 21.1 Euro como referência econômica única
+
+O euro é a unidade de referência econômica do sistema para a relação referencial MWN/UMS. A referência MWN/EUR permanece estável enquanto os parâmetros econômicos internos aplicáveis não forem formalmente alterados por hipótese prevista (por exemplo, auditoria final ou entrada efetiva da MWN em mercado, conforme §20). A variação do EUR frente a outras moedas ou ativos não altera, por si só, a relação MWN/EUR nem a relação UMS/EUR.
+
+### 21.2 Referência histórica de constituição
+
+Para a constituição inicial da referência em euros, adota-se a taxa PTAX de venda do Banco Central do Brasil de **26/10/2026: R$ 6,1487 por EUR**. Essa é a taxa histórica aprovada pelo responsável nesta sessão. O valor em reais é uma expressão cambial da referência em EUR, não uma segunda cotação econômica independente da UMS.
+
+### 21.3 Conversão dinâmica para moedas nacionais
+
+Valores apresentados em BRL ou outras moedas serão calculados a partir da referência única em EUR, utilizando taxas atualizadas de fonte cambial definida para cada moeda. Para BRL, a fonte definida é a série PTAX oficial do BACEN. A aplicação deve consumir um serviço compartilhado de cotação, evitando fontes ou taxas divergentes entre página de aquisição e carteira.
+
+Não haverá uma cotação EUR/BRL paralela, mantida manualmente como referência econômica da UMS no Supabase. A taxa atual pode ser obtida da fonte oficial e mantida em cache técnico temporário. Ao emitir uma operação de aquisição, devem ser registrados no próprio documento/operação o valor em EUR, a taxa efetivamente aplicada, fonte e instante/data de referência, além do valor final em BRL. Esse registro é um snapshot histórico da operação, não uma segunda cotação corrente do sistema.
+
+Se a fonte estiver indisponível, a interface deve identificar claramente a data/hora da última taxa válida; não pode apresentá-la como cotação atual.
+
+### 21.4 Comparação com moedas e ativos externos
+
+O cálculo subjacente de qualquer comparação externa parte do EUR/ativo, pois o euro é a base econômica do sistema. A interface poderá representar a perspectiva do patrimônio do usuário como MWN/ativo ou UMS/ativo, usando o saldo individual como escala visual. Essa representação não cria uma cotação independente de MWN ou UMS contra cada ativo.
+
+Exemplos de perspectivas: patrimônio em MWN ou UMS expresso em USD, BRL, ouro, petróleo, índices de bolsa e outros ativos, sempre convertendo o preço externo para EUR antes de comparar com a referência interna. Um MeshWalker em Portugal não verá mudança no equivalente EUR apenas porque o EUR/BRL variou; verá mudança ao consultar a perspectiva em BRL.
+
+### 21.5 Séries históricas e estados da referência MWN
+
+A série histórica deve distinguir claramente: referência interna (valor de MWN/EUR registrado no sistema enquanto não houver mercado externo efetivo); preço de mercado (cotação observável após existir mercado efetivo, com fonte e metodologia identificadas); e expressões comparativas calculadas a partir do EUR. Antes de existir mercado, a referência MWN será o valor registrado no Supabase. Quando houver mercado efetivo, a referência de mercado prevalecerá conforme §20.3. Os registros históricos anteriores não serão sobrescritos: a transição entre referência interna e preço de mercado deverá permanecer identificável.
+
+### 21.6 Dashboard comparativo — visão futura
+
+Fica definida como visão futura a possibilidade de um dashboard informativo que permita ao MeshWalker acompanhar o saldo em UMS/MWN e compará-lo com moedas, commodities e índices/ativos (por exemplo, USD, BRL, ouro, petróleo e bolsas). A experiência pode gerar curiosidade e engajamento antes da operação plena do ecossistema, sem exigir que o usuário execute operações financeiras.
+
+O dashboard deverá distinguir claramente: saldo efetivo de UMS; saldo efetivo de MWN; referência econômica interna em EUR; equivalentes cambiais/comparativos; e simulações hipotéticas. Comparação ou valor equivalente não significa liquidez, conversibilidade, preço realizável, rendimento ou garantia de valorização. UMS permanece unidade interna sem valor fiduciário independente; MWN permanece o ativo externo de circulação.
+
+### 21.7 Princípios consolidados
+
+1. EUR é a referência econômica única da relação MWN/UMS.
+2. A taxa histórica aprovada para a constituição inicial é PTAX venda de 26/10/2026, R$ 6,1487/EUR.
+3. BRL e demais moedas são expressões cambiais derivadas, não referências econômicas independentes.
+4. Página Genesis e carteira devem consumir a mesma fonte/serviço cambial.
+5. A taxa aplicada a cada aquisição fica congelada como snapshot da operação; não como cotação corrente paralela no Supabase.
+6. Comparações visualmente rotuladas MWN/ativo ou UMS/ativo são calculadas matematicamente a partir de EUR/ativo.
+7. Antes do mercado, MWN usa a referência interna registrada no Supabase; após mercado efetivo, usa-se a cotação observável de mercado, preservando o histórico e a origem de cada série.
+8. Dashboard comparativo é uma experiência informativa futura e não implica operação financeira.
+
+**Limite de implementação:** serviço BACEN, cache, snapshots de aquisição, séries históricas e dashboard ainda precisam ser verificados/implementados no código e banco; esta decisão documental não afirma que já existam.
