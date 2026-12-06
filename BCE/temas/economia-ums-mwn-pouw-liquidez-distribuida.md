@@ -114,7 +114,7 @@ A analogia construída na discussão é a de uma hidrelétrica:
 
 Na hidrelétrica convencional, a água que passou pelas turbinas não retorna ao reservatório espontaneamente em condições economicamente equivalentes; bombeá-la de volta exige energia.
 
-Na MeshWave, a conversão é protocolar e pode ter um caminho inverso: MWN pode ser reconvertido em UMS. A reconversão não é uma impossibilidade física nem requer que se trate o ativo como energia física consumida. Ela depende das regras contábeis e econômicas do sistema.
+Na MeshWave, a conversão UMS→MWN é protocolar e seu processo inverso recebe o nome próprio de reconversão: MWN pode ser reconvertido em UMS. A reconversão não é uma impossibilidade física nem requer que se trate o ativo como energia física consumida. Ela depende das regras contábeis e econômicas do sistema.
 
 Por isso, a analogia representa o fluxo, o estoque e a gestão de potencial — não uma equivalência física entre UMS e MWN.
 
