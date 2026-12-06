@@ -179,7 +179,7 @@ A automação é uma opção de gestão, não uma garantia de que toda requisiç
 O modelo contempla dois sentidos de ajuste:
 
 - **UMS → MWN:** materializa parte do saldo interno quando é necessário atender a transferências ou outras operações autorizadas;
-- **MWN → UMS:** retira MWN da função circulante daquele participante e devolve o valor correspondente à contabilização interna, segundo as regras do protocolo.
+- **Reconversão MWN → UMS:** retira MWN da função circulante daquele participante e devolve o valor correspondente à contabilização interna, segundo as regras do protocolo.
 
 Se MWN estiver escasso diante de demanda real, o preço externo pode subir. Isso pode tornar a conversão de UMS em MWN mais atrativa para participantes que tenham autorizado a operação. A conversão pode aumentar a oferta circulante e atenuar a escassez.
 
@@ -220,7 +220,7 @@ Se o participante recebe moeda fiduciária pela venda efetiva de MWN ou por uma 
 5. **MWN é o ativo digital externo e transferível:** não é sinônimo de UMS nem da economia interna.
 6. **Isolamento da UMS:** UMS não circula entre carteiras de MeshWalkers e não atravessa a fronteira da MeshWave como UMS.
 7. **Conversão de fronteira:** a passagem de capacidade entre titulares exige conversão UMS→MWN no Gateway MW-Ex e transferência externa do MWN.
-8. **Reconversão no destino:** eventual conversão MWN→UMS depende das funcionalidades e regras efetivamente disponíveis; não se presume uma capacidade não confirmada.
+8. **Reconversão no destino:** eventual reconversão MWN→UMS depende das funcionalidades e regras efetivamente disponíveis; não se presume uma capacidade não confirmada.
 9. **MW-Ex é gateway, não mercado interno:** não oferece livro de ofertas, matching, negociação entre participantes ou liquidação financeira de acordos privados.
 10. **Materialização sob demanda:** UMS elegíveis podem permanecer no ambiente interno até que exista necessidade autorizada de conversão.
 11. **Gestão individual de UMS:** o participante pode optar por gestão manual ou automática, conforme as funcionalidades oferecidas.
@@ -497,3 +497,15 @@ A analogia descreve a separação lógica entre os ambientes e os ativos; não s
 - **Não verificado nesta atualização:** auditoria de código, contratos de custódia, mecanismo de emissão/queima, taxas, limites, controles de autorização e demonstração ponta a ponta do fluxo em produção.
 - **Referência relacionada:** [DOM-24 — Cooperativa de capacidade computacional e contribuição voluntária de agentes](cooperativa-capacidade-computacional-agentes-ums.md), que mantém somente o contexto cooperativo e remete a esta seção para a definição canônica da fronteira UMS/MWN.
 
+
+
+### 19.7 Convenção terminológica: conversão e reconversão
+
+Para manter a precisão conceitual e evitar ambiguidades, os termos são usados de forma direcional e assimétrica:
+
+- **Conversão:** exclusivamente o processo UMS → MWN, pelo qual a unidade interna é transformada no ativo digital que pode atravessar a fronteira do ecossistema.
+- **Reconversão:** exclusivamente o processo inverso MWN → UMS, pelo qual o ativo recebido no ambiente interno retorna à representação de utilidade/contabilização em UMS, conforme as regras do protocolo.
+
+Não usar “conversão de MWN em UMS”. A expressão correta é “reconversão de MWN em UMS”. Da mesma forma, evitar “conversão inversa” ou “conversão de retorno” quando o termo preciso “reconversão” estiver disponível.
+
+A analogia do ouro esclarece a intenção conceitual: ao derreter um anel, não se cria ouro; altera-se sua forma/apresentação. A partir do ouro, pode-se produzir um anel ou outro objeto. De modo análogo, a reconversão não deve ser descrita como nova criação de UMS, mas como retorno à representação interna correspondente, segundo as regras contábeis e econômicas do protocolo. A analogia é explicativa e não presume, por si só, identidade material, equivalência automática ou mecanismo técnico específico de emissão/queima.
