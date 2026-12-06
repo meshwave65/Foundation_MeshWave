@@ -586,8 +586,13 @@ Critérios: registrar a referência exatamente sem reproduzir credenciais ou dad
 - **Decisão:** [DEC-BCE-021](REGISTRO_DECISOES.md#dec-bce-021--isolamento-operacional-das-ums-e-circulacao-externa-exclusivamente-por-mwn).
 - **Índice:** DOM-20, DOM-24 e GOV-04 atualizados para refletir a nova decisão e a fonte canônica única.
 - **Commits:** DOM-20 `c998ce7`; DOM-24 `a43be64`; índice `d5351e8`; decisão `9949347`; checkpoint `c7eff8d`.
-- **Síntese:** UMS é pessoal, não transferível entre carteiras de participantes e permanece dentro do ecossistema. O Gateway MW-Ex converte o montante autorizado em MWN; apenas MWN atravessa a fronteira e circula externamente. MW-Ex não é marketplace nem realiza liquidação financeira de acordos privados. A reconversão no destino permanece condicionada às funcionalidades disponíveis.
+- **Síntese:** UMS é pessoal, não transferível entre carteiras de participantes e permanece dentro do ecossistema. O Gateway MW-Ex executa a conversão UMS→MWN; apenas MWN atravessa a fronteira e circula externamente. MW-Ex não é marketplace nem realiza liquidação financeira de acordos privados. A reconversão MWN→UMS no destino permanece condicionada às funcionalidades disponíveis. Convenção terminológica: conversão UMS→MWN; reconversão MWN→UMS.
 - **Classificação:** clarificação conceitual/arquitetural do responsável; auditoria de implementação não realizada. Nenhuma fonte bruta de KNOWLEDGE foi aberta.
 - **Recontextualização:** o assunto lateral foi registrado e o tema principal da conversa foi restaurado: preparação da primeira conversa exploratória com Velox Group e mapeamento de cenários de parceria, especialmente infraestrutura/carteiras UMS/MWN, preservando a governança econômica MeshWave.
 - **Fila principal da BCE:** F3.3/MISSION_0011 permanece inalterada e bloqueada aguardando seleção/aprovação formal de um único caminho físico. A prioridade operacional SCP registrada acima também permanece inalterada.
 - **Próximo passo conversacional:** retomar a preparação da conversa exploratória com Velox Group a partir da arquitetura UMS/MWN consolidada.
+
+
+### Convenção terminológica UMS/MWN — 2026-12-06
+
+A nomenclatura oficial é direcional e assimétrica: **conversão** significa UMS→MWN; **reconversão** significa MWN→UMS. Não usar “conversão de MWN em UMS”, “conversão inversa” ou “conversão de retorno”. A analogia do ouro ajuda a explicar que a reconversão é retorno à representação interna, não nova criação de UMS. A definição completa consta do DOM-20 §19.7.
