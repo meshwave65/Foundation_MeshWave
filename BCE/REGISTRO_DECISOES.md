@@ -253,3 +253,13 @@ O registro é conceitual; não confirma a implementação do DID único, agrega�
 - **Limites:** a decisão não declara verificados código, custódia, emissão/queima, taxas, limites de conversão, autorização, liquidação ou operação ponta a ponta. Não presume reconversão automática de MWN em UMS no destino. A nomenclatura é direcional: conversão UMS→MWN; reconversão MWN→UMS. Não determina, isoladamente, classificação jurídica ou tributária.
 - **Referência canônica:** [DOM-20 §19 — Isolamento operacional das UMS e pacote MWN](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#19-isolamento-operacional-das-ums-e-pacote-mwn-2026-12-06).
 - **Referência relacionada:** [DOM-24 §5 — Natureza e limites da UMS no modelo cooperativo](temas/cooperativa-capacidade-computacional-agentes-ums.md#5-natureza-e-limites-da-ums-no-modelo-cooperativo).
+
+
+### DEC-BCE-022 — Referência econômica dinâmica UMS/MWN, estoque soberano e direitos Genesis por cota
+
+- **Data:** 2026-12-06
+- **Estado:** ADOTADA — definições conceituais expressas pelo responsável; especificação contratual, técnica e validação externa pendentes.
+- **Decisão:** Registrar no DOM-20 a UMS como unidade interna sem valor fiduciário independente, com referência econômica derivada da relação com MWN; manter a paridade inicial de 1.000 UMS por MWN sujeita à auditoria final; restringir alterações da referência às hipóteses de auditoria final e listagem da MWN; após listagem, fazer prevalecer a referência efetiva de mercado em caso de conflito. Registrar também o estoque soberano de MWN/UMS como amortecedor de oscilações bruscas, sem garantia de preço ou controle artificial do mercado e sem afastar a prioridade dos Meshwalkers.
+- **Decisão relacionada:** Consolidar no DOM-25 a oferta Genesis UMS limitada a 100 cotas de €1.463,40, o procedimento de aquisição numerada e confirmada, a preferência condicionada de Meshwalkers por saldo de UMS, o timestamp congelado no momento da elegibilidade, a opção societária ou bônus em UMS calculado pela referência aplicável e o calendário 31/03, 02/04 e 09/04/2027.
+- **Limites:** não declara implementados estoque soberano, cotação, fila, aquisição, numeração, crédito de UMS ou formalização societária. A proposta contratual v1.0 contém diferenças que permanecem explicitamente pendentes no DOM-25.
+- **Referências canônicas:** [DOM-20 §20](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#20-referencia-economica-dinamica-ums-mwn-e-estoque-soberano-2026-12-06); [DOM-21 §10](temas/governanca-mercado-mwn-prioridade-meshwalkers.md#10-estoque-soberano-como-amortecedor-e-preservacao-da-prioridade-dos-meshwalkers-2026-12-06); [DOM-25](temas/oferta-genesis-ums-aquisicao-e-direitos-por-cota.md).
