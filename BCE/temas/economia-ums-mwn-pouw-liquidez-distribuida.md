@@ -509,3 +509,61 @@ Para manter a precisão conceitual e evitar ambiguidades, os termos são usados 
 Não usar “conversão de MWN em UMS”. A expressão correta é “reconversão de MWN em UMS”. Da mesma forma, evitar “conversão inversa” ou “conversão de retorno” quando o termo preciso “reconversão” estiver disponível.
 
 A analogia do ouro esclarece a intenção conceitual: ao derreter um anel, não se cria ouro; altera-se sua forma/apresentação. A partir do ouro, pode-se produzir um anel ou outro objeto. De modo análogo, a reconversão não deve ser descrita como nova criação de UMS, mas como retorno à representação interna correspondente, segundo as regras contábeis e econômicas do protocolo. A analogia é explicativa e não presume, por si só, identidade material, equivalência automática ou mecanismo técnico específico de emissão/queima.
+
+
+## 20. Referência econômica dinâmica UMS/MWN e estoque soberano — 2026-12-06
+
+**Classificação:** definição conceitual informada expressamente pelo responsável. Não constitui auditoria de mercado, especificação de formação de preço nem comprovação de mecanismo de estabilização implementado.
+
+### 20.1 Natureza econômica da UMS
+
+A UMS não possui valor fiduciário próprio e independente. É uma unidade interna de contabilização de serviços, recursos e contribuições do ecossistema. Seu valor econômico é referencial e incidental em relação à MWN, segundo a relação econômica vigente entre os dois ativos.
+
+Os serviços internos são precificados em UMS. Por exemplo, se a manutenção de 1 TB de armazenamento custa determinada quantidade de UMS, essa quantidade contábil pode permanecer estável ao longo do tempo, ainda que a equivalência externa em moeda fiduciária se altere.
+
+Portanto, a estabilidade dos preços internos em UMS não significa garantia de estabilidade do preço externo da MWN nem atribuição de valor fiduciário autônomo à UMS.
+
+### 20.2 Paridade operacional e alterações permitidas
+
+A paridade operacional inicial indicada pelo responsável é de **1.000 UMS = 1 MWN**. Essa relação não é imutável e poderá ser revista após a conclusão da auditoria final, inclusive para incorporar correções e ajustes necessários.
+
+A MeshWave não deverá alterar discricionariamente o valor referencial da UMS. As únicas hipóteses indicadas para atualização são:
+
+1. conclusão da auditoria final prevista, cujo resultado estabeleça novo valor auditado para a UMS e/ou nova relação de paridade;
+2. listagem da MWN em mercado, quando a referência econômica passará a observar a relação efetiva de mercado entre MWN e UMS.
+
+Os ajustes de paridade decorrentes da auditoria deverão ser aplicados sem prejuízo dos direitos já constituídos pelos Meshwalkers. A forma técnica de preservar esses direitos deverá ser especificada antes da execução dos ajustes.
+
+### 20.3 Prevalência da referência de mercado
+
+Após a listagem da MWN, a referência de mercado prevalecerá em caso de conflito entre fontes de cotação, estimativas internas, referências históricas ou valores auditados anteriores, desde que se trate de mercado efetivo e observável e que a metodologia de apuração seja verificável.
+
+A referência da UMS deriva da relação MWN/UMS vigente; não se deve atribuir à UMS uma cotação fiduciária independente nem presumir que os dois ativos sejam equivalentes.
+
+A metodologia de seleção de mercados, tratamento de liquidez insuficiente, consolidação de preços, conversão cambial, horários de referência e eventos de interrupção ainda precisa ser especificada.
+
+### 20.4 Estoque soberano e amortecimento econômico
+
+A MeshWave manterá estoque soberano próprio de MWN e UMS para necessidades operacionais e para atuar como amortecedor diante de oscilações bruscas ou tentativas externas de manipulação.
+
+Conforme as condições de mercado e as regras aplicáveis, a MeshWave poderá utilizar suas reservas para:
+- disponibilizar MWN ao mercado quando houver pressão de escassez ou liquidez insuficiente;
+- absorver MWN quando houver excesso de oferta ou movimentos abruptos de desvalorização;
+- realizar conversões UMS→MWN e reconversões MWN→UMS em suas próprias reservas;
+- recompor os estoques soberanos conforme as necessidades operacionais e as condições de mercado.
+
+A finalidade é amortecer movimentos abruptos e proteger a continuidade operacional da economia, não fixar artificialmente preços, garantir cotação, impedir movimentos legítimos de valorização/desvalorização ou substituir a formação de mercado.
+
+A atuação soberana deve ser transparente, rastreável e compatível com as regras de prioridade dos Meshwalkers no mercado operado pela MeshWave. O estoque soberano não confere à MeshWave prioridade de execução sobre ordens de usuários.
+
+### 20.5 Dinâmica de mercado pretendida
+
+O modelo considera que movimentos de preço podem gerar forças de compensação: escassez de MWN pode elevar sua cotação e estimular conversões UMS→MWN, aumentando a oferta; pressão de baixa pode motivar operações de absorção e recomposição de reservas. Essas relações descrevem a dinâmica econômica pretendida, não uma garantia de que as forças serão suficientes para estabilizar o preço em qualquer condição.
+
+### 20.6 Estado e limites
+
+- **Definido conceitualmente:** UMS como unidade interna sem valor fiduciário independente; preços internos expressos em UMS; valor referencial derivado da relação com MWN; paridade inicial de 1.000 UMS por MWN, sujeita à auditoria; mercado como referência prevalente após listagem; estoque soberano como amortecedor.
+- **Não definido:** fórmula final de paridade pós-auditoria; metodologia de preço de mercado; mercados/fontes elegíveis; frequência de atualização; limites, gatilhos, governança e transparência das operações soberanas.
+- **Não verificado:** reservas efetivamente existentes, saldos, custódia, conversibilidade, mecanismos de emissão/queima, liquidez, operações de mercado e qualquer capacidade real de estabilização.
+- **Relações canônicas:** [DOM-21 — Governança do Mercado MWN e prioridade dos Meshwalkers](governanca-mercado-mwn-prioridade-meshwalkers.md); [DOM-25 — Oferta Genesis UMS, aquisição e direitos por cota](oferta-genesis-ums-aquisicao-e-direitos-por-cota.md).
+
