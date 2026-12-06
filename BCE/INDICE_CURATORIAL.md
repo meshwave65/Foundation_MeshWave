@@ -22,7 +22,7 @@ Este índice define a arquitetura documental da Base de Conhecimento Evolutivo. 
 | GOV-01 | `BCE/ORIENTACAO_AGENTES.md` | Regras de operação, continuidade, evidências, persistência de sessões e commits; §3.3 adotado em 2026-11-24 | CONCLUÍDO |
 | GOV-02 | `BCE/CONTROLE_MESTRE.md` | Backlog, status, checkpoints e próximo passo | CONCLUÍDO |
 | GOV-03 | `BCE/INDICE_CURATORIAL.md` | Este mapa documental | EM_CURADORIA |
-| GOV-04 | `BCE/REGISTRO_DECISOES.md` | Log de decisões e justificativas; DEC-BCE-008/009 permanecem pendentes de validação; DEC-BCE-011 e DEC-BCE-013 adotadas em 2026-11-24 e 2026-11-27; DEC-BCE-013 estabelece fonte canônica única e referências cruzadas | CONCLUÍDO |
+| GOV-04 | `BCE/REGISTRO_DECISOES.md` | Log de decisões e justificativas; DEC-BCE-008/009 permanecem pendentes de validação; DEC-BCE-011, DEC-BCE-013 e DEC-BCE-021 adotadas; DEC-BCE-013 estabelece fonte canônica única e referências cruzadas | CONCLUÍDO |
 | GOV-05 | `BCE/temas/_TEMPLATE.md` | Modelo padrão de documento curado | CONCLUÍDO |
 | GOV-06 | `BCE/fontes/INVENTARIO_FONTES.md` | Inventário técnico reproduzível de 273 conjuntos; não equivale a classificação semântica integral | CONCLUÍDO |
 | GOV-07 | `BCE/artefatos/INDICE_IMAGENS_E_DIAGRAMAS.md` | Relação entre imagens e conceitos | CONCLUÍDO |
@@ -54,7 +54,7 @@ Este índice define a arquitetura documental da Base de Conhecimento Evolutivo. 
 | DOM-10 | `BCE/temas/android-dispositivos-e-compatibilidade.md` | Como Android, dispositivos obsoletos, Bluetooth e versões de bibliotecas entram no sistema? | erros de build Android, dispositivos antigos, compatibilidade de bibliotecas/APIs | PENDENTE |
 
 | DOM-23 | `BCE/temas/afericao-servicos-qualidade-e-privacidade.md` | Como aferição opcional, protocolos abertos, homologação, governança e privacidade por adesão podem apoiar a verificação de serviços? | Definição conceitual do responsável em 2026-11-08; relacionada a DOM-02, DOM-14, DOM-15 e DOM-20 | CONCEITO REGISTRADO PARA ROADMAP — requisitos, comissão, homologação, aferidores e implementação pendentes |
-| DOM-24 | `BCE/temas/cooperativa-capacidade-computacional-agentes-ums.md` | Como participantes podem contribuir voluntariamente com agentes/capacidade de IA e usufruir da capacidade coletiva, respeitando a natureza interna da UMS e as regras dos fornecedores? | Esclarecimentos do responsável em 2026-11-27; OR-COOP-UMS-001 (SCP documento 75, v1); relação com DOM-20/22/23 | CONCEITO REGISTRADO — termos dos fornecedores, governança, mensuração PoUW, mecanismo técnico e classificação jurídica/tributária pendentes |
+| DOM-24 | `BCE/temas/cooperativa-capacidade-computacional-agentes-ums.md` | Como participantes podem contribuir voluntariamente com agentes/capacidade de IA e usufruir da capacidade coletiva, respeitando a natureza interna da UMS e as regras dos fornecedores? | Esclarecimentos do responsável em 2026-11-27; OR-COOP-UMS-001 (SCP documento 75, v1); relação com DOM-20/22/23 | CONCEITO REGISTRADO — §5 alinhada à definição canônica de isolamento UMS/MWN no DOM-20 §19; termos dos fornecedores, governança, mensuração PoUW e classificação jurídica/tributária permanecem pendentes |
 
 ### P2 — Implementação, operações e segurança
 
@@ -66,7 +66,7 @@ Este índice define a arquitetura documental da Base de Conhecimento Evolutivo. 
 | DOM-14 | `BCE/temas/seguranca-privacidade-lgpd-e-governanca.md` | Quais princípios de segurança, privacidade, LGPD, controle e governança existem? | material LGPD, autenticação, identidade, persistência, exposição de credenciais e práticas operacionais | PENDENTE |
 | DOM-15 | `BCE/temas/apis-integracoes-e-protocolos.md` | Quais APIs, protocolos e integrações conectam os módulos? | Sofia API, DafsAPI, APIs de desenvolvedores, MWC/UMS, Briar e Chroma; L002-03 como mapa de Integração 6G, SDN, SATSI, LEO e interface terahertz | PENDENTE — L002-03 fornece somente rótulos de integração/roadmap, sem contratos ou protocolos verificáveis |
 
-| DOM-20 | `BCE/temas/economia-ums-mwn-pouw-liquidez-distribuida.md` | Como PoUW, UMS, MWN e o módulo Mercado conectam contribuição útil, economia interna e fronteira externa? | Documento conceitual BCE; clarificações do responsável em 2026-10-27 e 2026-11-01 | REVISÃO — PoUW ampliada para contribuições mensuráveis, inclusive financeiras; Genesis UMS fundamentada conceitualmente em contribuições úteis iniciais. Critérios formais de governança e implementação permanecem pendentes; fluxo Mercado ainda não confirmado em código |
+| DOM-20 | `BCE/temas/economia-ums-mwn-pouw-liquidez-distribuida.md` | Como PoUW, UMS, MWN e o Gateway MW-Ex separam a economia interna da circulação externa? | Documento conceitual BCE; clarificações de 2026-10-27, 2026-11-01 e 2026-12-06 | REVISÃO — §19 consolida UMS pessoal/intransferível, isolamento da UMS no ecossistema e MWN como pacote/ativo que atravessa o Gateway MW-Ex; MW-Ex não é marketplace nem liquida acordos privados. Reconversão no destino e implementação ponta a ponta permanecem condicionadas à verificação técnica |
 
 ### Referência temática MWN — consulta tributária
 
