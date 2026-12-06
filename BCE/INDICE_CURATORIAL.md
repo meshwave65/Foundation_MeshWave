@@ -285,3 +285,9 @@ Estes documentos são materiais de projeto para preparação e diálogo; não s�
 - O [Protocolo de recontextualização e continuidade](../PROTOCOLO_RECONTEXTUALIZACAO.md) foi aplicado para preservar este assunto lateral e retomar a tarefa principal sem ampliar seu escopo.
 - Checkpoint: [2026-12-03 — TR, BP, Oráculo e recontextualização](sessoes/2026-12-03_tr-bp-oraculo-recontextualizacao.md).
 - Estado: definição conceitual persistida; implementação e validação técnica pendentes. Nenhuma alteração de código foi realizada nesta atualização documental.
+
+
+### Atualização conceitual — 2026-12-06
+- **DOM-20 §21:** EUR como referência econômica única MWN/UMS; taxa histórica BACEN PTAX venda de 26/10/2026 (R$ 6,1487/EUR); BRL e demais moedas como expressões derivadas; serviço cambial compartilhado; snapshots cambiais por operação; comparações EUR/ativo representadas visualmente como MWN/ativo ou UMS/ativo; referência interna MWN no Supabase antes de mercado e preço observável após mercado; dashboard comparativo futuro.
+- **DOM-25 §12:** aplicação da referência EUR à oferta Genesis, conversão BRL pela PTAX atualizada no instante de emissão e registro imutável da taxa por operação.
+- **Estado:** decisões conceituais registradas; serviço BACEN, snapshots, série histórica e dashboard ainda não verificados/implementados.
