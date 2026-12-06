@@ -240,3 +240,16 @@ O registro é conceitual; não confirma a implementação do DID único, agrega�
 - **Limites:** a decisão não declara implementados o interpretador, o aprendizado automático do Oráculo, a recuperação recursiva ou qualquer mecanismo específico de armazenamento/versionamento. Não autoriza autonomia irrestrita para alterar políticas, código, dados ou produção.
 - **Referência canônica:** [DOM-06 §19.24](temas/sofia-agentes-missoes-e-oraculo.md#1924-tr-como-otimizador-da-solicitacao-autonomia-do-bp-e-oraculo-evolutivo-2026-12-03).
 - **Checkpoint:** [2026-12-03 — TR, BP, Oráculo e recontextualização](sessoes/2026-12-03_tr-bp-oraculo-recontextualizacao.md).
+
+
+### DEC-BCE-021 — Isolamento operacional das UMS e circulação externa exclusivamente por MWN
+
+- **Data:** 2026-12-06
+- **Estado:** ADOTADA — princípio conceitual e arquitetural informado expressamente pelo responsável; verificação técnica ponta a ponta pendente.
+- **Decisão:** As UMS são pessoais e vinculadas à carteira individual de cada Meshwalker. Não existe transferência direta de UMS entre carteiras de participantes. A UMS permanece no ambiente interno da MeshWave e não atravessa sua fronteira como UMS. Para levar capacidade/valor contabilizado a outro titular, a quantidade autorizada é convertida em MWN pelo Gateway MW-Ex; o ativo que atravessa a fronteira e circula no ambiente externo é MWN, o “pacote” que acondiciona a representação transferível. A eventual reconversão MWN→UMS no destino depende das funcionalidades e regras efetivamente disponíveis.
+- **Natureza do MW-Ex:** gateway/corredor técnico de conversão e passagem entre os ambientes, não marketplace interno. O modelo não oferece livro de ofertas, matching de contrapartes, negociação entre participantes ou liquidação financeira de acordos privados. Eventuais negociações e contraprestações são acertadas externamente pelos próprios participantes; o sistema executa somente as operações técnicas disponibilizadas.
+- **Motivo:** estabelecer uma fronteira inequívoca entre a unidade de utilidade interna e o ativo digital externo, preservando o isolamento das carteiras individuais e evitando descrever a UMS como ativo de circulação interna ou externa.
+- **Relação com decisões/documentos anteriores:** refina e substitui a formulação preliminar de transferência entre participantes registrada no DOM-20 §5 e torna obsoleta, como descrição vigente, a concepção de exchange/mercado interno registrada historicamente no DOM-20 §13 em 2026-10-27. O histórico permanece preservado e identificado como superado. DOM-24 §5 mantém apenas o contexto cooperativo e remete à fonte canônica.
+- **Limites:** a decisão não declara verificados código, custódia, emissão/queima, taxas, limites de conversão, autorização, liquidação ou operação ponta a ponta. Não presume reconversão automática de MWN em UMS no destino. Não determina, isoladamente, classificação jurídica ou tributária.
+- **Referência canônica:** [DOM-20 §19 — Isolamento operacional das UMS e pacote MWN](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#19-isolamento-operacional-das-ums-e-pacote-mwn-2026-12-06).
+- **Referência relacionada:** [DOM-24 §5 — Natureza e limites da UMS no modelo cooperativo](temas/cooperativa-capacidade-computacional-agentes-ums.md#5-natureza-e-limites-da-ums-no-modelo-cooperativo).
