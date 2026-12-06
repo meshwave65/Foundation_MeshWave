@@ -14,7 +14,7 @@
 2. Não existe transferência direta de UMS entre carteiras de participantes.
 3. UMS permanece no ambiente interno MeshWave: não atravessa a fronteira externa nem circula externamente como UMS.
 4. Para transportar capacidade/valor de um titular a outro, a UMS autorizada é convertida em MWN pelo Gateway MW-Ex. O ativo que atravessa a fronteira é MWN — o “pacote” — e não UMS.
-5. A eventual reconversão MWN→UMS na carteira de destino depende das funcionalidades e regras efetivamente disponíveis; não foi presumida como automática ou obrigatória.
+5. A eventual reconversão MWN→UMS na carteira de destino depende das funcionalidades e regras efetivamente disponíveis; não foi presumida como automática ou obrigatória. A terminologia é direcional: conversão UMS→MWN; reconversão MWN→UMS.
 6. MW-Ex é gateway/corredor técnico, não marketplace interno: não há livro de ofertas, matching, negociação entre participantes ou liquidação financeira de acordos privados. Eventual contraprestação é combinada externamente pelos participantes.
 7. A analogia dos quartos de hotel foi incorporada: cada carteira é um quarto; UMS permanece no quarto; MW-Ex é o corredor; MWN é o pacote que pode atravessar o corredor.
 8. A formulação histórica de “exchange de fronteira” do DOM-20 §13 foi preservada como arqueologia, mas marcada como superada para descrever o modelo vigente.
@@ -31,7 +31,7 @@
 
 - **Decisão conceitual/arquitetural expressa pelo responsável:** isolamento de UMS e passagem externa por MWN via MW-Ex.
 - **Não verificado nesta atualização:** código de produção, custódia, emissão/queima, taxas, limites, autorização e execução ponta a ponta.
-- **Reconversão no destino:** condicional às funcionalidades e regras vigentes.
+- **Reconversão no destino:** processo MWN→UMS, condicional às funcionalidades e regras vigentes.
 - **Fontes brutas:** nenhuma fonte em `KNOWLEDGE/` foi aberta; atualização baseada na clarificação expressa do responsável e na reconciliação dos DOMs já existentes. Não foi necessário criar DOM novo nem abrir lock de contato.
 
 ## 4. Recontextualização e retorno ao tema principal
@@ -44,6 +44,13 @@ A formulação sobre o isolamento UMS/MWN surgiu como assunto lateral durante a 
 
 **Fila operacional da BCE:** permanece inalterada. O item oficial F3.3/MISSION_0011 continua bloqueado aguardando seleção/aprovação formal de um único caminho físico, conforme o controle mestre. A prioridade de execução SCP registrada no controle também não foi alterada por esta atualização lateral.
 
-## 5. Protocolo aplicado
+## 5. Convenção terminológica registrada
+
+- **Conversão:** UMS→MWN.
+- **Reconversão:** MWN→UMS.
+- Não usar “conversão de MWN em UMS”, “conversão inversa” ou “conversão de retorno”.
+- A analogia do ouro registra que a reconversão é retorno à representação interna, não uma nova criação de UMS.
+
+## 6. Protocolo aplicado
 
 Foi aplicado o [Protocolo de recontextualização e continuidade](../../PROTOCOLO_RECONTEXTUALIZACAO.md): capturar o assunto lateral na fonte canônica, atualizar referências e decisão, registrar checkpoint e retornar explicitamente ao tema principal, sem misturar a atualização conceitual com a fila operacional de curadoria ou com tarefas técnicas do SCP.
