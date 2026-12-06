@@ -234,3 +234,16 @@ A proposta contratual anterior é fonte histórica relevante, mas deve ser recon
 ## 17. Próximo passo de curadoria
 
 Reconciliar a proposta contratual PT v1.0 com as definições deste DOM, começando pela divergência entre atribuição inicial de UMS + UMS adicional na renúncia e a estrutura atual de opção societária ou bônus por cota. Em seguida, definir os pontos C-25-04 a C-25-10 antes de redigir o instrumento definitivo. Não alterar o site nem afirmar implementação como parte desta unidade documental.
+
+
+## 12. Referência EUR, conversão cambial e visualização patrimonial
+
+A unidade de referência econômica da oferta é o euro. A taxa histórica aprovada para a constituição inicial é a PTAX de venda do BACEN de **26/10/2026: R$ 6,1487 por EUR**. A taxa histórica fundamenta a conversão inicial do valor em reais para euros; não cria uma segunda referência cambial independente para UMS.
+
+O valor por cota permanece **€1.463,40**. Para uma operação paga em BRL, o valor em reais deverá ser calculado pela taxa PTAX atualizada aplicável no momento de emissão do documento, usando o serviço cambial compartilhado com a carteira. O documento deve registrar o snapshot da taxa utilizada (valor, fonte, data/hora) e o total em BRL. A taxa congelada vale apenas para aquela operação; não deve ser armazenada como uma cotação corrente paralela da UMS no Supabase.
+
+A mesma referência em EUR alimentará a carteira e eventual dashboard comparativo. O saldo em EUR não se altera pela variação EUR/BRL; a expressão em BRL varia com a taxa cambial. Comparações apresentadas como MWN/ativo ou UMS/ativo serão calculadas matematicamente a partir da relação EUR/ativo, sem criar cotações independentes para cada par.
+
+Enquanto não houver mercado externo efetivo, a referência MWN/EUR será o valor interno registrado no Supabase. Depois de existir mercado efetivo, a cotação observável de mercado será a referência principal, preservando a série histórica e identificando a origem dos dados. Um dashboard futuro poderá comparar o patrimônio referencial com moedas, ouro, petróleo, bolsas e outros ativos, sem implicar liquidez, conversibilidade ou operação financeira.
+
+A separação entre saldo efetivo, referência interna, conversão cambial e simulação comparativa deverá ser explícita na interface e nos documentos da oferta.
