@@ -41,6 +41,14 @@
 | Responsável pela sessão | Manus — reconciliação concluída em `55431c0`; próximo agente deve preservar o bloqueio e somente prosseguir após caminho físico único formalmente designado. |
 | Atualização lateral 2026-10-27 | Clarificação do Mercado como exchange/integrador de fronteira registrada em DOM-20; conteúdo `31cde69`, índice `1418103`, checkpoint `71b9ed0`, publicados em `main`. Não abriu fontes brutas e não substitui o próximo passo F3.3. |
 
+## Atualização lateral — 2026-12-06 — Genesis UMS e referência econômica
+
+- DOM-20 §20: referência econômica dinâmica UMS/MWN e estoque soberano.
+- DOM-21 §10: amortecimento soberano preservando prioridade dos Meshwalkers.
+- DOM-25: oferta Genesis UMS, aquisição numerada, preferência por UMS, fila, opção societária/bônus e prazos.
+- DEC-BCE-022, índice e checkpoint `BCE/sessoes/2026-12-06_oferta-genesis-ums-e-referencia-economica.md` publicados.
+- Tarefa principal a retomar: apresentação da oferta no início da aba Investidores em `meshwave65/newsite`; nenhuma alteração no site nesta atualização.
+
 ## Como retomar em cinco minutos
 
 ## Como retomar em cinco minutos
