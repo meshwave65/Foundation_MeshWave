@@ -2,6 +2,7 @@
 
 **Tipo de documento:** registro conceitual e arquitetural  
 **Data de elaboração:** 2026-10-25  
+**Última atualização:** 2026-12-06  
 **Estado:** consolidação de conclusões conceituais discutidas; não constitui especificação final nem comprovação de implementação  
 **Escopo:** princípios de remuneração por trabalho útil, contabilização em UMS, conversão e circulação de MWN, gestão automática de saldos e integridade econômica.
 
@@ -129,30 +130,11 @@ A MeshWave não precisa manter todo o potencial econômico contabilizado em UMS 
 
 Assim, o tamanho do saldo interno em UMS pode ser diferente do estoque de MWN em circulação.
 
-## 5. Transferências entre participantes por meio de MWN
+## 5. Separação entre UMS interna e circulação externa por MWN
 
-Uma regra considerada nesta discussão é que UMS não podem ser transferidas diretamente de um participante para outro. A transferência de valor deve passar obrigatoriamente pela conversão em MWN.
+A regra arquitetural vigente é mais restritiva do que a formulação inicial desta seção: UMS é pessoal, vinculada à carteira individual do Meshwalker e não circula entre carteiras de participantes. A UMS permanece integralmente no ambiente interno da MeshWave; para atravessar a fronteira externa, precisa ser convertida em MWN pelo Gateway MW-Ex. O ativo que circula fora do ecossistema é MWN, nunca UMS.
 
-Fluxo conceitual:
-1. O participante remetente possui UMS elegíveis.
-2. O protocolo converte o montante autorizado em MWN.
-3. O MWN é transferido ao destinatário.
-4. O destinatário pode manter MWN ou reconvertê-lo em UMS, conforme as regras.
-5. Se a conversão de retorno for realizada, o saldo interno do destinatário é atualizado segundo a regra de conversão.
-
-Essa regra torna MWN o instrumento obrigatório de circulação entre participantes, e não apenas uma ponte opcional para o mercado externo.
-
-### 5.1 Demanda transacional não significa saldo obrigatório
-
-Como conversão e reconversão podem ser automáticas, o participante não precisa manter um saldo positivo permanente de MWN. Pode manter saldo zero e autorizar o protocolo a converter UMS elegíveis quando houver demanda e capacidade para atender à operação.
-
-É necessário distinguir:
-- **Demanda transacional:** MWN necessário para executar uma transferência;
-- **Estoque circulante:** MWN efetivamente disponível em determinado momento;
-- **Saldo mínimo de MWN:** parâmetro opcional configurado pelo participante;
-- **Demanda especulativa:** compra de MWN motivada pela expectativa de valorização.
-
-A obrigatoriedade de utilizar MWN em transferências cria uma necessidade de uso transacional. Não garante, isoladamente, um estoque mínimo permanente, uma demanda constante por saldo, liquidez externa ou valorização do ativo.
+O fluxo e os limites completos estão registrados na seção [19 — Isolamento operacional das UMS e pacote MWN](#19-isolamento-operacional-das-ums-e-pacote-mwn-2026-12-06).
 
 ## 6. Gestão de saldos pelo MeshWalker
 
@@ -234,25 +216,26 @@ Se o participante recebe moeda fiduciária pela venda efetiva de MWN ou por uma 
 1. **Utilidade antes da remuneração:** PoUW é trabalho útil comprovado, não apenas trabalho computacional realizado.
 2. **Remuneração obrigatória:** todo PoUW elegível gera UMS; a remuneração é parte da definição operacional do PoUW na MeshWave.
 3. **PoW não é suficiente:** trabalho computacional sem utilidade comprovada não gera UMS apenas por consumir recursos.
-4. **UMS é contabilização interna:** representa valor reconhecido dentro da economia da rede.
-5. **MWN é ativo de circulação e conexão externa:** não é sinônimo de UMS nem da economia inteira.
-6. **Materialização sob demanda:** UMS elegíveis podem permanecer não convertidas até que exista necessidade.
-7. **Conversão reversível:** o protocolo pode converter UMS em MWN e reconverter MWN em UMS segundo suas regras.
-8. **Transferência obrigatoriamente via MWN:** conforme a regra considerada, UMS não são transferidas diretamente entre participantes.
-9. **Saldo MWN opcional:** automação permite saldo zero ou limites mínimos/máximos configurados, sujeito à disponibilidade de UMS.
-10. **Gestão individual de UMS:** o participante pode optar por gestão manual ou automática, com consequências operacionais distintas.
-11. **Reserva pessoal antes do excedente:** em modo automatizado, somente UMS elegíveis após reservas e obrigações podem ser consideradas para conversão a serviço da rede.
-12. **Prevenção de demanda artificial:** a remuneração depende de utilidade efetiva e demanda legítima, não do volume bruto de atividade.
-13. **Liquidez distribuída potencial:** os participantes podem autorizar a disponibilização de UMS elegíveis, sem exigir uma reserva central única de MWN.
-14. **Equilíbrio não garantido:** mecanismos de feedback podem moderar escassez ou excesso, mas não garantem preço estável nem valorização.
-15. **Cotação externa não é garantia fiduciária:** preço de mercado e conversão interna são dimensões distintas.
-16. **Validação de consenso é trabalho elegível à PoUW:** a avaliação e o voto sobre operações e blocos podem constituir uma categoria própria de trabalho útil, desde que a participação seja registrada conforme o protocolo.
-17. **O voto comprova a participação:** um voto autenticado, vinculado à operação designada e registrado dentro do prazo é a evidência operacional da execução da tarefa de validação. Não se exige uma segunda prova independente de que o validador analisou a operação.
-18. **Ausência de voto não gera UMS pela tarefa:** se o validador não registrar resposta dentro do prazo, não recebe a recompensa de validação daquela requisição; a ausência também alimenta a avaliação de disponibilidade e credibilidade.
-19. **A recompensa não depende de concordar com a maioria:** votos válidos pela aprovação ou rejeição podem ser remuneráveis. O resultado coletivo do consenso e o reconhecimento econômico da participação são decisões distintas.
-20. **Credibilidade dinâmica dos validadores:** respostas válidas e consistentes preservam ou recuperam credibilidade; ausências recorrentes podem reduzir prioridade, suspender a condição de validador primário e, abaixo de um limite, retirar a elegibilidade para validar.
-21. **Crédito único e atribuição verificável:** votos devem ser autenticados, vinculados à tarefa e contabilizados de forma idempotente, para que retransmissões não gerem UMS duplicadas.
-22. **Consenso não basta para provar utilidade econômica da operação:** o protocolo deve distinguir a validade formal de uma transação/bloco da elegibilidade econômica do trabalho que ela representa, para limitar operações fabricadas ou conluio voltado à obtenção de UMS.
+4. **UMS é contabilização e utilidade interna:** representa valor reconhecido e utilizável dentro da economia da rede, vinculado à carteira individual do Meshwalker.
+5. **MWN é o ativo digital externo e transferível:** não é sinônimo de UMS nem da economia interna.
+6. **Isolamento da UMS:** UMS não circula entre carteiras de MeshWalkers e não atravessa a fronteira da MeshWave como UMS.
+7. **Conversão de fronteira:** a passagem de capacidade entre titulares exige conversão UMS→MWN no Gateway MW-Ex e transferência externa do MWN.
+8. **Reconversão no destino:** eventual conversão MWN→UMS depende das funcionalidades e regras efetivamente disponíveis; não se presume uma capacidade não confirmada.
+9. **MW-Ex é gateway, não mercado interno:** não oferece livro de ofertas, matching, negociação entre participantes ou liquidação financeira de acordos privados.
+10. **Materialização sob demanda:** UMS elegíveis podem permanecer no ambiente interno até que exista necessidade autorizada de conversão.
+11. **Gestão individual de UMS:** o participante pode optar por gestão manual ou automática, conforme as funcionalidades oferecidas.
+12. **Reserva pessoal antes do excedente:** em modo automatizado, somente UMS elegíveis após reservas e obrigações podem ser consideradas para conversão.
+13. **Prevenção de demanda artificial:** a remuneração depende de utilidade efetiva e demanda legítima, não do volume bruto de atividade.
+14. **Liquidez e cotação externas são dimensões próprias do MWN:** não decorrem automaticamente do saldo interno em UMS.
+15. **Equilíbrio não garantido:** mecanismos de feedback podem moderar escassez ou excesso, mas não garantem preço estável nem valorização.
+16. **Cotação externa não é garantia fiduciária:** preço de mercado e conversão interna são dimensões distintas.
+17. **Validação de consenso é trabalho elegível à PoUW:** a avaliação e o voto sobre operações e blocos podem constituir uma categoria própria de trabalho útil, desde que a participação seja registrada conforme o protocolo.
+18. **O voto comprova a participação:** um voto autenticado, vinculado à operação designada e registrado dentro do prazo é a evidência operacional da execução da tarefa de validação.
+19. **Ausência de voto não gera UMS pela tarefa:** se o validador não registrar resposta dentro do prazo, não recebe a recompensa de validação daquela requisição.
+20. **A recompensa não depende de concordar com a maioria:** votos válidos pela aprovação ou rejeição podem ser remuneráveis.
+21. **Credibilidade dinâmica dos validadores:** respostas válidas e consistentes preservam ou recuperam credibilidade; ausências recorrentes podem reduzir prioridade e elegibilidade.
+22. **Crédito único e atribuição verificável:** votos devem ser autenticados, vinculados à tarefa e contabilizados de forma idempotente.
+23. **Consenso não basta para provar utilidade econômica da operação:** o protocolo deve distinguir validade formal da transação e elegibilidade econômica do trabalho que ela representa.
 
 ## 10. Questões em aberto para especificação futura
 
@@ -321,9 +304,9 @@ Este documento foi elaborado a partir da discussão conceitual realizada em 25 d
 
 Não foram realizadas, como parte deste registro, validação de código, auditoria de contratos inteligentes, simulação quantitativa, parecer jurídico/financeiro ou verificação independente de implementação.
 
-## 13. Clarificação do módulo Mercado como exchange de fronteira — 2026-10-27
+## 13. Formulação histórica do módulo Mercado como exchange de fronteira — 2026-10-27 (SUPERADA EM 2026-12-06)
 
-**Origem:** esclarecimento do responsável pelo projeto nesta sessão. Esta seção registra a arquitetura pretendida; não é evidência de implementação nem substitui a especificação operacional.
+**Estado histórico:** a formulação abaixo preserva a concepção discutida em 2026-10-27. Ela foi superada pela definição posterior do Gateway MW-Ex como fronteira técnica de conversão e transferência, sem mercado interno, livro de ofertas, matching, negociação ou liquidação financeira. Para a arquitetura vigente, prevalece a seção [19 — Isolamento operacional das UMS e pacote MWN](#19-isolamento-operacional-das-ums-e-pacote-mwn-2026-12-06). O texto histórico é mantido para rastreabilidade, não como descrição atual do produto.
 
 ### 13.1 Posição arquitetural
 
@@ -460,3 +443,57 @@ Documento de referência: [Módulo de Aferição de Serviços, Qualidade e Priva
 O detalhamento da contribuição cooperativa de agentes/capacidade e a clarificação consolidada sobre a natureza, restrições e conversão da UMS estão no documento canônico [DOM-24 — Cooperativa de capacidade computacional e contribuição voluntária de agentes](cooperativa-capacidade-computacional-agentes-ums.md#5-natureza-e-limites-da-ums-no-modelo-cooperativo).
 
 Esta seção é apenas uma referência temática; não replica as definições do DOM-24. O histórico anterior deste DOM permanece preservado.
+
+
+## 19. Isolamento operacional das UMS e pacote MWN — 2026-12-06
+
+**Classificação:** decisão conceitual/arquitetural expressa pelo responsável. A descrição registra o comportamento e os limites pretendidos do modelo; não constitui, por si só, auditoria independente do código de produção.
+
+### 19.1 UMS permanece dentro do ecossistema
+
+A UMS é uma unidade de utilidade e contabilização interna, pessoal e vinculada à carteira individual de cada Meshwalker. O titular utiliza suas UMS dentro do próprio ambiente MeshWave. Não existe mecanismo de transferência direta de UMS entre carteiras de diferentes participantes.
+
+A UMS não sai do ecossistema como UMS. Fora da fronteira MeshWave, não circula nem é apresentada como UMS. O que pode atravessar a fronteira é o ativo MWN, após a conversão realizada no Gateway MW-Ex.
+
+A distinção é entre **uso/contabilização interna** e **circulação externa de ativo digital**. A utilização de UMS pelo próprio titular dentro da rede não representa circulação entre titulares.
+
+### 19.2 O pacote MWN
+
+A imagem conceitual adotada é a de um pacote: a UMS não é transportada diretamente para fora de seu ambiente. Quando há necessidade de levar capacidade ou valor contabilizado a outro titular, o montante autorizado é convertido em MWN no Gateway MW-Ex. O pacote que atravessa a fronteira é MWN; a UMS permanece no ambiente interno, sem aparecer do lado externo.
+
+> **A UMS não atravessa a fronteira da MeshWave. Ela só pode chegar a outro titular depois de ser convertida e embalada em MWN. O que circula externamente é o pacote MWN, nunca a UMS.**
+
+### 19.3 Fluxo entre titulares
+
+1. O Meshwalker de origem mantém UMS em sua carteira individual.
+2. Quando pretende transferir capacidade/valor a outro titular, a operação passa pelo Gateway MW-Ex.
+3. O Gateway converte a quantidade autorizada de UMS em MWN, segundo as regras aplicáveis.
+4. O MWN é transferido no ambiente externo para a carteira de destino.
+5. O destinatário recebe MWN. A eventual reconversão MWN→UMS, para utilização no ambiente interno de destino, depende de funcionalidade efetivamente disponível e das regras vigentes; não se afirma aqui que toda transferência permita reconversão automática ou obrigatória.
+
+Não há transferência direta de UMS entre as carteiras individuais. A passagem de valor entre titulares ocorre pelo ativo externo MWN, e não por circulação interna de UMS.
+
+### 19.4 Natureza do Gateway MW-Ex
+
+O MW-Ex é a porta/corredor de passagem entre o ambiente interno da MeshWave e o ambiente externo. Sua função, neste modelo, é executar a conversão autorizada e a interface técnica necessária à entrada/saída do ativo MWN.
+
+O MW-Ex **não é um mercado interno ou marketplace entre MeshWalkers**. O modelo descrito não inclui livro de ofertas, registro de intenções de compra e venda, matching de contrapartes, negociação de preços entre usuários ou mecanismo de liquidação financeira de acordos privados.
+
+Se dois MeshWalkers desejarem realizar uma transação privada envolvendo MWN, negociam e acertam eventual contraprestação fora do ecossistema e por meios próprios. O MW-Ex não participa da negociação, não define o preço privado, não conhece necessariamente a causa da transferência e não executa a liquidação financeira do acordo. O sistema realiza a transferência técnica do ativo conforme as funcionalidades disponíveis.
+
+### 19.5 Analogia dos quartos e do corredor
+
+Cada carteira individual pode ser comparada a um quarto de hotel. As UMS são recursos de utilidade que permanecem no quarto e podem ser utilizados por seu titular. Não há passagem direta de UMS de um quarto para outro.
+
+O Gateway MW-Ex é o corredor de circulação. Para levar capacidade de um titular a outro, ela é convertida e acondicionada em um pacote MWN, que atravessa o corredor e chega à carteira de destino. A UMS não sai do quarto nem circula pelo corredor como UMS.
+
+A analogia descreve a separação lógica entre os ambientes e os ativos; não substitui a especificação técnica de custódia, conversão, emissão, queima ou reconversão.
+
+### 19.6 Estado e limites da definição
+
+- **Definido conceitualmente:** UMS pessoal e vinculada à carteira; ausência de transferência direta entre carteiras de participantes; UMS não sai nem circula externamente como UMS; conversão em MWN pelo Gateway MW-Ex; MWN é o ativo que atravessa a fronteira.
+- **Definido pelo responsável para o MW-Ex:** gateway de conversão/transferência, sem livro de ofertas, matching, marketplace interno ou liquidação financeira de negociações privadas.
+- **Condicionado às funcionalidades vigentes:** reconversão de MWN em UMS na carteira de destino; não presumir disponibilidade, automatismo ou equivalência sem confirmação técnica.
+- **Não verificado nesta atualização:** auditoria de código, contratos de custódia, mecanismo de emissão/queima, taxas, limites, controles de autorização e demonstração ponta a ponta do fluxo em produção.
+- **Referência relacionada:** [DOM-24 — Cooperativa de capacidade computacional e contribuição voluntária de agentes](cooperativa-capacidade-computacional-agentes-ums.md), que mantém somente o contexto cooperativo e remete a esta seção para a definição canônica da fronteira UMS/MWN.
+
