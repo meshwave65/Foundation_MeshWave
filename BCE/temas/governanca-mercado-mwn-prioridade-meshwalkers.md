@@ -91,3 +91,17 @@ Antes da implementação operacional, devem ser especificados e testados:
 Este documento registra o princípio de governança definido pelo responsável e serve de base para o regulamento operacional e para a especificação do mecanismo de negociação. Não afirma que uma exchange própria já esteja implementada, que ordens já possam ser negociadas entre usuários ou que os controles descritos estejam ativos.
 
 A publicação e operação do mercado devem ser precedidas de avaliação jurídica e regulatória aplicável.
+
+
+## 10. Estoque soberano como amortecedor e preservação da prioridade dos Meshwalkers — 2026-12-06
+
+O responsável definiu conceitualmente que a MeshWave manterá estoque soberano de MWN e UMS para necessidades operacionais e para amortecer oscilações bruscas ou tentativas externas de manipulação. A atuação poderá envolver disponibilização ou absorção de MWN e conversões UMS→MWN/reconversões MWN→UMS em reservas próprias.
+
+A finalidade não é fixar artificialmente o preço nem garantir uma cotação. A formação do preço permanece atribuída ao mercado; a reserva soberana atua como amortecedor, sem substituir a oferta e a demanda.
+
+**A regra de prioridade dos Meshwalkers estabelecida neste DOM permanece integralmente aplicável.** A existência de estoque soberano não autoriza a MeshWave a executar ordens próprias à frente de ordens de usuários compatíveis e executáveis. Operações soberanas, ordens próprias, emissões e movimentações institucionais devem ser identificadas e registradas de forma que não contornem a prioridade definida nos §§2–5.
+
+A arquitetura econômica, a referência dinâmica UMS/MWN, a paridade inicial sujeita à auditoria e a prevalência do mercado após listagem estão detalhadas no [DOM-20 §20 — Referência econômica dinâmica UMS/MWN e estoque soberano](economia-ums-mwn-pouw-liquidez-distribuida.md#20-referencia-economica-dinamica-ums-mwn-e-estoque-soberano-2026-12-06).
+
+**Limite:** este acréscimo registra a intenção e os requisitos conceituais. Não comprova a existência ou suficiência das reservas, nem a implementação de mecanismos de intervenção, transparência, limites ou controles de mercado.
+
