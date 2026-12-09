@@ -70,7 +70,7 @@ Este índice define a arquitetura documental da Base de Conhecimento Evolutivo. 
 
 ### Referência temática MWN — consulta tributária
 
-- `BCE/temas/consulta-rfb-ums-mwn-natureza-tributaria.md` — registra a consulta apresentada à RFB sobre conversão UMS → MWN, a tese de realização de receita, a analogia com milhagem e a situação processual. Consulta protocolada; resposta formal positiva ou negativa ainda não registrada. O documento distingue tese da consulente de manifestação oficial.
+- `BCE/temas/consulta-rfb-ums-mwn-natureza-tributaria.md` — fonte canônica da tese tributária UMS/MWN. Registra a consulta protocolada, a analogia com programas de fidelidade e, na atualização de 2026-12-08, a distinção entre aporte/adesão, UMS interna sem valor financeiro externo, conversão UMS→MWN e custo de aquisição do MWN. A transcrição substantiva da petição está em `BCE/fontes/consulta_RFB_2025-10-14_transcricao.md`; o PDF original permanece preservado na Biblioteca do ChatGPT, não copiado em formato binário para este repositório. Não há resposta formal da RFB registrada. O documento distingue tese da consulente de manifestação oficial.
 
 ### P3 — Estratégia, implantação institucional e contexto externo
 
