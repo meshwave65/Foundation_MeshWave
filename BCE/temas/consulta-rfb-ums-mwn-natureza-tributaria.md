@@ -180,7 +180,7 @@ Este quadro organiza a tese do responsável; não é uma matriz de incidência t
 
 ## 10. Relação com os documentos-fonte e preservação histórica
 
-- A petição protocolada em 14/10/2025 permanece fonte primária e deve ser preservada sem alteração. Nela consta MWC, não MWN.
+- A petição protocolada em 14/10/2025 permanece fonte primária e deve ser preservada sem alteração. Nela consta MWC, não MWN. A transcrição substantiva, com dados pessoais omitidos e metadados de autenticação, está em [BCE/fontes/consulta_RFB_2025-10-14_transcricao.md](../fontes/consulta_RFB_2025-10-14_transcricao.md).
 - A transcrição e os metadados da consulta devem permanecer em `BCE/fontes/`, associados ao processo e-Processo nº 10265.426240/2025-40, código de localização EP01.1126.21147.9FE7 e hash de autenticação indicado na própria cópia.
 - O modelo econômico vigente e as regras de isolamento UMS/MWN permanecem documentados no DOM-20. Esta seção não substitui nem duplica a arquitetura econômica.
 - O presente documento é a fonte canônica da análise tributária; novas discussões sobre a consulta devem atualizar este DOM e criar checkpoint de sessão, em vez de abrir um DOM concorrente.
