@@ -6,8 +6,8 @@
 |---|---|
 | ID curatorial | `DOM-06` |
 | Status | `REVISÃO` |
-| Versão do documento | `0.3.24` |
-| Última atualização | `2026-12-03` |
+| Versão do documento | `0.3.25` |
+| Última atualização | `2026-12-09` |
 | Curador(es) | Agente BCE MeshWave |
 | Confiança geral | `média-baixa` |
 | Documento relacionado no índice | [`BCE/INDICE_CURATORIAL.md`](../INDICE_CURATORIAL.md) |
@@ -1225,3 +1225,89 @@ Esta definição não especifica algoritmo de interpretação, arquitetura de ar
 - [Protocolo de recontextualização e continuidade](../../PROTOCOLO_RECONTEXTUALIZACAO.md).
 - [DEC-BCE-020 — TR como otimizador da solicitação, autonomia do BP e Oráculo evolutivo](../REGISTRO_DECISOES.md#dec-bce-020--tr-como-otimizador-da-solicitacao-autonomia-do-bp-e-oraculo-evolutivo).
 - [Checkpoint de 2026-12-03 — TR, BP, Oráculo e recontextualização](../sessoes/2026-12-03_tr-bp-oraculo-recontextualizacao.md).
+
+
+## 19.25 Orquestração federada de capacidades, especialização e evolução orientada por evidências (2026-12-09)
+
+### Contexto e classificação
+
+Observação arquitetural desenvolvida pelo responsável durante a análise da missão SCP-TASK-000051 / MISSION_0028, quando um agente executor encontrou limitações de acesso a conectores e serviços externos. A discussão ampliou deliberadamente o problema: a colaboração não deve se restringir a conectores, credenciais ou privilégios; deve abranger capacidades cognitivas, técnicas e criativas especializadas, inclusive geração de imagens, infográficos, áudio, vídeo, programação, análise e outras modalidades.
+
+**Classificação:** visão/proposta arquitetural do responsável, registrada para evolução e avaliação. Esta seção não afirma que o inventário federado, a delegação de operações ou o ciclo de aprendizado estejam implementados no SCP/SOFIA.
+
+### Princípio central — capacidade coletiva, não autossuficiência individual
+
+A unidade efetiva de capacidade operacional da SOFIA/MeshWave não deve ser o agente isolado, mas a capacidade distribuída e composta da rede. Um agente generalista pode permanecer responsável por uma missão sem precisar executar pessoalmente todas as operações necessárias. Quando identificar uma necessidade que não consegue atender com qualidade suficiente, pode solicitar à SOFIA a colaboração pontual de um provedor especializado.
+
+A SOFIA deve poder localizar, avaliar, selecionar e acionar o provedor mais adequado — que pode ser outro agente, modelo de IA, serviço externo, ferramenta, worker ou recurso computacional — e devolver ao agente solicitante o resultado, as evidências ou a confirmação da operação. O agente responsável integra o retorno e continua conduzindo a missão original.
+
+Essa colaboração é distinta da delegação de missão:
+- **Delegação de missão:** transfere a responsabilidade pela execução de uma unidade de trabalho ou missão, segundo a governança aplicável.
+- **Delegação de capacidade/operação:** mantém a responsabilidade da missão no agente solicitante e delega somente uma operação delimitada a um provedor especializado.
+- A composição pode ser recursiva: um provedor especializado também pode solicitar capacidades complementares, sem que isso transfira automaticamente a responsabilidade pela missão principal.
+
+### Inventário federado de capacidades e provedores
+
+O inventário da SOFIA deve descrever capacidades disponíveis na rede, sem pressupor que elas pertençam exclusivamente a um agente. Deve distinguir, no mínimo:
+
+- **Capacidade:** operação ou resultado que pode ser produzido, como consultar um banco, revisar código, gerar uma imagem, elaborar um infográfico, sintetizar voz ou editar vídeo.
+- **Provedor:** agente, modelo, serviço, ferramenta, worker ou recurso que oferece a capacidade.
+- **Especialização e contexto de adequação:** tipos de tarefa, modalidades, entradas, restrições e condições nas quais o provedor apresenta melhor desempenho.
+- **Qualidade demonstrada:** resultados observáveis, critérios atendidos, avaliações, histórico e evidências de execuções anteriores; declarações do próprio provedor não bastam para comprovar excelência.
+- **Recursos e dependências:** modelos, ferramentas, conectores, infraestrutura e dependências necessárias.
+- **Autorização e escopo:** contas, projetos, recursos e operações para os quais o provedor possui permissão efetiva.
+- **Disponibilidade operacional:** conectividade, estado, ocupação, capacidade corrente e possibilidade de atender à solicitação.
+- **Custo e latência:** créditos, tokens, consumo de recursos, tempo esperado e custo efetivo observado.
+
+Ter uma capacidade não implica possuir autorização para todos os recursos; possuir autorização não comprova qualidade; e qualidade histórica não garante disponibilidade no momento da solicitação. A seleção deve considerar conjuntamente adequação, evidências, escopo autorizado, disponibilidade, custo e requisitos da missão.
+
+### Delegação granular e governada
+
+A solicitação de colaboração deve delimitar a operação, o objetivo, os parâmetros, as entradas, o escopo de acesso, as restrições e o resultado esperado. A SOFIA deve selecionar um provedor elegível e autorizado para aquela operação específica, sem conceder privilégios irrestritos ao agente solicitante nem transferir credenciais indevidamente.
+
+Operações de leitura e operações com efeitos externos devem ser distinguidas. Alterações em produção, publicação, exclusão, escrita em bancos ou outras ações de risco devem respeitar os controles e autorizações próprios do recurso. O retorno deve incluir, quando aplicável, evidências, referências aos artefatos, estado da operação, limitações e proveniência.
+
+### ORs, FORs e avaliação do desempenho
+
+Cada execução de capacidade especializada produz seus próprios registros operacionais (ORs/FORs, conforme os contratos canônicos dessas entidades). O agente responsável pela missão também registra a coordenação, a integração dos resultados e os efeitos da colaboração. Assim, a avaliação pode distinguir:
+- desempenho do provedor especializado na operação recebida;
+- qualidade do resultado em relação aos critérios e ao contexto;
+- qualidade da integração pelo agente responsável;
+- desempenho da composição de provedores e da sequência de operações;
+- falhas de especificação, planejamento, autorização, ferramenta, execução ou integração.
+
+OR/FOR devem preservar proveniência, contexto, entradas relevantes, versão do provedor/capacidade, critérios, resultados, limitações, custo e evidências verificáveis. Não se deve atribuir automaticamente ao agente uma falha que possa ter origem no pedido, na seleção da capacidade, nos recursos, na autorização ou na integração.
+
+### Orientação humana como sinal de aprendizado
+
+O operador humano acrescenta informação que métricas técnicas isoladas podem não capturar: o que não funcionou, onde o resultado ficou aquém do esperado, quais aspectos não corresponderam à intenção e o que deveria ter sido diferente. A avaliação humana deve preservar, tanto quanto possível, a expectativa/contexto, o resultado observado, a divergência percebida e a orientação corretiva.
+
+Um resultado pode cumprir critérios técnicos e ainda assim não satisfazer a expectativa contextual do operador. Essas orientações são sinais valiosos para o aprimoramento, mas devem permanecer vinculadas ao contexto e à proveniência. Preferências individuais não devem ser generalizadas automaticamente como padrões universais.
+
+### Ciclo evolutivo de capacidades
+
+OR/FOR e feedback humano alimentam o Oráculo e o conhecimento curado da BCE para aprimorar progressivamente:
+1. a avaliação e a seleção de provedores;
+2. as capacidades, métodos, parâmetros e instruções especializadas;
+3. a decomposição e os critérios das missões;
+4. a composição, a sequência e a delegação de operações;
+5. os mecanismos de integração e validação dos resultados.
+
+A SOFIA deve identificar se a insuficiência decorreu do provedor, da capacidade escolhida, da formulação da solicitação, do planejamento, dos recursos, da autorização ou da integração. O aprendizado deve ser baseado em evidências contextualizadas e preservar versões, proveniência, divergências e grau de confiança. Mudanças relevantes em políticas, permissões, dados, código ou produção continuam sujeitas a governança, validação, aprovação e possibilidade de reversão; feedback ou OR/FOR não autorizam, por si sós, mudanças irrestritas.
+
+### Relação com o modelo operacional existente
+
+Esta proposta amplia, sem substituir, o modelo de Workers generalistas, Personas, Skills, ferramentas, OR/FOR e Oráculo descrito em §19.21, e a função evolutiva do Oráculo descrita em §19.24. A composição federada permite que o Worker/Agente responsável amplie sua capacidade efetiva por meio de provedores especializados distribuídos, mantendo separadas responsabilidade pela missão e execução de operações específicas.
+
+### Estado, lacunas e limites
+
+- **Proposta conceitual registrada:** inventário federado de capacidades e provedores; delegação granular de operações; colaboração recursiva; avaliação por OR/FOR e feedback humano; aprimoramento contínuo da seleção e composição.
+- **Não comprovado como implementado:** catálogo estruturado, protocolo de solicitação/retorno, roteamento por qualidade contextual, avaliação consolidada de provedores e ciclo automático de aprendizado.
+- **Lacunas para especificação futura:** esquema do inventário; taxonomia de capacidades; contrato de delegação; identidade e autorização por operação; formato e vínculo entre OR/FOR de provedor e missão solicitante; métricas e avaliação contextual; política de promoção de aprendizados; governança de mudanças.
+- **Limite:** a discussão não autoriza alterar o pipeline atual do SCP, o despacho de missões, os critérios de créditos ou os controles de autorização. A evolução deve ser especificada e validada separadamente.
+
+### Relações documentais
+
+- [DOM-06 §19.21 — Workers generalistas, Personas, Skills e OR/FOR](#1921-modelo-operacional-de-workers-generalistas-personas-e-evolucao-continua-2026-12-01).
+- [DOM-06 §19.24 — TR, BP e Oráculo evolutivo](#1924-tr-como-otimizador-da-solicitacao-autonomia-do-bp-e-oraculo-evolutivo-2026-12-03).
+- [Checkpoint de 2026-12-09 — orquestração federada de capacidades e evolução por evidências](../sessoes/2026-12-09_orquestracao-federada-capacidades-evolucao.md).
