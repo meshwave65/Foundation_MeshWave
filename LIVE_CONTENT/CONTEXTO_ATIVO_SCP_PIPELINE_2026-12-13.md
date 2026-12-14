@@ -162,7 +162,7 @@ Commits:
 ### Limites e estado da validação
 - Não houve alteração direta no Supabase: nenhuma tarefa, status, agente, atribuição, fila ou despacho foi mutado nesta operação.
 - Não foi enviada mensagem à Manus nem criada execução nova; a transferência efetiva ainda depende do código atualizado estar ativo e do heartbeat executar a rotina.
-- O push para `main` iniciou a validação GitHub Actions `SOFIA validation`, run 972, ID `49194159536`. No momento deste registro, TypeScript/testes/build e validações PostgreSQL ainda estavam em andamento; não declarar sucesso até consultar o resultado final.
+- O GitHub Actions `SOFIA validation`, run 972, ID `49194159536`, concluiu: validação PostgreSQL e TypeScript passaram; 157 testes passaram e 1 teste falhou em `server/manusExecutionService.test.ts:1012`, por expectativa preexistente de `updateAgentStatus(7, "offline")` que não corresponde ao comportamento atual. Os 4 testes de `server/sofiaOrchestrator.dispatch.test.ts` passaram. O build de produção foi pulado porque a etapa global de testes falhou. Não alterar status de agente para satisfazer esse teste sem tratar o escopo próprio.
 - Render AutoDeploy deve ser acionado pelo push em `main`; não executar deploy manual.
 - A filha #159 permanece PAUSED e não foi tratada por esta alteração. Sua recuperação é um fluxo separado, a ser verificado após a gestão da #156 ser transferida, sem misturar os papéis.
 
@@ -171,3 +171,5 @@ Commits:
 2. Confirmar o deploy automático do commit `bffd41012c918fa5f2c1516cd16331b82938c917` no Render.
 3. Só então, com autorização do responsável, acompanhar a rotina normal do heartbeat para verificar se a #156 foi transferida para o primeiro agente elegível, se recebeu nova execução Manus e se o checkpoint/documentos foram preservados.
 4. Verificar separadamente o estado da #159. Não redispatch manual, não enviar mensagens e não consumir créditos fora da autorização explícita.
+
+- Render `SofiaControlPanel` foi localizado na conta OMACI; `autoDeploy=yes`, branch `main`. Deploy do commit `bffd41012c918fa5f2c1516cd16331b82938c917` foi criado automaticamente (`dep-dcfklsrt0ekc73f9fhmg`, status `queued` no último check); o deploy do commit anterior `754c18f7ee553cb9670a822aeff573d15c8ea824` estava `update_in_progress`. Não executar deploy manual; aguardar a fila automática e confirmar o commit final LIVE.
