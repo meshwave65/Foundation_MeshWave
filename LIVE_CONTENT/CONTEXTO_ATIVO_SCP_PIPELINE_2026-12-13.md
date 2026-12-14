@@ -128,3 +128,46 @@ Retomar no SCP, não na missão #51 por padrão:
 - Registro de contexto criado no commit: `ebbb45f3855e21861cc5db3bcb3185cdfeb97bb7`.
 - Na próxima retomada, abrir este RCFT primeiro; depois ler a seção 10 do protocolo e verificar o estado atual do repositório SCP. Não iniciar pela missão #51 por padrão.
 - O protocolo também foi tornado obrigatório nas instruções gerais dos agentes em `AGENTS.md`; commit: `ecc16a900c71f81a087ce99dda20db2196d460de`.
+
+
+## 9. Correção autorizada — recuperação da missão #156 (2026-12-14)
+
+**Correção de contexto:** a frente operacional concreta que motivou a retomada é a missão **#156**, não a #51. A #156 está PAUSED porque seu gestor anterior, DINELSON, ficou sem créditos; o requisito é transferir a gestão para outro agente elegível, sem aguardar a restauração dos créditos do agente anterior.
+
+### Estado operacional observado antes da correção
+- Missão #156: agente DINELSON (agentId 3), PAUSED, `manusStatus=execution_interrupted`, `manusTaskId=9YaVU2Qve6mSsUsGkzLqbJ`, sem pin.
+- Filha #159: agente `meshwave` (agentId 4), PAUSED, `manusStatus=execution_interrupted`, `manusTaskId=CbCsx25MtnoW5VuFhj4PMT`.
+- A fila de elegibilidade consultada continha agentes com saldo positivo, incluindo `sevenrock`, `SERGINHO MANUS` e `meshwave`; portanto, havia alternativas elegíveis.
+- Documentação da #156: TR v3 validado (versionId 1668); CHECKPOINT v11 publicado; OR-S02 v2 publicado; S01 concluída; S02 atual e ainda não concluída.
+- A filha #159 deve ser preservada; transferência da missão principal não deve recriá-la nem redistribuí-la automaticamente.
+
+### Causa localizada no código
+- `resumeCreditBlockedTasks()` já continha o caminho para substituir um agente sem créditos, usando a fila de elegibilidade, checkpoint e criação de nova execução Manus.
+- Porém, o filtro inicial só incluía `waiting_credit`; a missão #156 estava em `execution_interrupted` e, por isso, nunca entrava nesse fluxo.
+- O comportamento anterior também poderia retomar a execução antiga do mesmo agente quando os créditos voltassem. Para uma execução explicitamente marcada `execution_interrupted`, isso contraria a regra aprovada de não restaurar automaticamente a responsabilidade anterior.
+
+### Alteração de código aplicada
+Repositório `meshwave65/SofiaControlPanel`, branch `main`:
+- `server/sofiaOrchestrator.ts`: incluir `execution_interrupted` no conjunto de tarefas processadas por `resumeCreditBlockedTasks()`.
+- Para `execution_interrupted`, forçar a rota de transferência para agente substituto mesmo que o saldo do agente anterior volte a ser positivo; não enviar mensagem de retomada à execução Manus antiga.
+- Manter o caminho existente para `waiting_credit`: se o agente original recuperar créditos, a execução pode ser retomada conforme o fluxo anterior; se continuar sem créditos, segue a transferência.
+- A transferência utiliza o mecanismo já existente: remove o agente anterior da elegibilidade, seleciona o primeiro agente do pool, recupera o checkpoint, reatribui a missão, cria nova execução Manus e sincroniza o espelho.
+- `server/sofiaOrchestrator.dispatch.test.ts`: testes unitários para confirmar que `execution_interrupted` sempre transfere e que `waiting_credit` mantém o comportamento anterior.
+
+Commits:
+- `754c18f7ee553cb9670a822aeff573d15c8ea824` — transferência de execução interrompida.
+- `bda0be8b34113ccd470652b98cc2fd886496e6ed` — testes da regra de substituição.
+- `bffd41012c918fa5f2c1516cd16331b82938c917` — inclusão de `execution_interrupted` no filtro de recuperação; HEAD observado após a alteração.
+
+### Limites e estado da validação
+- Não houve alteração direta no Supabase: nenhuma tarefa, status, agente, atribuição, fila ou despacho foi mutado nesta operação.
+- Não foi enviada mensagem à Manus nem criada execução nova; a transferência efetiva ainda depende do código atualizado estar ativo e do heartbeat executar a rotina.
+- O push para `main` iniciou a validação GitHub Actions `SOFIA validation`, run 972, ID `49194159536`. No momento deste registro, TypeScript/testes/build e validações PostgreSQL ainda estavam em andamento; não declarar sucesso até consultar o resultado final.
+- Render AutoDeploy deve ser acionado pelo push em `main`; não executar deploy manual.
+- A filha #159 permanece PAUSED e não foi tratada por esta alteração. Sua recuperação é um fluxo separado, a ser verificado após a gestão da #156 ser transferida, sem misturar os papéis.
+
+### Próximo passo exato
+1. Aguardar e conferir o resultado completo do GitHub Actions run 972.
+2. Confirmar o deploy automático do commit `bffd41012c918fa5f2c1516cd16331b82938c917` no Render.
+3. Só então, com autorização do responsável, acompanhar a rotina normal do heartbeat para verificar se a #156 foi transferida para o primeiro agente elegível, se recebeu nova execução Manus e se o checkpoint/documentos foram preservados.
+4. Verificar separadamente o estado da #159. Não redispatch manual, não enviar mensagens e não consumir créditos fora da autorização explícita.
