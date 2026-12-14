@@ -45,3 +45,14 @@ Não alterar código, infraestrutura, pipeline operacional, missões, tarefas, c
 
 ## Próximo passo
 Atualizar os documentos canônicos listados acima, criar checkpoint da sessão, validar links e conteúdo por read-back, e complementar este RCFT com commits e referências exatos.
+
+## Persistência confirmada na BCE
+
+- DOM-06 atualizado para v0.3.26, seção 19.26: `BCE/temas/sofia-agentes-missoes-e-oraculo.md`; commit `136a07601835554ec80e92901e8a7b8b23f7ca77`.
+- Decisão adotada DEC-BCE-023: `BCE/REGISTRO_DECISOES.md`; commit `5287e066dbf9a422284a19ca9247ef42d1561d9e`.
+- Índice curatorial atualizado: `BCE/INDICE_CURATORIAL.md`; commit `1e3977cbbd61d0cf5cd708870b678c34e03935e8`.
+- Controle mestre atualizado sem alterar a fila principal: `BCE/CONTROLE_MESTRE.md`; commit `16e5f8b555e120d8f8b0d79042eaacf658632c57`.
+- Checkpoint: `BCE/sessoes/2026-12-14_diretriz-menos-e-mais.md`; commit `a2141e9cf1bad878c7626508e962d74eaec9739f`.
+- RCFT inicial criado antes das alterações da BCE no commit `64536d41e31404ec86c1f4abdbbaaf56d8b9b664`.
+
+**Estado:** atualização lateral persistida e publicada na branch main. Próximo passo: aplicar a diretriz nas próximas interações e decisões, sem iniciar implementação técnica por inferência.
