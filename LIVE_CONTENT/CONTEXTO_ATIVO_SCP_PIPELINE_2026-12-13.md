@@ -163,7 +163,7 @@ Commits:
 - Não houve alteração direta no Supabase: nenhuma tarefa, status, agente, atribuição, fila ou despacho foi mutado nesta operação.
 - Não foi enviada mensagem à Manus nem criada execução nova; a transferência efetiva ainda depende do código atualizado estar ativo e do heartbeat executar a rotina.
 - O GitHub Actions `SOFIA validation`, run 972, ID `49194159536`, concluiu: validação PostgreSQL e TypeScript passaram; 157 testes passaram e 1 teste falhou em `server/manusExecutionService.test.ts:1012`, por expectativa de teste fora dos arquivos alterados: exige `updateAgentStatus(7, "offline")`, enquanto a implementação atual não faz essa atualização. Os 4 testes de `server/sofiaOrchestrator.dispatch.test.ts` passaram. O build de produção foi pulado porque a etapa global de testes falhou. Não alterar status de agente para satisfazer esse teste sem tratar o escopo próprio.
-- Render AutoDeploy deve ser acionado pelo push em `main`; não executar deploy manual.
+- Render `SofiaControlPanel`: o deploy do commit `754c18f7ee553cb9670a822aeff573d15c8ea824` ficou LIVE; o deploy do commit final `bffd41012c918fa5f2c1516cd16331b82938c917` iniciou automaticamente e estava `build_in_progress` no último check (`dep-dcfklsrt0ekc73f9fhmg`). Não executar deploy manual; aguardar o commit final ficar LIVE.
 - A filha #159 permanece PAUSED e não foi tratada por esta alteração. Sua recuperação é um fluxo separado, a ser verificado após a gestão da #156 ser transferida, sem misturar os papéis.
 
 ### Próximo passo exato
