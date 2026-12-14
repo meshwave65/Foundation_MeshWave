@@ -127,3 +127,4 @@ Retomar no SCP, não na missão #51 por padrão:
 - Commit da atualização da diretriz: `69f375770fda59c3af843d6b3678e70fa34a7e49`.
 - Registro de contexto criado no commit: `ebbb45f3855e21861cc5db3bcb3185cdfeb97bb7`.
 - Na próxima retomada, abrir este RCFT primeiro; depois ler a seção 10 do protocolo e verificar o estado atual do repositório SCP. Não iniciar pela missão #51 por padrão.
+- O protocolo também foi tornado obrigatório nas instruções gerais dos agentes em `AGENTS.md`; commit: `ecc16a900c71f81a087ce99dda20db2196d460de`.
