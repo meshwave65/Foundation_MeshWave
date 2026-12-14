@@ -115,3 +115,70 @@ O responsável pode solicitar a retomada com uma instrução simples, por exempl
 > Consulte o README.md e o PROTOCOLO_RECONTEXTUALIZACAO.md no Foundation_MeshWave. Recontextualize-se a partir das fontes canônicas, confira o estado real da tarefa principal e retome do próximo passo inequívoco. Preserve formulações laterais na documentação apropriada, sem desviar a execução principal.
 
 A instrução é genérica: o agente deve descobrir qual trabalho estava em andamento e quais documentos são aplicáveis. Não deve presumir uma missão, projeto, pipeline ou prioridade específica.
+
+
+## 10. Protocolo obrigatório de continuidade com registro de contexto
+
+Quando o responsável solicitar atualização da BCE seguida de recontextualização — ou quando a continuidade entre sessões for essencial — a recontextualização não deve depender apenas do histórico da conversa, de memória do modelo ou de um checkpoint genérico de projeto. Deve existir um **Registro de Contexto da Frente de Trabalho (RCFT)**, específico para o trabalho que está efetivamente em andamento.
+
+### 10.1 Ordem obrigatória: contexto primeiro, BCE depois
+
+A sequência é obrigatória:
+
+1. **Identificar a frente de trabalho atual.** Determinar projeto, tarefa/mission ID quando houver, objetivo, escopo, estado real, artefatos, decisões e próximo passo. Não presumir que a última missão consultada ou uma missão recorrente seja o alvo atual.
+2. **Criar e persistir o RCFT antes de alterar a BCE.** O registro deve capturar o contexto completo necessário para continuar o trabalho, incluindo decisões desta conversa ainda não incorporadas à BCE, estado técnico verificado, ações realizadas, pendências, restrições, autorizações e próximo passo inequívoco.
+3. **Atualizar a BCE.** Incorporar as decisões e conhecimentos permanentes nos documentos canônicos apropriados, atualizando os documentos existentes ou criando DOM/documento equivalente somente quando não houver destino adequado. Não duplicar fontes canônicas nem promover propostas a decisões.
+4. **Atualizar o RCFT após a persistência na BCE.** Acrescentar os documentos, IDs, versões, commits, caminhos e referências efetivamente criados/atualizados, bem como registrar o que não foi persistido e por quê. O RCFT deve apontar para a BCE, não competir com ela.
+5. **Recontextualizar a partir do RCFT.** Na retomada, ler primeiro o RCFT mais recente da frente de trabalho identificada; em seguida abrir as fontes canônicas nele referenciadas e verificar o estado vivo dos sistemas antes de continuar.
+6. **Retomar do ponto registrado.** Não reiniciar pela missão mais conhecida, pelo projeto mais frequente ou pelo primeiro checkpoint encontrado. Continuar a tarefa principal e o próximo passo inequívoco do RCFT.
+
+Não atualizar a BCE primeiro para só depois tentar reconstruir o que aconteceu. O contexto da sessão deve ser preservado antes de qualquer curadoria, reorganização ou atualização documental.
+
+### 10.2 Conteúdo mínimo obrigatório do RCFT
+
+O RCFT deve conter, em linguagem objetiva e suficiente para outro agente/sessão:
+
+- identificador e título da frente de trabalho; projeto, repositório, branch, ambiente e missão/tarefa vinculada, quando existirem;
+- declaração explícita do que é a tarefa principal atual e do que **não** é o alvo atual;
+- objetivo, escopo acordado, critérios de aceite e restrições;
+- decisões confirmadas, requisitos, hipóteses, propostas e questões abertas, cada qual claramente classificada;
+- resumo do raciocínio e das distinções conceituais necessárias para não reinterpretar decisões já tomadas;
+- estado real verificado, com data/hora e referências a código, arquivos, dados, logs, versões, commits, deployments e artefatos relevantes;
+- alterações realizadas e seus resultados; ações não realizadas; autorizações concedidas ou ainda necessárias;
+- dependências, bloqueios, riscos e divergências conhecidas;
+- ponto exato em que o trabalho parou;
+- próximo passo único, concreto e executável;
+- mapa das atualizações da BCE realizadas após a criação inicial do RCFT, com tipo documental, caminho/ID, versão e estado de publicação;
+- indicação clara de qualquer conteúdo que permaneceu apenas temporário ou não persistido.
+
+O RCFT não é uma transcrição integral da conversa nem um resumo genérico do projeto. É um pacote de transferência operacional: deve preservar as informações que mudariam a decisão ou a próxima ação de quem assumir o trabalho.
+
+### 10.3 Local e durabilidade
+
+- Preferir persistência versionada no repositório BCE, no diretório apropriado de continuidade/sessões, ou no mecanismo canônico da própria frente de trabalho.
+- Um arquivo na sandbox pode ser usado como rascunho ou staging, mas **não é persistência durável** e não pode ser a única cópia usada para garantir retomada entre conversas.
+- Se o RCFT for inicialmente criado na sandbox, deve ser copiado para o destino durável antes de declarar a operação concluída.
+- Cada frente de trabalho deve ter seu próprio registro. Não misturar projetos, missões ou assuntos independentes num único contexto.
+- Ao continuar a mesma frente, atualizar o RCFT correspondente com histórico/versionamento adequado; não criar registros concorrentes que deixem dúvida sobre qual é o atual.
+- O registro deve ter nome e metadados que permitam localizar a frente sem depender da data ou da memória da sessão.
+
+### 10.4 Regra anti-retomada no contexto errado
+
+A existência de uma missão, projeto ou documento frequentemente consultado não o torna automaticamente o alvo da retomada.
+
+Antes de recontextualizar, identificar a frente de trabalho a partir da solicitação atual e do RCFT correspondente. Se houver vários registros possíveis, comparar projeto, objetivo, tarefa principal e último próximo passo; não escolher apenas o mais recente ou mais familiar.
+
+Em particular, uma missão anterior usada como exemplo, diagnóstico ou fonte de evidência não deve substituir a frente de trabalho atual. Se o RCFT indicar que uma missão não é o alvo atual, respeitar essa exclusão.
+
+Se não for possível identificar o RCFT correto ou houver conflito entre registros, não inventar continuidade nem voltar automaticamente a uma missão conhecida: expor a ambiguidade específica e pedir somente o esclarecimento indispensável.
+
+### 10.5 Critério de conclusão do ciclo
+
+O ciclo “atualizar BCE e recontextualizar” só está concluído quando:
+- o RCFT inicial foi criado e persistido antes das alterações da BCE;
+- os documentos canônicos foram atualizados/criados e sua persistência foi confirmada;
+- o RCFT foi complementado com referências exatas dessas atualizações;
+- a recontextualização foi feita a partir desse RCFT e conferida contra as fontes e o estado atual;
+- o próximo passo foi identificado sem confundir a frente de trabalho com outra missão.
+
+A resposta ao responsável deve informar os destinos e identificadores efetivamente confirmados, distinguir persistência durável de rascunho temporário e declarar o ponto exato de continuidade.
