@@ -118,3 +118,12 @@ Retomar no SCP, não na missão #51 por padrão:
 4. Apresentar o plano de implementação estritamente limitado ao pipeline e aguardar autorização antes de modificar código ou estado operacional.
 
 **Não voltar automaticamente à missão #51.** Se a retomada não identificar um escopo formal mais específico, tratar esta frente como trabalho de engenharia do pipeline do SCP e perguntar apenas o necessário para resolver eventual ambiguidade real.
+
+
+## 8. Persistência e diretriz de recontextualização
+
+- Este registro foi criado antes da atualização da diretriz geral, conforme o novo protocolo.
+- Diretriz canônica atualizada: `PROTOCOLO_RECONTEXTUALIZACAO.md`, seção 10 — “Protocolo obrigatório de continuidade com registro de contexto”.
+- Commit da atualização da diretriz: `69f375770fda59c3af843d6b3678e70fa34a7e49`.
+- Registro de contexto criado no commit: `ebbb45f3855e21861cc5db3bcb3185cdfeb97bb7`.
+- Na próxima retomada, abrir este RCFT primeiro; depois ler a seção 10 do protocolo e verificar o estado atual do repositório SCP. Não iniciar pela missão #51 por padrão.
