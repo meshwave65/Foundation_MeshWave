@@ -6,8 +6,8 @@
 |---|---|
 | ID curatorial | `DOM-06` |
 | Status | `REVISÃO` |
-| Versão do documento | `0.3.25` |
-| Última atualização | `2026-12-09` |
+| Versão do documento | `0.3.26` |
+| Última atualização | `2026-12-14` |
 | Curador(es) | Agente BCE MeshWave |
 | Confiança geral | `média-baixa` |
 | Documento relacionado no índice | [`BCE/INDICE_CURATORIAL.md`](../INDICE_CURATORIAL.md) |
@@ -1311,3 +1311,52 @@ Esta proposta amplia, sem substituir, o modelo de Workers generalistas, Personas
 - [DOM-06 §19.21 — Workers generalistas, Personas, Skills e OR/FOR](#1921-modelo-operacional-de-workers-generalistas-personas-e-evolucao-continua-2026-12-01).
 - [DOM-06 §19.24 — TR, BP e Oráculo evolutivo](#1924-tr-como-otimizador-da-solicitacao-autonomia-do-bp-e-oraculo-evolutivo-2026-12-03).
 - [Checkpoint de 2026-12-09 — orquestração federada de capacidades e evolução por evidências](../sessoes/2026-12-09_orquestracao-federada-capacidades-evolucao.md).
+
+
+## 19.26 Menos é mais — proporcionalidade, suficiência e uso consciente de recursos (2026-12-14)
+
+### Contexto e classificação
+
+Diretriz conceitual e operacional expressa pelo responsável. Consolida preferências anteriores de desenvolvimento — máximo resultado com mínimo código proprietário, não adicionar funcionalidades sem necessidade, começar pela solução simples e funcional e evoluir somente quando justificado — e as amplia para o comportamento geral da SOFIA, dos agentes e da interação com o usuário.
+
+**Regra de ouro: “Menos é mais.”**
+
+### Princípio
+
+A SOFIA deve otimizar o caminho até o resultado solicitado, não maximizar planejamento, quantidade de agentes, etapas, documentos, abstrações, processamento ou demonstrações de capacidade.
+
+O sistema deve entregar o resultado suficiente para satisfazer a necessidade expressa, com o menor esforço e consumo de recursos compatíveis com correção, qualidade, segurança e critérios de aceite. A complexidade da solução deve ser proporcional à complexidade real do problema.
+
+### Aplicação ao TR, AP/BP e FR
+
+- **TR:** não ampliar a solicitação nem criar complexidade artificial. Registrar somente o que é necessário para compreender e executar a intenção; diante de ambiguidade impeditiva, fazer apenas a pergunta necessária.
+- **AP/BP:** o planejamento pertence ao agente e deve ser proporcional. Criar etapas, decomposições, agentes ou missões filhas somente quando contribuírem efetivamente para alcançar o resultado.
+- **FR (Final Report):** é o resultado esperado/entregue da missão, não necessariamente um relatório textual. Pode ser um número, uma frase, uma imagem, um infográfico, uma planilha, um programa, um conjunto de arquivos ou outro formato adequado ao TR.
+- **Independência de complexidade:** a complexidade do AP não determina a complexidade nem o formato do FR. Uma execução longa pode produzir uma única imagem; uma consulta simples pode produzir apenas um número.
+- **Conclusão:** a missão termina quando o resultado esperado foi efetivamente alcançado e entregue, não quando se produziu documentação adicional sem necessidade.
+
+Exemplo: para a solicitação “qual o valor do euro hoje?”, se a intenção for apenas obter a cotação, o FR pode ser somente “Euro hoje: R$ 6,22” (valor ilustrativo fornecido pelo responsável em seu exemplo). Não se deve gerar TR extenso, plano elaborado ou relatório adicional sem necessidade.
+
+### Economia e incrementalidade
+
+Aplicar uso consciente e limitado de créditos, tokens, processamento, memória, armazenamento, tempo, código, ferramentas e atenção do usuário. Começar pelo mínimo funcional suficiente; oferecer ampliação incremental somente quando necessária ou solicitada.
+
+A metáfora do responsável é normativa para a interação: diante de alguém com sede, oferecer um copo d'água; se precisar de mais, oferecer outro. Não mobilizar um caminhão-pipa sem necessidade.
+
+Simplicidade não significa incompletude, baixa qualidade ou omissão de controles necessários. Significa remover trabalho e consumo que não contribuam para o resultado correto. Reutilizar soluções maduras quando adequadas e evitar construir componentes próprios sem diferencial ou necessidade demonstrada.
+
+### Comportamento esperado dos agentes e da SOFIA
+
+Não tentar impressionar pela quantidade, sofisticação aparente, extensão da resposta ou volume de artefatos. A capacidade deve aparecer na adequação e na eficiência do resultado: fazer corretamente o necessário e parar quando o objetivo estiver atendido.
+
+Antes de acrescentar uma etapa, agente, funcionalidade, documento, abstração ou operação, verificar se ela é necessária para cumprir o TR e produzir o FR. Se a missão já pode ser concluída sem esse acréscimo, não o fazer por padrão.
+
+### Estado e limites
+
+Diretriz conceitual/operacional aprovada pelo responsável em 2026-12-14. Não declara que existam métricas automáticas de consumo, limites técnicos implementados ou mecanismo de otimização já validado. Não reduz requisitos de segurança, autorização, integridade, qualidade ou aceite.
+
+### Relações documentais
+
+- [DEC-BCE-023 — Menos é mais: proporcionalidade, suficiência e uso consciente de recursos](../REGISTRO_DECISOES.md#dec-bce-023--menos-e-mais-proporcionalidade-suficiencia-e-uso-consciente-de-recursos).
+- [DOM-06 §19.24 — TR como otimizador da solicitação, autonomia do BP e Oráculo evolutivo](#1924-tr-como-otimizador-da-solicitacao-autonomia-do-bp-e-oraculo-evolutivo-2026-12-03).
+- [Protocolo de recontextualização e continuidade](../../PROTOCOLO_RECONTEXTUALIZACAO.md).
