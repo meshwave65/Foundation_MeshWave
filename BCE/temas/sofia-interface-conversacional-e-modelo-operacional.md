@@ -6,8 +6,8 @@
 |---|---|
 | ID curatorial | `DOM-08` |
 | Status | `CONCEITO CONSOLIDADO — especificação inicial; implementação a verificar` |
-| Versão do documento | `0.2.0` |
-| Última atualização | `2026-12-02` |
+| Versão do documento | `0.2.1` |
+| Última atualização | `2026-12-16` |
 | Origem | Visão e definições do responsável, registradas em conversa em 2026-12-01 |
 | Confiança sobre a visão | Alta — definição explícita do responsável |
 | Confiança sobre o estado implementado | Não avaliada neste documento |
@@ -17,7 +17,7 @@
 
 ## 1. Visão do produto
 
-SOFIA é a interface inteligente e conversacional do SCP. O usuário deve poder expressar necessidades em linguagem natural, de forma textual ou por voz, sem precisar conhecer a estrutura interna do sistema nem aprender a operar módulos administrativos.
+SOFIA é o sistema operacional do ecossistema MeshWave. O SCP (SofiaControlPanel) é a interface inteligente e conversacional pela qual o usuário interage com SOFIA. O usuário deve poder expressar necessidades em linguagem natural, de forma textual ou por voz, sem precisar conhecer a estrutura interna do sistema nem aprender a operar módulos administrativos.
 
 A experiência deve se aproximar de uma conversa natural com uma assistente pessoal: o usuário explica o que deseja; SOFIA interpreta a intenção, consulta ou aciona os recursos necessários, conduz confirmações quando aplicáveis e apresenta resultados compreensíveis.
 
@@ -214,6 +214,7 @@ Também não afirma que qualquer requisito esteja implementado no SCP atual. A a
 |---|---|---|
 | 0.1.0 | 2026-12-01 | Registro inicial da visão conversacional de SOFIA, das três áreas de interface, do comportamento desktop/PWA mobile, dos modos texto/voz e da tradução de intenções em fluxos internos do SCP. |
 | 0.2.0 | 2026-12-02 | Refinamento aprovado do modelo responsivo: EM/CT/DV como painéis adjacentes redimensionáveis, abas laterais independentes, CT sempre visível e sem sobreposição; inclusão das proporções de referência e dos estados de recolhimento. |
+| 0.2.1 | 2026-12-16 | Corrige a fronteira conceitual: SOFIA é o sistema operacional do ecossistema; SCP é a interface de interação, não o sistema completo. |
 
 ## 12. Auditoria preliminar e próximo passo
 
@@ -232,3 +233,15 @@ Conclusões iniciais:
 A auditoria é preliminar e baseada nos arquivos listados no relatório. Permanecem pendentes: ciclo completo de aprovação do TR, ferramentas e contratos do messageService, anexos, histórico, estado real do service worker/PWA, notificações proativas e configuração de produção no Render.
 
 **Próximo passo recomendado:** executar um protótipo técnico pequeno de assistant-ui conectado à conversa geral existente via tRPC, sem trocar o backend, sem alterar a persistência e sem redesenhar todo o SCP. Antes de implementar, confirmar os contratos do messageService e a experiência completa de validação do TR.
+
+## 13. Fronteira entre SOFIA e SCP — 2026-12-16
+
+Este documento especifica a experiência de interface do usuário, não a totalidade do sistema SOFIA. A fronteira conceitual vigente é:
+
+- **SOFIA:** sistema operacional do ecossistema MeshWave, responsável pela camada cognitiva e orquestral.
+- **SCP:** interface de interação do usuário com SOFIA; apresenta a conversa, os painéis e os recursos de interação descritos neste DOM.
+- **MeshWave:** ecossistema e infraestrutura de orquestração de conectividade e recursos, incluindo uma camada física distinta da camada cognitiva/orquestral.
+
+Portanto, a expressão “interface da SOFIA” refere-se à interface provida pelo SCP, não significa que SOFIA se reduza ao SCP. O modelo conversacional, as três áreas EM/CT/DV e os requisitos responsivos permanecem válidos como especificação de interface.
+
+A definição do sistema e sua evolução progressiva de produto — SWE como primeiro produto comercial, integração do WE ao SCP e agregação posterior de SCur, SVec e Oráculo — está registrada no [DOM-06, §19.27](sofia-agentes-missoes-e-oraculo.md). Nenhuma dessas etapas futuras é declarada implementada por esta atualização.
