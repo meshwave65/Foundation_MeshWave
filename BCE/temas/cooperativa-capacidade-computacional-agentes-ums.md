@@ -4,7 +4,7 @@
 **Tipo:** documento temático conceitual  
 **Data do registro:** 2026-11-27  
 **Estado:** CONCEITO REGISTRADO — modelo econômico-operacional preliminar; conformidade externa, regras definitivas e implementação não confirmadas  
-**Última atualização:** 2026-12-06 — alinhamento da seção 5 à definição canônica de isolamento UMS/MWN no DOM-20 §19  
+**Última atualização:** 2026-12-16 — delimitação do escopo de agentes frente à contribuição mínima geral do Meshwalker  
 **Relações:** DOM-20 (PoUW, UMS e MWN); DOM-22 (economia centrada no MeshWalker); DOM-23 (aferição de serviços); missão SCP-TASK-000007 / PoUW-01  
 **Registro operacional relacionado:** OR-COOP-UMS-001, documento 75, versão 1, publicado no SCP em 2026-11-27.
 
@@ -164,3 +164,13 @@ O responsável entende que eventual resposta final favorável poderá reforçar 
 ## 12. Histórico de versões
 
 - **v0.1 — 2026-11-27:** criação do registro conceitual a partir de esclarecimentos do responsável e do OR OR-COOP-UMS-001 do SCP. Nenhuma fonte bruta em KNOWLEDGE/ foi aberta; nenhuma implementação ou permissão de fornecedor foi validada.
+
+## 13. Delimitação frente à contribuição mínima geral do Meshwalker — 2026-12-16
+
+Este DOM continua tratando especificamente da contribuição voluntária de agentes e serviços de IA. Ele não define a regra geral de participação de todo Meshwalker nem substitui o princípio de contribuição mínima compulsória de armazenamento e processamento.
+
+A distinção entre a parcela mínima pertencente à rede, sem geração de UMS individual, e as capacidades voluntárias adicionais que podem gerar UMS está registrada nas fontes canônicas [DOM-01 §14.3](visao-geral-ecossistema-meshwave.md#143-contribuicao-minima-e-contribuicao-voluntaria) e [DOM-20 §22](economia-ums-mwn-pouw-liquidez-distribuida.md#22-contribuicao-minima-da-rede-contribuicao-voluntaria-e-reconhecimento-em-ums--2026-12-16).
+
+A contribuição de agentes/serviços de IA descrita neste DOM é uma categoria de contribuição voluntária adicional, sujeita às permissões dos fornecedores, segurança, privacidade, aferição e critérios PoUW aqui registrados. A regra geral de provedor-consumidor permanente do Meshwalker está também sintetizada no [DOM-22 §9](economia-centrada-no-meshwalker-carteira-unificada.md#9-meshwalker-como-provedor-e-consumidor-permanente--2026-12-16).
+
+Não se altera o estado das validações contratuais, jurídicas, tributárias ou técnicas deste documento.
