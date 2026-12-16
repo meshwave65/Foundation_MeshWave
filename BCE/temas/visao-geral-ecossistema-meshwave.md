@@ -6,15 +6,15 @@
 |---|---|
 | ID curatorial | `DOM-01` |
 | Status | `REVISÃO` — versão provisória; cobertura não abrangente |
-| Versão do documento | `0.3.7` |
-| Última atualização | `2026-10-26` |
+| Versão do documento | `0.3.8` |
+| Última atualização | `2026-12-16` |
 | Curador | `Manus — curadoria BCE MeshWave` |
 | Confiança geral | `baixa a média` para intenção conceitual; baixa para arquitetura vigente e estado do produto |
-| Fontes desta versão | Classificações L001–L003, relatório F1.7, fontes primárias da seção 8, E001–E007 e L002-03 auditadas em F3.1 e especificação arquitetural E011 |
+| Fontes desta versão | Classificações L001–L003, relatório F1.7, fontes primárias da seção 8, E001–E007 e L002-03 auditadas em F3.1, especificação E011 e definição conceitual expressa pelo responsável em 2026-12-16 |
 
 ## 1. Resumo executivo
 
-O material curado apresenta **MeshWave como uma iniciativa/ecossistema cuja visão é oferecer comunicação distribuída em malha**, relacionando dispositivos/nós, roteamento resiliente, identidade e confiança. A auditoria direta de E001/L001-01 confirma que a fonte formula essa visão, mas também mistura explicação gerada, resultados de busca, homônimos externos e roadmap. Em formulações de sinergia, **SOFIA** aparece como inteligência/orquestração de agentes, enquanto **ARC**, **PGC** e **Q-CyPIA** são associados a autenticação contextual, prova/contexto de presença e seleção de rotas com anonimato. Essas relações descrevem **intenção, proposta ou síntese de fontes**; não constituem, por si, uma arquitetura implementada.
+As fontes históricas auditadas apresentam MeshWave principalmente como uma iniciativa de comunicação distribuída em malha. Essa formulação é agora **histórica e parcial**, não a definição conceitual vigente. Em 2026-12-16, o responsável definiu MeshWave como uma **orquestradora de conexões e recursos heterogêneos**, cujo princípio institucional é *Be the Network*: cada Meshwalker é uma unidade autônoma que simultaneamente provê e consome capacidade, e o conjunto forma um organismo distribuído. A definição atual não exige uma topologia mesh permanente nem que a MeshWave possua toda a infraestrutura. A auditoria direta de E001/L001-01 confirma que a fonte formula essa visão, mas também mistura explicação gerada, resultados de busca, homônimos externos e roadmap. Em formulações de sinergia, **SOFIA** aparece como inteligência/orquestração de agentes, enquanto **ARC**, **PGC** e **Q-CyPIA** são associados a autenticação contextual, prova/contexto de presença e seleção de rotas com anonimato. Essas relações descrevem **intenção, proposta ou síntese de fontes**; não constituem, por si, uma arquitetura implementada.
 
 A evidência disponível nesta etapa é heterogênea: transcrições de conversas, planos, diagramas/capturas e fragmentos de código copiados para conversas. No conjunto amostrado pela F1.7, **não foi confirmado código executável anexado nem resultado verificável de build, teste, execução, upload ou produção em 29/29 conjuntos examinados**. Esse resultado é limitado à amostra — 29 de 273 conjuntos (10,62%) — e não demonstra inexistência de código ou operação fora dela.
 
@@ -50,7 +50,7 @@ Este documento oferece uma visão de orientação do ecossistema e ligações en
 
 | Termo | Definição de trabalho nesta BCE | Estado e fonte |
 |---|---|---|
-| **MeshWave** | Nome do projeto/ecossistema ao qual as fontes associam comunicação em malha e componentes de identidade, roteamento e confiança. | A fonte `L001-01` contém essa visão, mas mistura conteúdo explicativo e contexto de busca; não há definição normativa única. |
+| **MeshWave** | Ecossistema e infraestrutura de orquestração distribuída de conexões e recursos heterogêneos, próprios, de participantes e de terceiros; a topologia mesh é uma capacidade possível, não a definição integral da rede. | Definição conceitual expressa pelo responsável em 2026-12-16; arquitetura e operação ainda não verificadas. A formulação histórica de L001-01 permanece como evidência arqueológica, não como definição vigente. |
 | **Rede mesh** | Topologia em que nós podem encaminhar comunicação por outros nós, em vez de depender exclusivamente de uma infraestrutura central. | Conceito descrito em `L001-01`; não comprova que um protocolo ou rede MeshWave esteja operacional. |
 | **SOFIA** | Sistema associado à execução/orquestração de agentes, tarefas ou missões, referido como camada de inteligência do ecossistema. | Intenção de integração em `L001-06` e `L002-04`; ciclo e interface com MeshWave não confirmados por esta visão. |
 | **ARC** | Rótulo de autenticação contextual/recessiva com inferência bayesiana e tratamento explícito de evidência ausente. | Proposta de design em `L001-04`; não é uma norma nem comprova segurança, compilação ou operação. |
@@ -280,3 +280,68 @@ Os `links.txt` das fontes estão representados pelo catálogo F1.6, que distingu
 ## 13. Próximo passo de curadoria
 
 L002-03 foi auditada diretamente e integrada a DOM-01 como roadmap, sem evidência de implementação. **Próxima ação:** fechar o claim F3.1/L002-03 e atualizar os documentos de arquitetura/destinos registrados; somente depois reconciliar a fila para o próximo contato explícito. Manter DOM-01 em `REVISÃO`.
+
+## 14. Atualização conceitual — identidade da MeshWave e princípio *Be the Network* (2026-12-16)
+
+**Classificação:** definição e princípios conceituais expressos pelo responsável nesta data. São decisões de posicionamento e requisitos conceituais; não comprovam implementação, disponibilidade ou validação técnica.
+
+### 14.1 Definição vigente da MeshWave
+
+MeshWave é uma **orquestradora de conexões e recursos**. Não deve ser definida simplesmente como uma rede mesh globalizada. A topologia mesh é uma capacidade possível dentro de uma rede oportunista que combina tecnologias, enlaces, provedores e recursos de acordo com as condições e políticas aplicáveis.
+
+A rede pode utilizar, conforme disponibilidade e adequação, Bluetooth para proximidade, Wi-Fi Direct, Wi-Fi, fibra, GSM/celular, RF, satélite e outras tecnologias. Uma conexão lógica pode combinar mais de uma tecnologia simultaneamente. A seleção não se limita à distância: pode considerar disponibilidade, qualidade, latência, largura de banda, perda de pacotes, energia, custo, segurança, privacidade, resiliência, redundância e políticas de uso. A lista é um conjunto de dimensões candidatas, não um algoritmo ou política já especificado.
+
+A camada física pode combinar soluções próprias, projetos open source e serviços de terceiros. A MeshWave não precisa desenvolver nem possuir toda a infraestrutura; deve orquestrar capacidades integráveis e substituíveis, respeitando autorização, contrato, disponibilidade e limites de cada provedor.
+
+### 14.2 *Be the Network* — princípio institucional
+
+> **BE THE NETWORK**
+>
+> Você não se conecta simplesmente a uma rede. Você é parte daquilo que a constitui. Sua capacidade individual se soma às capacidades de todos os outros participantes, formando um organismo distribuído cuja capacidade coletiva transcende a soma de suas partes.
+
+O Meshwalker é uma unidade autônoma da rede. A rede não existe sem suas unidades constituintes; a capacidade coletiva emerge da cooperação entre elas. A metáfora de um cardume expressa que a relevância sistêmica está no conjunto coordenado, não na capacidade isolada de um participante.
+
+O Meshwalker **sempre é provedor e consumidor**. Não se trata de uma opção em que alguns usuários apenas consomem e outros, excepcionalmente, fornecem recursos. Cada participante contribui para a rede segundo a regra mínima definida e também consome recursos e serviços da rede, ainda que o saldo líquido de sua contribuição possa ser superavitário.
+
+### 14.3 Contribuição mínima e contribuição voluntária
+
+A regra mínima conceitual definida pelo responsável é:
+
+1. Todo Meshwalker contribui compulsoriamente com pelo menos **1% de armazenamento e 1% de capacidade de processamento** para a rede.
+2. Essa parcela mínima pertence à própria rede e **não gera UMS individual** para o participante.
+3. Além da parcela mínima, o Meshwalker pode disponibilizar voluntariamente capacidades adicionais, como armazenamento, CPU, GPU, processamento, conectividade Wi-Fi/fibra/GSM, Bluetooth, sensores, câmeras e dispositivos IoT.
+4. A contribuição voluntária adicional pode gerar UMS ao participante, conforme critérios de aferição, utilidade, qualidade, disponibilidade e integridade econômica definidos pelo ecossistema. A remuneração não decorre apenas de capacidade anunciada ou disponibilizada nominalmente.
+
+O denominador, a medição efetiva do percentual, a janela de aferição, as condições de elegibilidade e os mecanismos de contabilização ainda precisam de especificação técnica. A regra conceitual não autoriza presumir que a contribuição mínima já esteja tecnicamente imposta ou mensurada.
+
+Um dispositivo fixo ou de função limitada também consome recursos econômicos da rede ao manter conexão, anunciar presença e transmitir pacotes, mesmo que não tenha interação direta frequente. Portanto, um dispositivo pode ter saldo líquido superavitário, mas continua participando dos dois lados do modelo: provimento e consumo.
+
+### 14.4 Acesso à capacidade coletiva
+
+> **Na MeshWave, não é o dispositivo que determina o limite do usuário. É a capacidade coletiva à qual ele tem acesso.**
+
+O dispositivo do Meshwalker funciona como interface para solicitar recursos comunitários que podem exceder sua capacidade física local — por exemplo, processamento especializado, GPU remota ou armazenamento distribuído. Isso não significa que o dispositivo adquira fisicamente esses componentes nem que a capacidade seja ilimitada ou sempre disponível.
+
+A experiência depende de conectividade, disponibilidade dos provedores, latência, compatibilidade, autorização, segurança, privacidade, custo e políticas de alocação. A proposta amplia a capacidade funcional acessível ao usuário; não elimina restrições técnicas nem constitui garantia de desempenho ou continuidade.
+
+### 14.5 Relação com provedores e infraestrutura empresarial
+
+A MeshWave não se posiciona necessariamente como concorrente ou substituta de AWS, operadoras, provedores de conectividade, armazenamento ou processamento. Esses agentes podem também atuar como participantes/provedores, disponibilizando capacidade ociosa ou excedente e consumindo capacidade coletiva quando necessário.
+
+A proposta permite, por exemplo, que um provedor ofereça capacidade excedente à rede e solicite capacidade adicional em períodos de pico, ou que uma operadora utilize recursos alternativos para redistribuição de carga. Esses casos são cenários conceituais, não integrações, contratos, mecanismos de failover ou garantias de SLA já existentes.
+
+> **Não substituímos sua infraestrutura. Ampliamos o que ela é capaz de oferecer.**
+>
+> **Transforme capacidade ociosa em valor. Acesse capacidade adicional quando precisar.**
+
+A participação de provedores depende de acordos, interfaces, autorização, critérios técnicos e condições comerciais próprios. A MeshWave coordena recursos; não presume propriedade, controle irrestrito ou disponibilidade permanente sobre a infraestrutura de terceiros.
+
+### 14.6 Relação com SOFIA e produtos
+
+A visão de ecossistema distingue a orquestração de conectividade/recursos da camada cognitiva e operacional. SOFIA é o sistema operacional do ecossistema e concentra a camada cognitiva e orquestral; SCP é a interface pela qual o usuário interage com SOFIA, não o sistema completo. A camada física MeshWave permanece uma visão de infraestrutura ainda não implementada integralmente. SWE é o primeiro produto comercial e corresponde ao estágio inicial de extração/consolidação da BBC, não ao SOFIA completo. A evolução entre esses estágios deve ser tratada nos DOMs específicos de SOFIA, interface e SWE.
+
+### 14.7 Relação com a formulação histórica e limites de validação
+
+A caracterização anterior da MeshWave como uma rede mesh, encontrada nas fontes históricas e em versões anteriores deste DOM, não é apagada: permanece como registro da concepção anterior e das propostas de rede/roteamento. Ela deixa de ser a definição institucional suficiente ou exclusiva. Os elementos de comunicação mesh continuam possíveis, subordinados ao modelo mais amplo de orquestração de conexões e recursos.
+
+Permanecem não confirmados: implementação da contribuição compulsória de 1%; mecanismos de inventário e orquestração de recursos; integração operacional com provedores; seleção simultânea de enlaces; failover; continuidade; métricas de QoS; contratos/SLA; e capacidade de atender demanda excedente. Os documentos especializados DOM-02, DOM-03, DOM-11, DOM-15, DOM-20, DOM-22, DOM-23 e DOM-24 detalham os respectivos aspectos sem substituir esta definição institucional.
