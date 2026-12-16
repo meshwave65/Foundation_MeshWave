@@ -61,7 +61,7 @@
 - DOM-22 §9: provedor-consumidor permanente e consolidação econômica por DID.
 - DOM-24 §13: escopo de agentes/serviços de IA preservado como categoria voluntária adicional.
 - DEC-BCE-024 e índice atualizados.
-- Commits de conteúdo: DOM-01 `51bcaab25386b638a6e0c06de0fd60fec3bb89ba`; DOM-02 `c9dbbaddd4677b9d76ba7608342cab2a42542124`; DOM-20 `db30eff7179c013c4998f021ccf3e7307801309b`; DOM-22 `1433870af40f43b0eaaa6718506496dddb8106a5`; DOM-24 `6c5da70e09fd33ad6d4cdee28bd770213eab6b76`; decisão `ec339570c610004d53bf4417cffcc0663ef194ef`; índice `7c7909d00cb326a9d4bd3d521ab1e44edb7bc317`; checkpoint atualizado `${cpSha}`. Commits iniciais de conteúdo estão registrados no checkpoint.
+- Commits de conteúdo e correções: DOM-01 `51bcaab25386b638a6e0c06de0fd60fec3bb89ba`; DOM-02 `c9dbbaddd4677b9d76ba7608342cab2a42542124`; DOM-20 `db30eff7179c013c4998f021ccf3e7307801309b`; DOM-22 `1433870af40f43b0eaaa6718506496dddb8106a5`; DOM-24 `6c5da70e09fd33ad6d4cdee28bd770213eab6b76`; DOM-06 `50b59e7fbd23cf920708264d87c5243ddc0d4589`; DOM-08 `048b6d97c7dbe12aca86353ba02b0be8501cdeae`; DEC-BCE-024 `578dea7db0c0bb7e9c60733be2f152678c236b6d`; índice `71057f46273336fd28b3ed197a64bac80e5d31d4`; checkpoint `efc37eb14db813f2e8604a74238e947b15355917`. Os commits de normalização de links e os commits iniciais estão registrados no checkpoint.
 - Checkpoint: `BCE/sessoes/2026-12-16_fundamentos-meshwave-be-the-network.md`.
 - Nenhuma fonte bruta foi aberta ou alterada; nenhum código, serviço ou infraestrutura foi modificado.
 - A fila F3.3 permanece bloqueada em `MISSION_0011/F3.3-COORD-008`, aguardando seleção/aprovação formal de um único caminho físico. Esta atualização lateral não altera o próximo passo operacional.
