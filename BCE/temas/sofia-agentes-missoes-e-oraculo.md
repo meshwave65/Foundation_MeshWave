@@ -6,8 +6,8 @@
 |---|---|
 | ID curatorial | `DOM-06` |
 | Status | `REVISÃO` |
-| Versão do documento | `0.3.26` |
-| Última atualização | `2026-12-14` |
+| Versão do documento | `0.3.27` |
+| Última atualização | `2026-12-16` |
 | Curador(es) | Agente BCE MeshWave |
 | Confiança geral | `média-baixa` |
 | Documento relacionado no índice | [`BCE/INDICE_CURATORIAL.md`](../INDICE_CURATORIAL.md) |
@@ -19,6 +19,8 @@
 Esta parte reúne o que foi/está implementado ou observado com evidência. Alegações, protótipos e estados não verificados permanecem identificados como tais.
 
 ## 1. Resumo executivo
+
+**Definição conceitual vigente (2026-12-16):** SOFIA é o sistema operacional do ecossistema MeshWave, não apenas um agente, serviço/oráculo isolado ou interface. Ela concentra a camada cognitiva e orquestral. O SCP é a interface pela qual o usuário interage com SOFIA; não é o sistema operacional completo. Esta definição é posterior às fontes F2.6 e não deve ser confundida com prova de implementação.
 
 As fontes descrevem SOFIA como um sistema de obtenção e execução de missões com agentes e supervisão, mas não há, no material consolidado, contrato autoritativo da API, implementação completa ou trilha transacional que confirme o comportamento atual. O modelo operacional anteriormente relatado — Executor → Escriba → RH → Worker, com possibilidade de decomposição em tarefa-mãe/tarefas-filhas — permanece **modelo histórico/proposto**, não arquitetura de produção verificada. A fonte de visão F2.6-01 acrescenta alegações de alto nível sobre roteamento Q-CyPIA, anonimato e ARC-Bayes/PGC, mas não documenta o fluxo de missões ou demonstra execução.
 
@@ -60,7 +62,7 @@ F2.6-11 (`KNOWLEDGE/andressa/20260422_161931_Como acessar e concluir missões na
 
 | Termo | Definição de trabalho | Estado / fonte |
 |---|---|---|
-| SOFIA | Serviço/oráculo descrito como fonte de missões e instruções. | Nome e uso narrado; contrato atual não confirmado. Escopo F2.6 e fontes abaixo. |
+| SOFIA | Sistema operacional de todo o ecossistema MeshWave, responsável por sua camada cognitiva e orquestral; sua denominação é Sistema de Orquestração Federada de Inteligências Artificiais. | Definição conceitual expressa pelo responsável em 2026-12-16; implementação integral e contratos operacionais permanecem não confirmados. |
 | `task_blocks` | Tabela/log sequencial proposto para registrar plano, progresso, problemas e passagem de contexto entre agentes; “blockchain” é analogia usada no transcript. | Proposta em F2.6-05; schema, persistência, integridade e implementação não confirmados. |
 | Missão/tarefa | Unidade de trabalho que seria consultada, reivindicada, executada, reportada e finalizada. | Procedimentos variam; schema e lifecycle não confirmados. |
 | Tarefa-mãe / filha | Relação de decomposição atribuída ao RH, com referência histórica a `parent_task_id`. | Diagnóstico/proposta do checkpoint F2.6; sem contrato/API validado. |
@@ -1360,3 +1362,33 @@ Diretriz conceitual/operacional aprovada pelo responsável em 2026-12-14. Não d
 - [DEC-BCE-023 — Menos é mais: proporcionalidade, suficiência e uso consciente de recursos](../REGISTRO_DECISOES.md#dec-bce-023--menos-e-mais-proporcionalidade-suficiencia-e-uso-consciente-de-recursos).
 - [DOM-06 §19.24 — TR como otimizador da solicitação, autonomia do BP e Oráculo evolutivo](#1924-tr-como-otimizador-da-solicitacao-autonomia-do-bp-e-oraculo-evolutivo-2026-12-03).
 - [Protocolo de recontextualização e continuidade](../../PROTOCOLO_RECONTEXTUALIZACAO.md).
+
+## 19.27 SOFIA como sistema operacional do ecossistema MeshWave e evolução progressiva — 2026-12-16
+
+**Classificação:** definição conceitual expressa pelo responsável. Atualiza o posicionamento institucional de SOFIA e a relação entre sistema, interface e produtos; não declara a arquitetura integral implementada.
+
+### Definição e fronteiras
+
+SOFIA é o **sistema operacional de todo o ecossistema MeshWave**. Sua denominação é Sistema de Orquestração Federada de Inteligências Artificiais, e sua função sistêmica é concentrar a camada cognitiva e orquestral: interpretar intenções, coordenar operações e integrar progressivamente os módulos e capacidades do ecossistema.
+
+O **SCP (SofiaControlPanel) é a interface de interação do usuário com SOFIA**, não o sistema completo. A interface expõe e conduz a interação com o sistema operacional; não deve ser usada como sinônimo de SOFIA nem como limite de sua arquitetura.
+
+A MeshWave possui também uma camada física/de infraestrutura, distinta da camada cognitiva e orquestral de SOFIA. A existência da visão integrada não significa que a infraestrutura física ou todos os mecanismos de orquestração já estejam implementados.
+
+### Evolução progressiva de produto
+
+A evolução comercial e funcional é incremental:
+
+1. **SWE — primeiro produto comercial:** estágio inicial independente, focado em extração e consolidação de conteúdo externo na BBC. Não representa SOFIA completa nem sua interface final.
+2. **SCP/interface de SOFIA com WE integrado:** estágio seguinte, em que o usuário passa a interagir com o sistema por sua interface e o Web Extractor integra-se ao fluxo.
+3. **Agregação progressiva de módulos:** SCur, SVec, Oráculo e demais capacidades são incorporados por etapas, sem presumir que estejam todos disponíveis no primeiro estágio.
+
+O SWE permanece um produto independente comercializável e pode também integrar SOFIA como componente. Sua evolução para componente integrado não elimina sua identidade de produto nem autoriza tratar módulos futuros como já existentes.
+
+### AS-IS / TO-BE e limites
+
+**AS-IS documental:** DOM-06 consolida evidências históricas de missões, agentes, API e persistência, com lacunas significativas de contrato, execução e implantação. A definição institucional acima foi expressa em 2026-12-16; não decorre de auditoria de código nesta atualização.
+
+**TO-BE conceitual:** SOFIA opera como sistema operacional do ecossistema; SCP é sua interface; SWE é o primeiro produto comercial e componente inicial de extração/consolidação BBC; os demais módulos são agregados progressivamente.
+
+Permanecem pendentes a arquitetura de integração entre SCP e o núcleo SOFIA, contratos de módulos, implantação, execução ponta a ponta, persistência e validação funcional. Não inferir que a definição de sistema operacional prove que o sistema esteja operacional.
