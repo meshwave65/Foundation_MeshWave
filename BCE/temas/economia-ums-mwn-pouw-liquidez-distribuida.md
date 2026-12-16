@@ -2,7 +2,7 @@
 
 **Tipo de documento:** registro conceitual e arquitetural  
 **Data de elaboração:** 2026-10-25  
-**Última atualização:** 2026-12-06  
+**Última atualização:** 2026-12-16  
 **Estado:** consolidação de conclusões conceituais discutidas; não constitui especificação final nem comprovação de implementação  
 **Escopo:** princípios de remuneração por trabalho útil, contabilização em UMS, conversão e circulação de MWN, gestão automática de saldos e integridade econômica.
 
@@ -617,3 +617,32 @@ O dashboard deverá distinguir claramente: saldo efetivo de UMS; saldo efetivo d
 8. Dashboard comparativo é uma experiência informativa futura e não implica operação financeira.
 
 **Limite de implementação:** serviço BACEN, cache, snapshots de aquisição, séries históricas e dashboard ainda precisam ser verificados/implementados no código e banco; esta decisão documental não afirma que já existam.
+
+## 22. Contribuição mínima da rede, contribuição voluntária e reconhecimento em UMS — 2026-12-16
+
+**Classificação:** princípio econômico-operacional conceitual expresso pelo responsável. Não constitui regra técnica implementada nem validação jurídica/tributária.
+
+### 22.1 Parcela mínima compulsória
+
+Todo Meshwalker contribui para a própria existência e funcionamento da rede com pelo menos **1% de armazenamento e 1% de capacidade de processamento**. Essa parcela mínima pertence à rede e não gera UMS individual ao participante.
+
+A contribuição mínima é uma obrigação constitutiva de participação, distinta de uma prestação voluntária remunerada. Não deve ser contabilizada como crédito individual apenas por existir ou ser exigida como condição de participação.
+
+### 22.2 Contribuições voluntárias adicionais
+
+Além da parcela mínima, o Meshwalker pode disponibilizar voluntariamente percentuais ou capacidades adicionais, incluindo armazenamento, CPU, GPU, processamento, conectividade, sensores, câmeras e dispositivos IoT. A contribuição adicional pode gerar UMS ao participante, de acordo com os critérios de utilidade, aferição, qualidade, disponibilidade e integridade econômica do PoUW.
+
+A capacidade declarada ou reservada não basta, por si só, para gerar UMS. O reconhecimento deve corresponder à contribuição efetivamente prestada e útil, conforme regras que ainda precisam ser especificadas.
+
+### 22.3 Provedor e consumidor na mesma unidade econômica
+
+O Meshwalker é simultaneamente provedor e consumidor da rede. A condição de provedor não depende de saldo líquido positivo, nem a condição de consumidor depende de ausência de contribuição. A contabilização deve preservar a origem dos eventos de oferta e consumo e consolidar os efeitos econômicos segundo a carteira unificada por DID definida no DOM-22.
+
+Mesmo um dispositivo fixo pode consumir UMS ao manter conexão, anunciar presença e transmitir pacotes. Pode também contribuir com recursos e obter saldo líquido superavitário. O detalhe da tarifação desses eventos, as exceções e os critérios de aferição permanecem pendentes.
+
+### 22.4 Relações e limites
+
+- [DOM-01 §14.3 — Contribuição mínima e contribuição voluntária](visao-geral-ecossistema-meshwave.md#143-contribuicao-minima-e-contribuicao-voluntaria) é a fonte canônica do princípio institucional.
+- [DOM-22 — Economia centrada no MeshWalker e carteira unificada](economia-centrada-no-meshwalker-carteira-unificada.md) define a unidade de contabilização por DID.
+- [DOM-24 — Cooperativa de capacidade computacional e contribuição voluntária de agentes](cooperativa-capacidade-computacional-agentes-ums.md) permanece específica à contribuição de agentes/serviços de IA.
+- A base de cálculo do percentual, a medição, a cobrança/consumo de UMS, a contabilização, a política de retirada e a implementação permanecem pendentes.
