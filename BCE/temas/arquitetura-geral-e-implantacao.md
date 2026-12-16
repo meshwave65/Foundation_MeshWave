@@ -253,7 +253,7 @@ Referência: [DOM-23 — Aferição de Serviços, Qualidade e Privacidade por Ad
 
 ## 15. Atualização conceitual — arquitetura de orquestração heterogênea (2026-12-16)
 
-**Classificação:** arquitetura-alvo conceitual expressa pelo responsável; não representa implantação verificada. A definição institucional está no [DOM-01 §14](visao-geral-ecossistema-meshwave.md#14-atualizacao-conceitual--identidade-da-meshwave-e-principio-be-the-network-2026-12-16).
+**Classificação:** arquitetura-alvo conceitual expressa pelo responsável; não representa implantação verificada. A definição institucional está no [DOM-01 §14](visao-geral-ecossistema-meshwave.md).
 
 ### 15.1 Princípio arquitetural
 
