@@ -2,7 +2,7 @@
 
 **Tipo:** princípio arquitetural e econômico informado pelo responsável  
 **Data de registro:** 2026-11-05  
-**Estado:** conceito registrado; especificação técnica e implementação não verificadas  
+**Estado:** conceito registrado; atualização conceitual de 2026-12-16; especificação técnica e implementação não verificadas  
 **Escopo:** relação entre DID, MeshWalker, nós/equipamentos agregados e contabilização de UMS.
 
 ## 1. Princípio central
@@ -88,3 +88,13 @@ A especificação técnica deverá definir, entre outros pontos: esquema de asso
 - [Arquitetura geral e implantação](arquitetura-geral-e-implantacao.md)
 - [Registro de decisões curatoriais](../REGISTRO_DECISOES.md)
 - [DOM-24 — Cooperativa de capacidade computacional e contribuição voluntária de agentes](cooperativa-capacidade-computacional-agentes-ums.md#3-modelo-conceitual-de-funcionamento) — referência para a relação entre participantes, contribuição de agentes e capacidade coletiva; detalhes permanecem no DOM-24.
+
+## 9. MeshWalker como provedor e consumidor permanente — 2026-12-16
+
+O Meshwalker é sempre, simultaneamente, provedor e consumidor da rede. A contribuição mínima compulsória de pelo menos 1% de armazenamento e 1% de capacidade de processamento pertence à rede e não gera UMS individual. Capacidades voluntárias adicionais podem gerar UMS segundo os critérios PoUW e de aferição.
+
+A carteira unificada por DID consolida os eventos econômicos dos nós associados, preservando a origem de cada contribuição e consumo. Um nó pode ser superavitário e outro consumidor; a condição econômica é consolidada no Meshwalker, sem transformar cada equipamento em titular independente de UMS.
+
+Até mesmo um dispositivo fixo pode consumir UMS ao manter conectividade, anunciar presença e transmitir pacotes, ainda que também ofereça recursos e termine com saldo líquido positivo. A definição completa da parcela mínima, das contribuições voluntárias e dos limites de remuneração está na fonte canônica [DOM-20 §22](economia-ums-mwn-pouw-liquidez-distribuida.md#22-contribuicao-minima-da-rede-contribuicao-voluntaria-e-reconhecimento-em-ums--2026-12-16).
+
+**Limite:** esta atualização é conceitual. Não confirma que associação DID↔nós, carteira unificada, medição da parcela mínima, contabilização ou ledger estejam implementados.
