@@ -95,6 +95,6 @@ O Meshwalker é sempre, simultaneamente, provedor e consumidor da rede. A contri
 
 A carteira unificada por DID consolida os eventos econômicos dos nós associados, preservando a origem de cada contribuição e consumo. Um nó pode ser superavitário e outro consumidor; a condição econômica é consolidada no Meshwalker, sem transformar cada equipamento em titular independente de UMS.
 
-Até mesmo um dispositivo fixo pode consumir UMS ao manter conectividade, anunciar presença e transmitir pacotes, ainda que também ofereça recursos e termine com saldo líquido positivo. A definição completa da parcela mínima, das contribuições voluntárias e dos limites de remuneração está na fonte canônica [DOM-20 §22](economia-ums-mwn-pouw-liquidez-distribuida.md#22-contribuicao-minima-da-rede-contribuicao-voluntaria-e-reconhecimento-em-ums--2026-12-16).
+Até mesmo um dispositivo fixo pode consumir UMS ao manter conectividade, anunciar presença e transmitir pacotes, ainda que também ofereça recursos e termine com saldo líquido positivo. A definição completa da parcela mínima, das contribuições voluntárias e dos limites de remuneração está na fonte canônica [DOM-20 §22](economia-ums-mwn-pouw-liquidez-distribuida.md).
 
 **Limite:** esta atualização é conceitual. Não confirma que associação DID↔nós, carteira unificada, medição da parcela mínima, contabilização ou ledger estejam implementados.
