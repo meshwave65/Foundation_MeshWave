@@ -304,7 +304,7 @@ Estes documentos são materiais de projeto para preparação e diálogo; não s�
 
 ## Atualização lateral — definição MeshWave e princípio *Be the Network* (2026-12-16)
 
-- **Decisão:** [DEC-BCE-024](REGISTRO_DECISOES.md#dec-bce-024--definir-meshwave-como-orquestradora-de-conexoes-e-recursos-sob-o-principio-be-the-network).
+- **Decisão:** [DEC-BCE-024](REGISTRO_DECISOES.md).
 - **Fonte canônica institucional:** [DOM-01 §14](temas/visao-geral-ecossistema-meshwave.md#14-atualizacao-conceitual--identidade-da-meshwave-e-principio-be-the-network-2026-12-16).
 - **Arquitetura:** [DOM-02 §15](temas/arquitetura-geral-e-implantacao.md#15-atualizacao-conceitual--arquitetura-de-orquestracao-heterogenea-2026-12-16).
 - **Economia do participante:** DOM-20 §22, DOM-22 §9 e DOM-24 §13 delimitam contribuição mínima, contribuições voluntárias, carteira por DID e contribuição específica de agentes.
