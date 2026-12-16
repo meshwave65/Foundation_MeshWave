@@ -9,7 +9,7 @@
 | Status global | `EM_ANDAMENTO — FASE 3: Curadoria profunda` |
 | Prioridade de produto/execução 2026-12-02 | Estabilizar e comprovar o pipeline do SCP com uma missão real ponta a ponta antes de implementar lógica na UI SOFIA. Primeiro auditar fluxo, contratos, eventos, persistência e logs atuais; corrigir uma causa por vez, sem simular estados ou contornar o processo. Critério e salvaguardas: DOM-06 §19.22 / DEC-BCE-019. Isto não altera a fila de curadoria F3.3 nem o escopo de MISSION_0030. |
 | Auditoria read-only do pipeline 2026-12-02 | Primeira leitura de `main` em SofiaControlPanel; DOM-06 §19.23 / checkpoint `2026-12-02_auditoria-estatica-inicial-pipeline-scp.md`. Confirmado no código: claim transacional muda STAGED→PROGRESS antes do POST Manus e da persistência do `manusTaskId`; testes examinados usam mocks. Próximo passo é reconciliar trigger Supabase e logs Render para uma tentativa identificável. Nenhum código/banco/serviço alterado. |
-| Última atualização | 2026-12-14 — atualização lateral SOFIA: DOM-06 §19.26 / DEC-BCE-023 registra “Menos é mais”: proporcionalidade do TR e AP, FR como resultado esperado em qualquer formato, suficiência, economia de recursos e evolução incremental. Índice, decisão e checkpoint atualizados; fila principal F3.3 e pipeline operacional SCP não alterados. |
+| Última atualização | 2026-12-16 — atualização lateral MeshWave: DOM-01 v0.3.8 / DOM-02 v0.1.5 consolidam a definição como orquestradora de conexões e recursos heterogêneos e o princípio Be the Network; DOM-20 §22 / DOM-22 §9 registram a contribuição mínima sem UMS individual e o Meshwalker sempre provedor-consumidor; DOM-24 §13 delimita contribuição voluntária de agentes; DEC-BCE-024, índice e checkpoint publicados. Fila principal F3.3 e pipeline operacional SCP não alterados. |
 | Atualização lateral 2026-12-09 — SOFIA | DOM-06 v0.3.25 §19.25: proposta de capacidade coletiva distribuída; inventário de capacidades e provedores; separação entre delegação de missão e delegação de operação; avaliação de especialização por evidências; OR/FOR próprios dos provedores e do agente responsável; feedback contextual do operador; ciclo de aprimoramento orientado pelo Oráculo/BCE. Checkpoint `BCE/sessoes/2026-12-09_orquestracao-federada-capacidades-evolucao.md`; índice atualizado. Classificado como proposta, não implementação. Nenhuma alteração no SCP, banco, despacho, permissões ou produção; prioridade da tarefa SCP e fila F3.3 preservadas. |
 | Atualização lateral 2026-11-08 | DOM-23 — módulo conceitual de aferição opcional de serviços, qualidade e privacidade por adesão documentado e indexado; integração ao roadmap e PoUW/UMS; nenhuma fonte bruta aberta e fila F3.3 preservada. Checkpoint `BCE/sessoes/2026-11-08_dom23-afericao-servicos.md`. |
 | Atualização lateral 2026-12-01 | Modelo operacional SOFIA: Worker generalista assume Persona por missão e carrega Skills/ferramentas contextuais; agentes como abstração de visualização; ciclo OR/FOR/Oráculo. DOM-06 §19.21, DOM-02 v0.1.4, índice e checkpoint `BCE/sessoes/2026-12-01_modelo-operacional-sofia-e-comparacao-anthropic.md` publicados. Comparação com Anthropic permanece hipótese; arquivos da skill operacional referida continuam locais/não inspecionados. Tarefa principal MISSION_0030 / SCP-TASK-000054 — auditoria da exposição pública — registrada no checkpoint; F3.3 e seu próximo passo não foram alterados. |
@@ -49,6 +49,20 @@
 - DOM-25: oferta Genesis UMS, aquisição numerada, preferência por UMS, fila, opção societária/bônus e prazos.
 - DEC-BCE-022, índice e checkpoint `BCE/sessoes/2026-12-06_oferta-genesis-ums-e-referencia-economica.md` publicados.
 - Tarefa principal a retomar: apresentação da oferta no início da aba Investidores em `meshwave65/newsite`; nenhuma alteração no site nesta atualização.
+
+
+## Atualização lateral — 2026-12-16 — fundamentos MeshWave e *Be the Network*
+
+- DOM-01 v0.3.8: definição institucional atualizada para orquestração de conexões e recursos heterogêneos; princípio *Be the Network*; Meshwalker como unidade autônoma, sempre provedor e consumidor; contribuição mínima, contribuição voluntária, acesso à capacidade coletiva e relação complementar com provedores.
+- DOM-02 v0.1.5: arquitetura-alvo alinhada à orquestração de conectividade e recursos heterogêneos; C08 reconciliado conceitualmente. Seleção, roteamento, fallback/failover, QoS, contratos e integração permanecem sem especificação/validação.
+- DOM-20 §22: parcela mínima compulsória de 1% de armazenamento e 1% de processamento sem geração de UMS individual; capacidades voluntárias adicionais podem ser reconhecidas por PoUW.
+- DOM-22 §9: provedor-consumidor permanente e consolidação econômica por DID.
+- DOM-24 §13: escopo de agentes/serviços de IA preservado como categoria voluntária adicional.
+- DEC-BCE-024 e índice atualizados.
+- Commits de conteúdo: DOM-01 `51bcaab25386b638a6e0c06de0fd60fec3bb89ba`; DOM-02 `153df66f51d1e85a07477de6b9ac3a19a69ff1d1`; DOM-20 `8c8b36fda81567add980b9be86be2326d8b1509c`; DOM-22 `8399659e5db80f68ace576dcda082e9b80f08986`; DOM-24 `5fd36bb2eaac4b92ec45dbf0344fcd7b5e20554e`; decisão `729a8df1a4c7b49e68912c794c92b43a3bfbb1d0`; índice `d3de4efee76a86cac992304990445a09d12d327d`; checkpoint `411e7bf0c3a4e87ccf6a35325dd79fed65559570`.
+- Checkpoint: `BCE/sessoes/2026-12-16_fundamentos-meshwave-be-the-network.md`.
+- Nenhuma fonte bruta foi aberta ou alterada; nenhum código, serviço ou infraestrutura foi modificado.
+- A fila F3.3 permanece bloqueada em `MISSION_0011/F3.3-COORD-008`, aguardando seleção/aprovação formal de um único caminho físico. Esta atualização lateral não altera o próximo passo operacional.
 
 ## Como retomar em cinco minutos
 
