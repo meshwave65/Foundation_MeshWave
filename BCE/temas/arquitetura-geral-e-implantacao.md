@@ -6,15 +6,15 @@
 |---|---|
 | ID curatorial | `DOM-02` |
 | Status | `REVISÃO` — síntese conceitual; arquitetura, cronograma e implantação não validados |
-| Versão do documento | `0.1.4` |
-| Última atualização | `2026-12-01` |
+| Versão do documento | `0.1.5` |
+| Última atualização | `2026-12-16` |
 | Curador | `Manus — curadoria BCE MeshWave` |
 | Confiança geral | Média para a existência da proposta arquitetural; baixa para vigência, implantação e funcionamento |
 | Documento relacionado no índice | `BCE/INDICE_CURATORIAL.md` — DOM-02 |
 
 ## 1. Resumo executivo
 
-Há uma descrição técnica na raiz (`01_arquitetura_geral_meshwave.md`, rotulada “Sistema MeshWave Versão 1.0” e datada no próprio arquivo de 2025-05-21) que propõe cinco camadas — aplicação, rede mesh, otimização/IA distribuída, integração e segurança/blockchain — mais um controlador SDN logicamente centralizado e fisicamente distribuído. Ela lista tecnologias, responsabilidades e possíveis pontos de execução, mas não fornece implementação, especificações de interface nem um desenho de implantação executável.
+A descrição técnica histórica na raiz (`01_arquitetura_geral_meshwave.md`, rotulada “Sistema MeshWave Versão 1.0” e datada no próprio arquivo de 2025-05-21) propõe cinco camadas — aplicação, rede mesh, otimização/IA distribuída, integração e segurança/blockchain — mais um controlador SDN logicamente centralizado e fisicamente distribuído. Essa decomposição permanece como proposta histórica auditada, mas não é a arquitetura normativa vigente: em 2026-12-16, a definição conceitual passou a ser a orquestração oportunista de conexões e recursos heterogêneos, conforme DOM-01 §14. Ela lista tecnologias, responsabilidades e possíveis pontos de execução, mas não fornece implementação, especificações de interface nem um desenho de implantação executável.
 
 As imagens associadas a duas fontes de `KNOWLEDGE/` mostram principalmente **um roadmap por segmentos e fases**, não uma arquitetura implantada. Esse roadmap distribui itens entre quatro fases e uma escala temporal aproximada de 2025 a 2032. Uma captura textual ainda afirma que existiria um módulo Python de prova de conceito e descreve a transição de um protótipo para a Fase 2, mas nenhum código, commit, build ou resultado correspondente está anexado às fontes examinadas. Os conteúdos de “módulos faltantes” relatam a preparação de roteiros explicativos; os próprios roteiros não foram localizados nos artefatos da fonte.
 
@@ -178,7 +178,7 @@ O usuário identificou o desenho CLA como referência visual para continuidade, 
 | C05 | Cronologia do roadmap não está reconciliada com a captura sobre Fase 1 até meados de 2026/Fase 2 em 2026–2027. | `165052/FULL.png` e figura `174348/img_000.jpg` | Risco de usar datas diferentes como compromisso. | Confirmar baseline, datas de início/fim, predecessoras, duração e estado real. |
 | C06 | Transcrição relata roteiros concluídos/`8/8`, mas nomes, fases e arquivos disponíveis não reconciliam. | `174348/content.txt`, anexos enumerados | Pode haver incompletude do material ou texto de interface/entrega sem artefato. | Localizar os roteiros originais e registrar hashes/revisões; não inferir completude. |
 | C07 | A imagem CLA não tem legenda nem referência espacial. | `165701/img_000.jpg`, captura `FULL.png`; classificação direta `BCE/fontes/CLASSIFICACAO_F3_1_DOM01_E003.md` | Não se sabe se as células representam Geohash, cache, níveis de CLA/CPA ou outra indexação; impossível reproduzir rota. | Recuperar a planilha e o `previous_task_context.md` citados ou obter definição técnica e teste; confirmar a identidade do arquivo de imagem citado no replay. |
-| C08 | Fallback celular/LEO e princípio “sem infraestrutura de operadoras” não têm política de prioridade definida. | Documento raiz e DOM-01 L001-01 | Pode afetar custo, conectividade, privacidade e autonomia. | Definir modos de operação, condições de fallback e dependências externas em DOM-03/DOM-15. |
+| C08 | A formulação histórica de fallback celular/LEO e de operação “sem infraestrutura de operadoras” não representa a definição conceitual vigente; políticas de seleção e prioridade continuam sem especificação. | Documento raiz e DOM-01 L001-01; atualização conceitual DOM-01 §14 (2026-12-16) | A leitura antiga excluía indevidamente provedores/operadoras de uma arquitetura que agora prevê integração cooperativa e heterogênea. | Considerar enlaces e recursos próprios, de participantes e de terceiros; especificar em DOM-03/DOM-15 seleção, prioridade, custo, qualidade, failover e limites contratuais. |
 | C09 | Há um campo de contato pessoal no cabeçalho do documento arquitetural da raiz. | `01_arquitetura_geral_meshwave.md` | Dado não necessário para a síntese e potencialmente inadequado para redistribuição. | O valor não foi reproduzido nesta BCE; revisar necessidade de exposição no documento-fonte com o responsável. |
 | C10 | Sigla MCP é usada para computação de borda, sem contrato ou glossário. | `01_arquitetura_geral_meshwave.md` | Ambiguidade de camada/servidor e risco de interpretação errada. | Confirmar significado e terminologia normativa com fonte técnica. |
 | C11 | L002-03 afirma conclusão de roteiros e apresenta horizontes/fases, mas não entrega os roteiros nem evidência de implantação. | L002-03; `CLASSIFICACAO_F3_1_L002-03.md` | Risco de converter roadmap em inventário de componentes e cronograma aprovado. | Localizar roteiros versionados, critérios de aceite, código, testes e deployment; manter os módulos como proposta. |
@@ -250,3 +250,48 @@ A aferição individual depende da adesão do cliente. Sem adesão, a telemetria
 Referência: [DOM-23 — Aferição de Serviços, Qualidade e Privacidade por Adesão](afericao-servicos-qualidade-e-privacidade.md).
 
 **Classificação:** proposta conceitual de roadmap, sem fase, cronograma, protocolo final, comissão constituída ou implementação confirmada. Não altera o roadmap gráfico/horizonte temporal anteriormente registrado como não validado.
+
+## 15. Atualização conceitual — arquitetura de orquestração heterogênea (2026-12-16)
+
+**Classificação:** arquitetura-alvo conceitual expressa pelo responsável; não representa implantação verificada. A definição institucional está no [DOM-01 §14](visao-geral-ecossistema-meshwave.md#14-atualizacao-conceitual--identidade-da-meshwave-e-principio-be-the-network-2026-12-16).
+
+### 15.1 Princípio arquitetural
+
+A arquitetura deve ser entendida como uma **orquestração de conexões e recursos**, não como uma rede mesh de topologia fixa ou como uma infraestrutura integralmente possuída pela MeshWave. A rede pode compor enlaces heterogêneos e utilizar mais de uma tecnologia em paralelo quando isso for adequado à necessidade e às políticas aplicáveis.
+
+As tecnologias candidatas incluem Bluetooth, Wi-Fi Direct, Wi-Fi, fibra, GSM/celular, RF e satélite. Nenhuma tecnologia ou combinação é declarada como transporte obrigatório ou já implantado. A rede mesh permanece uma topologia possível entre outras.
+
+### 15.2 Planos de conectividade e recursos
+
+A orquestração conceitual deve considerar pelo menos duas dimensões relacionadas, mas distintas:
+
+- **Conectividade:** enlaces, caminhos e tecnologias usados para transportar dados entre dispositivos, serviços e provedores.
+- **Recursos:** armazenamento, processamento, CPU/GPU, serviços, sensores, câmeras e dispositivos IoT que podem ser disponibilizados ou consumidos pelos participantes e provedores.
+
+Uma mesma entidade pode oferecer conectividade e recursos, consumir capacidades da rede ou desempenhar ambas as funções. O inventário, a descoberta, a autorização, a seleção, a alocação, a aferição e a contabilização desses elementos são responsabilidades arquiteturais a especificar; os nomes e componentes de software para realizá-las não estão aprovados por esta atualização.
+
+### 15.3 Critérios de orquestração
+
+A escolha de enlaces e recursos não deve ser reduzida à distância geográfica ou à preferência por uma tecnologia. Entre os atributos candidatos estão disponibilidade, qualidade, latência, largura de banda, perda de pacotes, energia, custo, segurança, privacidade, resiliência, redundância, compatibilidade e políticas de cada provedor.
+
+A arquitetura pode compor mais de um enlace ou provedor em uma conexão lógica. Regras de seleção, pesos, prioridades, negociação, transição, fallback e failover permanecem pendentes de especificação e teste. Não se presume que a combinação simultânea, a troca automática ou a continuidade já funcionem.
+
+### 15.4 Integração com provedores e soluções existentes
+
+A camada física pode integrar soluções próprias, projetos open source e serviços comerciais de terceiros. A estratégia é evitar reinventar componentes disponíveis e manter adaptadores/interfaces que permitam substituir ou complementar provedores sem acoplamento definitivo.
+
+AWS, operadoras e outros provedores podem atuar como participantes da rede: disponibilizar capacidade excedente e, em contrapartida, acessar capacidade adicional quando necessário. Isso é cooperação e extensão de capacidade, não substituição obrigatória da infraestrutura existente. A MeshWave coordena o uso autorizado; não adquire automaticamente controle sobre os recursos, não garante a disponibilidade de terceiros e não elimina a necessidade de contratos, capacidade dedicada ou SLAs.
+
+### 15.5 Revisão da interpretação histórica C08
+
+A formulação “sem infraestrutura de operadoras” e a apresentação de fallback celular/LEO como única relação com infraestrutura externa são preservadas como histórico da proposta anterior, mas deixam de definir a arquitetura-alvo. A integração com redes e provedores externos é compatível com a visão atual e pode ser parte constitutiva da orquestração.
+
+A resolução conceitual de C08 não resolve as questões técnicas que motivaram o conflito. Permanecem em aberto: seleção e priorização de múltiplos enlaces; coordenação de recursos; descoberta e autorização; roteamento; fallback/failover; custos; QoS; segurança; privacidade; políticas dos provedores; contratos e aferição. Essas questões devem ser detalhadas nos DOM-03, DOM-11, DOM-14 e DOM-15.
+
+### 15.6 Limites AS-IS / TO-BE
+
+**AS-IS constatado nesta BCE:** existe uma especificação histórica em prosa e um roadmap gráfico por fases; a amostra auditada não demonstrou código executável, topologia implantada, integração com operadoras/provedores, contratos de conectividade, mecanismo de orquestração ou testes reproduzíveis.
+
+**TO-BE conceitual:** orquestração dinâmica e oportunista de conectividade e recursos heterogêneos, com participantes e provedores próprios/terceiros, composição substituível e acesso coletivo a capacidades autorizadas.
+
+A aprovação conceitual desta visão não promove qualquer elemento a implementado, implantado, executado, testado ou validado.
