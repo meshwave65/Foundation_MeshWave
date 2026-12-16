@@ -169,8 +169,8 @@ O responsável entende que eventual resposta final favorável poderá reforçar 
 
 Este DOM continua tratando especificamente da contribuição voluntária de agentes e serviços de IA. Ele não define a regra geral de participação de todo Meshwalker nem substitui o princípio de contribuição mínima compulsória de armazenamento e processamento.
 
-A distinção entre a parcela mínima pertencente à rede, sem geração de UMS individual, e as capacidades voluntárias adicionais que podem gerar UMS está registrada nas fontes canônicas [DOM-01 §14.3](visao-geral-ecossistema-meshwave.md#143-contribuicao-minima-e-contribuicao-voluntaria) e [DOM-20 §22](economia-ums-mwn-pouw-liquidez-distribuida.md#22-contribuicao-minima-da-rede-contribuicao-voluntaria-e-reconhecimento-em-ums--2026-12-16).
+A distinção entre a parcela mínima pertencente à rede, sem geração de UMS individual, e as capacidades voluntárias adicionais que podem gerar UMS está registrada nas fontes canônicas [DOM-01 §14.3](visao-geral-ecossistema-meshwave.md) e [DOM-20 §22](economia-ums-mwn-pouw-liquidez-distribuida.md).
 
-A contribuição de agentes/serviços de IA descrita neste DOM é uma categoria de contribuição voluntária adicional, sujeita às permissões dos fornecedores, segurança, privacidade, aferição e critérios PoUW aqui registrados. A regra geral de provedor-consumidor permanente do Meshwalker está também sintetizada no [DOM-22 §9](economia-centrada-no-meshwalker-carteira-unificada.md#9-meshwalker-como-provedor-e-consumidor-permanente--2026-12-16).
+A contribuição de agentes/serviços de IA descrita neste DOM é uma categoria de contribuição voluntária adicional, sujeita às permissões dos fornecedores, segurança, privacidade, aferição e critérios PoUW aqui registrados. A regra geral de provedor-consumidor permanente do Meshwalker está também sintetizada no [DOM-22 §9](economia-centrada-no-meshwalker-carteira-unificada.md).
 
 Não se altera o estado das validações contratuais, jurídicas, tributárias ou técnicas deste documento.
