@@ -42,6 +42,16 @@ Nenhuma fonte bruta em `KNOWLEDGE/` foi aberta; portanto, não houve necessidade
 | `BCE/REGISTRO_DECISOES.md` | DEC-BCE-024 | `729a8df1a4c7b49e68912c794c92b43a3bfbb1d0` |
 | `BCE/INDICE_CURATORIAL.md` | Índice e referências cruzadas atualizados | `d3de4efee76a86cac992304990445a09d12d327d` |
 
+## Correção de referências internas
+
+Após a persistência inicial, os links cruzados desta atualização foram normalizados para apontar aos arquivos canônicos sem âncoras dependentes de acentuação. Commits corretivos:
+- DOM-02: `c9dbbaddd4677b9d76ba7608342cab2a42542124`
+- DOM-20: `db30eff7179c013c4998f021ccf3e7307801309b`
+- DOM-22: `1433870af40f43b0eaaa6718506496dddb8106a5`
+- DOM-24: `6c5da70e09fd33ad6d4cdee28bd770213eab6b76`
+- Registro de decisões: `ec339570c610004d53bf4417cffcc0663ef194ef`
+- Índice: `7c7909d00cb326a9d4bd3d521ab1e44edb7bc317`
+
 ## Limites e pendências
 
 - Os conceitos foram registrados como decisões conceituais; não houve auditoria de código, rede, dispositivos, infraestrutura, serviços de terceiros ou contratos.
