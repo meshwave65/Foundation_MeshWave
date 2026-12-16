@@ -52,6 +52,15 @@ Após a persistência inicial, os links cruzados desta atualização foram norma
 - Registro de decisões: `ec339570c610004d53bf4417cffcc0663ef194ef`
 - Índice: `7c7909d00cb326a9d4bd3d521ab1e44edb7bc317`
 
+## Atualização complementar — fronteira SOFIA/SCP e evolução de produto
+
+A conferência de consistência revelou que o DOM-08 ainda descrevia SOFIA como interface do SCP e DOM-06 a descrevia de forma mais restrita como serviço/oráculo. A definição vigente foi corrigida nos documentos canônicos:
+
+- DOM-06 v0.3.27, §19.27: SOFIA é o sistema operacional do ecossistema MeshWave; SCP é a interface; SWE é o primeiro produto comercial e os módulos são agregados progressivamente. Commit `50b59e7fbd23cf920708264d87c5243ddc0d4589`.
+- DOM-08 v0.2.1: a experiência conversacional e os painéis EM/CT/DV são a interface provida pelo SCP, não a totalidade de SOFIA. Commit `048b6d97c7dbe12aca86353ba02b0be8501cdeae`.
+- DEC-BCE-024 complementada para registrar a relação SOFIA/SCP/SWE. Commit `578dea7db0c0bb7e9c60733be2f152678c236b6d`.
+- Índice atualizado para refletir as versões e fronteiras atuais. Commit `71057f46273336fd28b3ed197a64bac80e5d31d4`.
+
 ## Limites e pendências
 
 - Os conceitos foram registrados como decisões conceituais; não houve auditoria de código, rede, dispositivos, infraestrutura, serviços de terceiros ou contratos.
