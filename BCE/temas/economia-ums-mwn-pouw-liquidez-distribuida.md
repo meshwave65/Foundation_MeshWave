@@ -642,7 +642,7 @@ Mesmo um dispositivo fixo pode consumir UMS ao manter conexão, anunciar presen�
 
 ### 22.4 Relações e limites
 
-- [DOM-01 §14.3 — Contribuição mínima e contribuição voluntária](visao-geral-ecossistema-meshwave.md#143-contribuicao-minima-e-contribuicao-voluntaria) é a fonte canônica do princípio institucional.
+- [DOM-01 §14.3 — Contribuição mínima e contribuição voluntária](visao-geral-ecossistema-meshwave.md) é a fonte canônica do princípio institucional.
 - [DOM-22 — Economia centrada no MeshWalker e carteira unificada](economia-centrada-no-meshwalker-carteira-unificada.md) define a unidade de contabilização por DID.
 - [DOM-24 — Cooperativa de capacidade computacional e contribuição voluntária de agentes](cooperativa-capacidade-computacional-agentes-ums.md) permanece específica à contribuição de agentes/serviços de IA.
 - A base de cálculo do percentual, a medição, a cobrança/consumo de UMS, a contabilização, a política de retirada e a implementação permanecem pendentes.
