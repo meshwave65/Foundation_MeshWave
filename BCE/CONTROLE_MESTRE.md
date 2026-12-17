@@ -664,3 +664,11 @@ A nomenclatura oficial é direcional e assimétrica: **conversão** significa UM
 - **PoUW:** nenhum participante recebe UMS pela mera inclusão em um grupo; é necessário trabalho útil efetivamente executado e tecnicamente válido.
 - **Pendências:** critérios e acionamento da contingência, duração da sobreposição, seleção/composição, quórum e relação entre os processos.
 - **Limites:** atualização documental e conceitual. Não houve alteração de código, contrato, Gateway, consenso ou operação de emissão/queima MWN. O estado conhecido da blockchain MeshWave permanece rudimentar e sem consenso distribuído.
+
+
+## Atualização lateral — grupos independentes de autorização para cada operação MWN (2026-12-17)
+
+- **Fonte canônica:** [DOM-20 §26](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#26-grupos-de-autorizacao-independentes-para-cada-operacao-mwn--2026-12-17).
+- **Decisão:** [DEC-BCE-028](REGISTRO_DECISOES.md#dec-bce-028--grupos-independentes-de-autorizacao-para-cada-operacao-mwn).
+- **Complemento:** cada operação de 'mint' e cada operação de 'burn' terá grupo temporário próprio, selecionado dinamicamente e de forma independente, sem compartilhamento automático de composição. A DEC-BCE-027 continua definindo a separação preferencial entre consenso NECO e autorização MWN e a exceção contingencial já registrada.
+- **Limites:** atualização exclusivamente conceitual/documental. Não foram alterados código, contrato, Gateway, consenso ou mecanismos operacionais de emissão/queima MWN.
