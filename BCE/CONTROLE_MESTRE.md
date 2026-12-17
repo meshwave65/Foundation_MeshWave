@@ -654,3 +654,13 @@ A nomenclatura oficial é direcional e assimétrica: **conversão** significa UM
 - **Síntese:** autorização de `mint`/`burn` da MWN concebida em arquitetura híbrida, priorizando nós reais de Necowalkers e admitindo web services/VSNs como complemento. Identidade do validador é separada da infraestrutura executora. PoUW reconhece trabalho efetivamente executado e tecnicamente válido; convocação ou disponibilidade não remuneram por si.
 - **Pendências preservadas:** quórum, composição, seleção, substituição, prazos, remuneração, mecanismos criptográficos e relação com o protocolo geral de consenso NECO não foram definidos.
 - **Limites:** atualização exclusivamente documental e conceitual. Não houve alteração de código, contrato, Gateway, consenso, seleção operacional ou emissão/queima de MWN. O estado conhecido da blockchain MeshWave permanece rudimentar e sem consenso distribuído.
+
+
+## Atualização lateral — separação preferencial entre consenso NECO e autorização MWN (2026-12-17)
+
+- **Fonte canônica:** [DOM-20 §25](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#25-separacao-preferencial-entre-consenso-neco-e-autorizacao-de-operacoes-mwn--2026-12-17).
+- **Decisão:** [DEC-BCE-027](REGISTRO_DECISOES.md#dec-bce-027--separacao-preferencial-entre-consenso-neco-e-autorizacao-mwn).
+- **Complemento:** atualiza a DEC-BCE-026. A arquitetura híbrida e a prioridade a nós reais permanecem; acrescenta-se que consenso NECO e autorização MWN devem operar, como regra, com grupos distintos. Um nó validador NECO pode participar da autorização MWN apenas como contingência diante de insuficiência de Necowalkers reais elegíveis.
+- **PoUW:** nenhum participante recebe UMS pela mera inclusão em um grupo; é necessário trabalho útil efetivamente executado e tecnicamente válido.
+- **Pendências:** critérios e acionamento da contingência, duração da sobreposição, seleção/composição, quórum e relação entre os processos.
+- **Limites:** atualização documental e conceitual. Não houve alteração de código, contrato, Gateway, consenso ou operação de emissão/queima MWN. O estado conhecido da blockchain MeshWave permanece rudimentar e sem consenso distribuído.
