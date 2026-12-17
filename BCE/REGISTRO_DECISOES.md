@@ -321,3 +321,14 @@ O registro é conceitual; não confirma a implementação do DID único, agrega�
 - **PoUW:** a participação em qualquer grupo não gera UMS por si só. A remuneração depende de trabalho útil efetivamente executado e tecnicamente válido, conforme as regras gerais de PoUW.
 - **Pendências:** critérios de insuficiência, ativação e duração da exceção, composição e seleção dos grupos, quantidade de participantes, quórum, limiares e relação operacional entre a autorização MWN e o consenso NECO.
 - **Referência canônica:** [DOM-20 §25 — Separação preferencial entre consenso NECO e autorização de operações MWN](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#25-separacao-preferencial-entre-consenso-neco-e-autorizacao-de-operacoes-mwn--2026-12-17).
+
+
+### DEC-BCE-028 — Grupos independentes de autorização para cada operação MWN
+
+- **Data:** 2026-12-17
+- **Estado:** ADOTADA — diretriz conceitual; composição, critérios de seleção, quórum, protocolo e implementação pendentes.
+- **Decisão:** cada operação de 'mint' e cada operação de 'burn' da MWN deverá contar com seu próprio grupo temporário de autorização, selecionado dinamicamente e de forma independente. Haverá, portanto, grupos específicos para operações de 'mint' e grupos específicos para operações de 'burn', sem compartilhamento automático de composição nem autoridade permanente única para todas as operações.
+- **Relação com a DEC-BCE-027:** permanece a separação preferencial entre o consenso geral NECO e a autorização MWN, com sobreposição excepcional de validadores NECO somente na contingência já estabelecida por insuficiência de Necowalkers reais elegíveis. A arquitetura híbrida e a prioridade a nós reais permanecem.
+- **PoUW:** a seleção ou participação no grupo não gera UMS automaticamente. Somente trabalho útil efetivamente executado e tecnicamente válido pode ser reconhecido conforme as regras de PoUW.
+- **Pendências:** quantidade de participantes por operação, quórum, limiares, critérios de seleção e substituição, tratamento de indisponibilidade e eventual coincidência de participantes entre grupos de operações diferentes.
+- **Referência canônica:** [DOM-20 §26 — Grupos de autorização independentes para cada operação MWN](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#26-grupos-de-autorizacao-independentes-para-cada-operacao-mwn--2026-12-17).
