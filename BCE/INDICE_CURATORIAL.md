@@ -318,3 +318,11 @@ Estes documentos são materiais de projeto para preparação e diálogo; não s�
 - **Evolução de produto:** SWE é o primeiro produto comercial, inicialmente independente como extrator/consolidador BBC; WE integra-se progressivamente ao SCP e os módulos SCur, SVec e Oráculo são agregados por etapas.
 - **Decisão:** incluída na [DEC-BCE-024](REGISTRO_DECISOES.md), sem criar decisão ou DOM redundante.
 - **Estado:** definição conceitual registrada; integração, arquitetura interna e operação integral não verificadas.
+
+
+## Atualização lateral — autorização distribuída de operações MWN e validadores híbridos (2026-12-17)
+
+- **Fonte canônica:** [DOM-20 §24](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#24-autorizacao-distribuida-de-operacoes-mwn-e-prioridade-a-validadores-reais-2026-12-17).
+- **Decisão:** [DEC-BCE-026](REGISTRO_DECISOES.md#dec-bce-026--arquitetura-hibrida-de-validadores-para-autorizacao-de-operacoes-mwn).
+- **Diretriz:** priorizar nós reais de Necowalkers na execução de validações de operações MWN; admitir web services e VSNs como complemento; separar identidade do validador da infraestrutura executora; reconhecer UMS por PoUW somente quando houver trabalho efetivamente executado e resultado tecnicamente válido.
+- **Limites:** quórum, composição, seleção, substituição, remuneração, protocolo criptográfico e relação exata com o consenso geral NECO permanecem pendentes. Nenhuma implementação foi declarada.
