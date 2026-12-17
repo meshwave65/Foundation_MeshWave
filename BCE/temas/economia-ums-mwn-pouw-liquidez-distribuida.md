@@ -790,3 +790,22 @@ Para análise tributária, a externalização é proposta como marco econômico 
 - [§20 — Referência econômica dinâmica UMS/MWN e estoque soberano](#20-referencia-economica-dinamica-ums-mwn-e-estoque-soberano-2026-12-06).
 - [Consulta tributária UMS/MWN — tese e estado da consulta](consulta-rfb-ums-mwn-natureza-tributaria.md).
 - [DEC-BCE-021 — Isolamento operacional das UMS e circulação externa exclusivamente por MWN](../REGISTRO_DECISOES.md).
+
+
+### 24. Autorização distribuída de operações MWN e prioridade a validadores reais — 2026-12-17
+
+A autorização das operações de materialização externa (`mint`) e reconversão (`burn`) da MWN deverá considerar uma arquitetura híbrida de validação, integrada à lógica participativa e econômica da MeshWave.
+
+**Diretriz conceitual adotada:**
+
+1. **Prioridade a nós reais de Necowalkers:** a participação de nós físicos pertencentes a Necowalkers deve ser priorizada na execução das validações. Quando realizarem trabalho de validação efetivo, tecnicamente válido e comprovável, esses participantes poderão receber UMS segundo as regras de PoUW aplicáveis.
+2. **Infraestrutura virtual complementar:** web services, VSNs e outras infraestruturas virtuais poderão complementar a capacidade de validação e a continuidade operacional. Sua presença como instâncias de execução não as transforma automaticamente em participantes independentes nem lhes confere, por si só, identidade econômica própria.
+3. **Separação entre participante e executor:** a identidade reconhecida como validador pela MeshWave não precisa estar vinculada exclusivamente a uma máquina física específica. A execução poderá ocorrer em nó real ou infraestrutura virtual elegível, preservando a identificação do participante responsável e a comprovação da execução.
+4. **PoUW por trabalho realizado:** convocação, disponibilidade ou simples resposta não geram UMS por si mesmas. O reconhecimento depende da execução efetiva de uma validação e da produção de resultado tecnicamente válido, seja ele favorável ou contrário à solicitação avaliada.
+5. **Ciclo econômico demonstrável:** priorizar nós reais permite que a própria operação de autorização contribua para demonstrar um ciclo funcional do ecossistema: recursos de participantes, trabalho útil distribuído, reconhecimento PoUW em UMS e utilização dessas unidades nos serviços internos da MeshWave.
+
+A arquitetura híbrida deve buscar continuidade operacional sem substituir a participação econômica real dos Necowalkers por uma infraestrutura exclusivamente virtual. A infraestrutura virtual é complementar; não deve ser contabilizada automaticamente como diversidade ou independência de participantes.
+
+**Ainda não decidido:** quantidade de validadores por operação; quórum ou limiar de autorização; método de seleção e substituição; prazos e tratamento de indisponibilidade; se a autorização de `mint`/`burn` utilizará exatamente o mesmo conjunto e protocolo do consenso geral NECO ou um processo específico; mecanismos criptográficos e forma de agregação das autorizações; critérios de elegibilidade de web services e VSNs; e parâmetros de remuneração PoUW.
+
+**Limites e estado:** esta seção registra uma diretriz arquitetural conceitual. Não declara que a autorização distribuída de MWN, o consenso NECO, a seleção de validadores, a remuneração por essas operações ou a integração com o contrato ERC-20 estejam implementados. O estado técnico conhecido da blockchain MeshWave permanece rudimentar e sem consenso distribuído.
