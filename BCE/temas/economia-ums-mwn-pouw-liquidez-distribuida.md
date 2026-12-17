@@ -2,7 +2,7 @@
 
 **Tipo de documento:** registro conceitual e arquitetural  
 **Data de elaboração:** 2026-10-25  
-**Última atualização:** 2026-12-16  
+**Última atualização:** 2026-12-17  
 **Estado:** consolidação de conclusões conceituais discutidas; não constitui especificação final nem comprovação de implementação  
 **Escopo:** princípios de remuneração por trabalho útil, contabilização em UMS, conversão e circulação de MWN, gestão automática de saldos e integridade econômica.
 
@@ -132,7 +132,7 @@ Assim, o tamanho do saldo interno em UMS pode ser diferente do estoque de MWN em
 
 ## 5. Separação entre UMS interna e circulação externa por MWN
 
-A regra arquitetural vigente é mais restritiva do que a formulação inicial desta seção: UMS é pessoal, vinculada à carteira individual do Meshwalker e não circula entre carteiras de participantes. A UMS permanece integralmente no ambiente interno da MeshWave; para atravessar a fronteira externa, precisa ser convertida em MWN pelo Gateway MW-Ex. O ativo que circula fora do ecossistema é MWN, nunca UMS.
+A regra arquitetural vigente é mais restritiva do que a formulação inicial desta seção: UMS é pessoal, vinculada à carteira individual do Meshwalker e não circula entre carteiras de participantes. A UMS permanece integralmente no ambiente interno da MeshWave; para atravessar a fronteira externa, precisa ser convertida em MWN pelo Gateway Gateway. O ativo que circula fora do ecossistema é MWN, nunca UMS.
 
 O fluxo e os limites completos estão registrados na seção [19 — Isolamento operacional das UMS e pacote MWN](#19-isolamento-operacional-das-ums-e-pacote-mwn-2026-12-06).
 
@@ -219,9 +219,9 @@ Se o participante recebe moeda fiduciária pela venda efetiva de MWN ou por uma 
 4. **UMS é contabilização e utilidade interna:** representa valor reconhecido e utilizável dentro da economia da rede, vinculado à carteira individual do Meshwalker.
 5. **MWN é o ativo digital externo e transferível:** não é sinônimo de UMS nem da economia interna.
 6. **Isolamento da UMS:** UMS não circula entre carteiras de MeshWalkers e não atravessa a fronteira da MeshWave como UMS.
-7. **Conversão de fronteira:** a passagem de capacidade entre titulares exige conversão UMS→MWN no Gateway MW-Ex e transferência externa do MWN.
+7. **Conversão de fronteira:** a passagem de capacidade entre titulares exige conversão UMS→MWN no Gateway Gateway e transferência externa do MWN.
 8. **Reconversão no destino:** eventual reconversão MWN→UMS depende das funcionalidades e regras efetivamente disponíveis; não se presume uma capacidade não confirmada.
-9. **MW-Ex é gateway, não mercado interno:** não oferece livro de ofertas, matching, negociação entre participantes ou liquidação financeira de acordos privados.
+9. **Gateway é gateway, não mercado interno:** não oferece livro de ofertas, matching, negociação entre participantes ou liquidação financeira de acordos privados.
 10. **Materialização sob demanda:** UMS elegíveis podem permanecer no ambiente interno até que exista necessidade autorizada de conversão.
 11. **Gestão individual de UMS:** o participante pode optar por gestão manual ou automática, conforme as funcionalidades oferecidas.
 12. **Reserva pessoal antes do excedente:** em modo automatizado, somente UMS elegíveis após reservas e obrigações podem ser consideradas para conversão.
@@ -306,7 +306,7 @@ Não foram realizadas, como parte deste registro, validação de código, audito
 
 ## 13. Formulação histórica do módulo Mercado como exchange de fronteira — 2026-10-27 (SUPERADA EM 2026-12-06)
 
-**Estado histórico:** a formulação abaixo preserva a concepção discutida em 2026-10-27. Ela foi superada pela definição posterior do Gateway MW-Ex como fronteira técnica de conversão e transferência, sem mercado interno, livro de ofertas, matching, negociação ou liquidação financeira. Para a arquitetura vigente, prevalece a seção [19 — Isolamento operacional das UMS e pacote MWN](#19-isolamento-operacional-das-ums-e-pacote-mwn-2026-12-06). O texto histórico é mantido para rastreabilidade, não como descrição atual do produto.
+**Estado histórico:** a formulação abaixo preserva a concepção discutida em 2026-10-27. Ela foi superada pela definição posterior do Gateway Gateway como fronteira técnica de conversão e transferência, sem mercado interno, livro de ofertas, matching, negociação ou liquidação financeira. Para a arquitetura vigente, prevalece a seção [19 — Isolamento operacional das UMS e pacote MWN](#19-isolamento-operacional-das-ums-e-pacote-mwn-2026-12-06). O texto histórico é mantido para rastreabilidade, não como descrição atual do produto.
 
 ### 13.1 Posição arquitetural
 
@@ -453,46 +453,46 @@ Esta seção é apenas uma referência temática; não replica as definições d
 
 A UMS é uma unidade de utilidade e contabilização interna, pessoal e vinculada à carteira individual de cada Meshwalker. O titular utiliza suas UMS dentro do próprio ambiente MeshWave. Não existe mecanismo de transferência direta de UMS entre carteiras de diferentes participantes.
 
-A UMS não sai do ecossistema como UMS. Fora da fronteira MeshWave, não circula nem é apresentada como UMS. O que pode atravessar a fronteira é o ativo MWN, após a conversão realizada no Gateway MW-Ex.
+A UMS não sai do ecossistema como UMS. Fora da fronteira MeshWave, não circula nem é apresentada como UMS. O que pode atravessar a fronteira é o ativo MWN, após a conversão realizada no Gateway Gateway.
 
 A distinção é entre **uso/contabilização interna** e **circulação externa de ativo digital**. A utilização de UMS pelo próprio titular dentro da rede não representa circulação entre titulares.
 
 ### 19.2 O pacote MWN
 
-A imagem conceitual adotada é a de um pacote: a UMS não é transportada diretamente para fora de seu ambiente. Quando há necessidade de levar capacidade ou valor contabilizado a outro titular, o montante autorizado é convertido em MWN no Gateway MW-Ex. O pacote que atravessa a fronteira é MWN; a UMS permanece no ambiente interno, sem aparecer do lado externo.
+A imagem conceitual adotada é a de um pacote: a UMS não é transportada diretamente para fora de seu ambiente. Quando há necessidade de levar capacidade ou valor contabilizado a outro titular, o montante autorizado é convertido em MWN no Gateway Gateway. O pacote que atravessa a fronteira é MWN; a UMS permanece no ambiente interno, sem aparecer do lado externo.
 
 > **A UMS não atravessa a fronteira da MeshWave. Ela só pode chegar a outro titular depois de ser convertida e embalada em MWN. O que circula externamente é o pacote MWN, nunca a UMS.**
 
 ### 19.3 Fluxo entre titulares
 
 1. O Meshwalker de origem mantém UMS em sua carteira individual.
-2. Quando pretende transferir capacidade/valor a outro titular, a operação passa pelo Gateway MW-Ex.
+2. Quando pretende transferir capacidade/valor a outro titular, a operação passa pelo Gateway Gateway.
 3. O Gateway converte a quantidade autorizada de UMS em MWN, segundo as regras aplicáveis.
 4. O MWN é transferido no ambiente externo para a carteira de destino.
 5. O destinatário recebe MWN. A eventual reconversão MWN→UMS, para utilização no ambiente interno de destino, depende de funcionalidade efetivamente disponível e das regras vigentes; não se afirma aqui que toda transferência permita reconversão automática ou obrigatória.
 
 Não há transferência direta de UMS entre as carteiras individuais. A passagem de valor entre titulares ocorre pelo ativo externo MWN, e não por circulação interna de UMS.
 
-### 19.4 Natureza do Gateway MW-Ex
+### 19.4 Natureza do Gateway Gateway
 
-O MW-Ex é a porta/corredor de passagem entre o ambiente interno da MeshWave e o ambiente externo. Sua função, neste modelo, é executar a conversão autorizada e a interface técnica necessária à entrada/saída do ativo MWN.
+O Gateway é a porta/corredor de passagem entre o ambiente interno da MeshWave e o ambiente externo. Sua função, neste modelo, é executar a conversão autorizada e a interface técnica necessária à entrada/saída do ativo MWN.
 
-O MW-Ex **não é um mercado interno ou marketplace entre MeshWalkers**. O modelo descrito não inclui livro de ofertas, registro de intenções de compra e venda, matching de contrapartes, negociação de preços entre usuários ou mecanismo de liquidação financeira de acordos privados.
+O Gateway **não é um mercado interno ou marketplace entre MeshWalkers**. O modelo descrito não inclui livro de ofertas, registro de intenções de compra e venda, matching de contrapartes, negociação de preços entre usuários ou mecanismo de liquidação financeira de acordos privados.
 
-Se dois MeshWalkers desejarem realizar uma transação privada envolvendo MWN, negociam e acertam eventual contraprestação fora do ecossistema e por meios próprios. O MW-Ex não participa da negociação, não define o preço privado, não conhece necessariamente a causa da transferência e não executa a liquidação financeira do acordo. O sistema realiza a transferência técnica do ativo conforme as funcionalidades disponíveis.
+Se dois MeshWalkers desejarem realizar uma transação privada envolvendo MWN, negociam e acertam eventual contraprestação fora do ecossistema e por meios próprios. O Gateway não participa da negociação, não define o preço privado, não conhece necessariamente a causa da transferência e não executa a liquidação financeira do acordo. O sistema realiza a transferência técnica do ativo conforme as funcionalidades disponíveis.
 
 ### 19.5 Analogia dos quartos e do corredor
 
 Cada carteira individual pode ser comparada a um quarto de hotel. As UMS são recursos de utilidade que permanecem no quarto e podem ser utilizados por seu titular. Não há passagem direta de UMS de um quarto para outro.
 
-O Gateway MW-Ex é o corredor de circulação. Para levar capacidade de um titular a outro, ela é convertida e acondicionada em um pacote MWN, que atravessa o corredor e chega à carteira de destino. A UMS não sai do quarto nem circula pelo corredor como UMS.
+O Gateway Gateway é o corredor de circulação. Para levar capacidade de um titular a outro, ela é convertida e acondicionada em um pacote MWN, que atravessa o corredor e chega à carteira de destino. A UMS não sai do quarto nem circula pelo corredor como UMS.
 
 A analogia descreve a separação lógica entre os ambientes e os ativos; não substitui a especificação técnica de custódia, conversão, emissão, queima ou reconversão.
 
 ### 19.6 Estado e limites da definição
 
-- **Definido conceitualmente:** UMS pessoal e vinculada à carteira; ausência de transferência direta entre carteiras de participantes; UMS não sai nem circula externamente como UMS; conversão em MWN pelo Gateway MW-Ex; MWN é o ativo que atravessa a fronteira.
-- **Definido pelo responsável para o MW-Ex:** gateway de conversão/transferência, sem livro de ofertas, matching, marketplace interno ou liquidação financeira de negociações privadas.
+- **Definido conceitualmente:** UMS pessoal e vinculada à carteira; ausência de transferência direta entre carteiras de participantes; UMS não sai nem circula externamente como UMS; conversão em MWN pelo Gateway Gateway; MWN é o ativo que atravessa a fronteira.
+- **Definido pelo responsável para o Gateway:** gateway de conversão/transferência, sem livro de ofertas, matching, marketplace interno ou liquidação financeira de negociações privadas.
 - **Condicionado às funcionalidades vigentes:** reconversão de MWN em UMS na carteira de destino; não presumir disponibilidade, automatismo ou equivalência sem confirmação técnica.
 - **Não verificado nesta atualização:** auditoria de código, contratos de custódia, mecanismo de emissão/queima, taxas, limites, controles de autorização e demonstração ponta a ponta do fluxo em produção.
 - **Referência relacionada:** [DOM-24 — Cooperativa de capacidade computacional e contribuição voluntária de agentes](cooperativa-capacidade-computacional-agentes-ums.md), que mantém somente o contexto cooperativo e remete a esta seção para a definição canônica da fronteira UMS/MWN.
@@ -646,3 +646,147 @@ Mesmo um dispositivo fixo pode consumir UMS ao manter conexão, anunciar presen�
 - [DOM-22 — Economia centrada no MeshWalker e carteira unificada](economia-centrada-no-meshwalker-carteira-unificada.md) define a unidade de contabilização por DID.
 - [DOM-24 — Cooperativa de capacidade computacional e contribuição voluntária de agentes](cooperativa-capacidade-computacional-agentes-ums.md) permanece específica à contribuição de agentes/serviços de IA.
 - A base de cálculo do percentual, a medição, a cobrança/consumo de UMS, a contabilização, a política de retirada e a implementação permanecem pendentes.
+
+
+## 23. Ethereum como camada de materialização externa da MWN — 2026-12-17
+
+**Classificação:** estado conceitual e arquitetural consolidado pelo responsável nesta data. Não constitui especificação técnica final, parecer jurídico ou comprovação de implementação. As definições desta seção complementam os §§19–22 e prevalecem sobre formulações anteriores incompatíveis quanto ao momento de materialização externa.
+
+### 23.1 Finalidade econômica da UMS
+
+A UMS é uma unidade interna de utilidade e contabilização econômica do ecossistema MeshWave. Sua finalidade é reconhecer contribuições úteis e possibilitar capacidade operacional, consumo de serviços e acesso a recursos dentro do ecossistema.
+
+A MeshWave:
+- não oferece UMS para aquisição com moeda fiduciária;
+- não promete preço, valorização, liquidez ou resgate financeiro externo para UMS;
+- não aceita moeda fiduciária ou outros ativos externos como substitutos da UMS para adquirir capacidade operacional interna;
+- não oferece UMS como investimento ou instrumento de pagamento em mercados externos.
+
+A capacidade operacional é garantida segundo as regras internas do ecossistema e depende da disponibilidade e das condições operacionais aplicáveis. A posse de moeda fiduciária ou de MWN em ambiente externo não substitui a UMS para esse fim: a capacidade interna somente é restabelecida pelo caminho de reconversão MWN→UMS previsto no Gateway.
+
+A eventual atribuição de preço ou negociação especulativa por terceiros não altera, por si só, a finalidade para a qual a MeshWave emite e utiliza UMS. A tese de enquadramento da UMS na exclusão legal aplicável a instrumentos de acesso a produtos, serviços ou benefícios especificados é uma posição jurídica a sustentar com base nas características e no funcionamento efetivo do sistema; não é apresentada como decisão administrativa ou judicial já obtida.
+
+### 23.2 Função da MWN e motivo da separação
+
+MWN não foi criada para atribuir valor financeiro à UMS nem para oferecer capacidade operacional mediante pagamento externo. Foi criada para estabelecer uma representação transferível que permita atravessar a fronteira entre o ambiente interno MeshWave e o ambiente externo.
+
+A distinção é funcional:
+- dentro do ecossistema, a unidade de utilidade é UMS;
+- no Gateway, UMS pode permanecer contabilmente empacotada sob a denominação MWN, ainda sob controle operacional da MeshWave;
+- fora do Gateway, a representação é materializada como token ERC-20 MWN na Ethereum e pode circular no ambiente externo.
+
+A MWN não possui geração econômica independente. O `mint` do contrato ERC-20 materializa tecnicamente uma representação externa de UMS previamente existente; não constitui criação autônoma de novas unidades econômicas. A reconversão extingue essa representação externa por `burn` e restaura a correspondente UMS na carteira interna.
+
+### 23.3 Três estados da unidade
+
+1. **UMS livre na carteira interna:** unidade de utilidade e contabilização do MeshWalker, destinada exclusivamente às operações internas.
+2. **UMS empacotada no Gateway sob a denominação MWN:** saldo representativo mantido no ambiente interno, sob controle do ecossistema. A conversão contábil UMS→MWN dentro do Gateway não executa, por si só, `mint` na Ethereum e não externaliza o token.
+3. **MWN externalizada na Ethereum:** representação ERC-20 materializada para envio ao ambiente externo, inclusive para depósito na conta do Necowalker em uma Exchange independente. A partir daí, a MWN pode circular entre endereços externos e ser submetida às regras e operações desse ambiente.
+
+A denominação MWN no segundo estado identifica o pacote contábil interno; não significa que já exista um ERC-20 circulante na Ethereum.
+
+### 23.4 Ethereum como camada entre Gateway e Exchange
+
+A Ethereum é adotada conceitualmente como a camada pública de materialização e circulação externa da MWN, posicionada entre o Gateway e as Exchanges independentes.
+
+O fluxo de externalização definido é:
+
+1. O Necowalker solicita ao Gateway o envio de determinada quantidade de MWN para sua conta em uma Exchange.
+2. A ordem de externalização é o gatilho lógico para registrar a operação e solicitar a criação da representação ERC-20 correspondente.
+3. O contrato canônico da MWN executa o `mint` na Ethereum, materializando os tokens correspondentes à quantidade autorizada.
+4. A MWN materializada é transferida para o endereço de depósito da Exchange associado à conta do Necowalker.
+5. A Exchange credita a quantidade recebida na conta do usuário, segundo seus próprios procedimentos.
+
+No modelo operacional atualmente descrito, o Necowalker deverá possuir conta em uma Exchange para receber a MWN externalizada por esse fluxo. A Exchange é um participante externo e independente; não integra o núcleo funcional do Gateway.
+
+A transferência entre Gateway e Exchange não pressupõe compra, venda ou liquidação em moeda fiduciária. O Gateway não recebe FIAT, não paga FIAT, não forma preço e não liquida financeiramente a operação externa. A transferência de MWN é uma movimentação de representação digital, não uma contraprestação monetária entre Gateway e Exchange.
+
+A ordem é o gatilho lógico, mas a criação efetiva somente ocorre quando a transação de `mint` é executada e confirmada na Ethereum. Uma ordem pendente ou não executada não cria tokens.
+
+### 23.5 Circulação externa e responsabilidade funcional
+
+Depois de materializada, a MWN pode circular como ERC-20 entre endereços externos e ser recebida, custodiada ou negociada por serviços independentes, conforme as funcionalidades que esses serviços ofereçam.
+
+A MeshWave não promete nem garante:
+- preço ou valorização da MWN;
+- liquidez, compradores ou possibilidade de venda;
+- listagem ou aceitação por Exchanges;
+- conversibilidade em FIAT;
+- retorno financeiro ou vantagem de investimento.
+
+Se terceiros atribuírem preço à MWN, negociarem o token ou assumirem expectativas de valorização, isso não altera automaticamente a finalidade interna da UMS nem constitui promessa financeira feita pela MeshWave. A MeshWave garante, nos limites de suas regras e capacidades operacionais, a utilidade interna da UMS; não garante resultado financeiro decorrente de negociações externas.
+
+A Exchange responde pelas atividades que efetivamente oferece em seu próprio ambiente, como custódia e negociação. Essa separação funcional não antecipa nem elimina eventual responsabilidade legal de qualquer participante: o enquadramento de cada atividade depende da legislação aplicável e da operação concreta.
+
+### 23.6 Reconversão e gatilho de burn
+
+O caminho de retorno é assimétrico e preserva a terminologia definida no §19.7:
+
+1. O Necowalker solicita a reconversão de MWN para UMS por meio do Gateway.
+2. A quantidade correspondente de MWN é encaminhada ao fluxo de reconversão.
+3. Quando a reconversão é efetivamente executada, o contrato ERC-20 realiza o `burn` da representação externa correspondente.
+4. O Gateway restaura a quantidade correspondente de UMS na carteira interna do Necowalker.
+
+O simples depósito ou recebimento de MWN no Gateway não constitui, isoladamente, reconversão nem gatilho de `burn`. Enquanto não houver solicitação e execução efetiva da reconversão, a MWN recebida permanece registrada na conta do Gateway, sob controle do ecossistema.
+
+A MWN recebida pode ser reconvertida independentemente de o destinatário ter sido o responsável pela externalização original, desde que a quantidade seja validamente recebida e apresentada ao processo de reconversão.
+
+### 23.7 Invariantes econômicos e técnicos
+
+- A UMS é a unidade originária e interna; sua geração decorre das regras de PoUW e demais regras internas de reconhecimento já documentadas.
+- A MWN não possui emissão econômica independente.
+- Conversão UMS→MWN no Gateway empacota a unidade internamente; não implica `mint` na Ethereum.
+- A ordem de externalização inicia o processo de `mint`; a criação efetiva depende da confirmação da transação na Ethereum.
+- Transferências externas comuns de ERC-20 não representam nova emissão econômica e não dependem de nova conversão UMS.
+- O `burn` ocorre na execução efetiva da reconversão, não no mero depósito de MWN no Gateway.
+- A reconversão restaura UMS; não cria uma nova unidade econômica.
+- O controle de emissão e queima deve preservar a correspondência contábil entre UMS empacotada, MWN externalizada, MWN queimada e UMS restaurada, sem pressupor uma reserva paralela ou um modelo de bloqueio de UMS ainda não definido.
+- A Ethereum valida as transações do contrato segundo seu próprio consenso. Isso não equivale ao consenso NECO/MeshWave nem transfere à Ethereum a validação PoUW do ecossistema.
+
+### 23.8 Hipótese sobre a fronteira econômica, regulatória e tributária
+
+O modelo identifica a externalização — quando a MWN é materializada na Ethereum e deixa o controle operacional do Gateway — como marco de entrada da representação no ambiente externo. A negociação posterior em Exchange constitui evento econômico distinto.
+
+A hipótese do responsável é que a UMS e sua representação ainda empacotada no Gateway preservam a finalidade interna de utilidade, enquanto a MWN externalizada passa a participar de um ambiente em que pode assumir expressão de mercado e ser tratada segundo as regras aplicáveis aos criptoativos.
+
+Essa hipótese distingue:
+- a natureza e finalidade interna da UMS;
+- a representação contábil mantida pelo Gateway;
+- a materialização e circulação externa da MWN;
+- a atividade de custódia, transferência ou negociação exercida por terceiros.
+
+A hipótese não deve ser convertida em afirmação de que a classificação jurídica muda automaticamente por causa do endereço de destino ou de que somente a Exchange pode ter obrigações regulatórias. A classificação do token e o enquadramento das atividades de cada participante são análises relacionadas, mas distintas. A natureza da UMS, a exclusão legal aplicável a instrumentos de acesso a serviços e o alcance das atividades do Gateway precisam ser avaliados a partir dos direitos, restrições e funcionamento efetivo do modelo.
+
+Para análise tributária, a externalização é proposta como marco econômico relevante em que a representação deixa o ambiente interno e passa a integrar o ambiente externo. Se esse marco constitui fato gerador, e qual evento posterior produz eventual incidência, permanece tese sujeita à legislação tributária e à manifestação da RFB. Não se registra aqui conclusão fiscal oficial.
+
+### 23.9 Estado de definição e pendências
+
+**Definido conceitualmente nesta atualização:**
+- Ethereum como camada pública entre Gateway e Exchanges;
+- externalização sob demanda, acionada por ordem do Necowalker;
+- `mint` como materialização técnica da MWN na Ethereum no processo de envio externo;
+- transferência da MWN materializada para a conta do Necowalker em Exchange independente;
+- ausência de liquidação fiduciária entre Gateway e Exchange;
+- `burn` no momento da execução efetiva da reconversão;
+- restauração de UMS após a reconversão;
+- distinção entre saldo MWN empacotado no Gateway e ERC-20 efetivamente externalizado;
+- ausência de promessa da MeshWave de preço, liquidez, valorização ou retorno financeiro.
+
+**Ainda não decidido ou especificado:**
+- escolha definitiva entre Ethereum Mainnet e eventual rede de testes para cada fase;
+- endereço canônico, código e parâmetros finais do contrato ERC-20;
+- administração, permissões e controles técnicos de `mint` e `burn`;
+- detalhes de custódia e integração com Exchanges;
+- taxas, limites, precisão decimal e reconciliação histórica entre MWC legado e MWN;
+- critérios técnicos de confirmação, falha e recuperação das operações;
+- enquadramento jurídico definitivo da UMS, da MWN externalizada e das atividades do Gateway;
+- tratamento tributário da externalização e das operações posteriores.
+
+**Estado de implementação:** esta seção registra arquitetura conceitual. Não declara contrato ERC-20 implantado, integração Ethereum–Gateway, ponte operacional, endereço canônico, integração com Exchange ou consenso NECO implementados. O estado técnico conhecido da blockchain MeshWave continua sendo o de uma blockchain rudimentar, sem consenso distribuído.
+
+### 23.10 Relações documentais
+
+- [§19 — Isolamento operacional das UMS e pacote MWN](#19-isolamento-operacional-das-ums-e-pacote-mwn-2026-12-06).
+- [§20 — Referência econômica dinâmica UMS/MWN e estoque soberano](#20-referencia-economica-dinamica-ums-mwn-e-estoque-soberano-2026-12-06).
+- [Consulta tributária UMS/MWN — tese e estado da consulta](consulta-rfb-ums-mwn-natureza-tributaria.md).
+- [DEC-BCE-021 — Isolamento operacional das UMS e circulação externa exclusivamente por MWN](../REGISTRO_DECISOES.md).
