@@ -326,3 +326,13 @@ Estes documentos são materiais de projeto para preparação e diálogo; não s�
 - **Decisão:** [DEC-BCE-026](REGISTRO_DECISOES.md#dec-bce-026--arquitetura-hibrida-de-validadores-para-autorizacao-de-operacoes-mwn).
 - **Diretriz:** priorizar nós reais de Necowalkers na execução de validações de operações MWN; admitir web services e VSNs como complemento; separar identidade do validador da infraestrutura executora; reconhecer UMS por PoUW somente quando houver trabalho efetivamente executado e resultado tecnicamente válido.
 - **Limites:** quórum, composição, seleção, substituição, remuneração, protocolo criptográfico e relação exata com o consenso geral NECO permanecem pendentes. Nenhuma implementação foi declarada.
+
+
+## Atualização lateral — separação entre consenso NECO e autorização MWN (2026-12-17)
+
+- **Fonte canônica:** [DOM-20 §25](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#25-separacao-preferencial-entre-consenso-neco-e-autorizacao-de-operacoes-mwn--2026-12-17).
+- **Decisão:** [DEC-BCE-027](REGISTRO_DECISOES.md#dec-bce-027--separacao-preferencial-entre-consenso-neco-e-autorizacao-mwn).
+- **Diretriz:** grupos distintos são a regra geral para o consenso NECO e a autorização de `mint`/`burn` MWN. A sobreposição de um nó validador NECO no grupo autorizador é admitida como exceção quando houver insuficiência de Necowalkers reais elegíveis.
+- **Arquitetura híbrida:** nós reais permanecem prioritários; infraestrutura virtual complementa a capacidade e a continuidade operacional, sem ser contabilizada automaticamente como participantes independentes.
+- **PoUW:** participação em grupo não gera UMS automaticamente; somente trabalho útil efetivamente executado e tecnicamente válido pode ser reconhecido segundo as regras aplicáveis.
+- **Limites:** critérios de insuficiência, acionamento/duração da exceção, composição, seleção, quórum e protocolo permanecem pendentes. Nenhuma implementação foi declarada.
