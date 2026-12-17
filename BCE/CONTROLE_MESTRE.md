@@ -632,3 +632,15 @@ A nomenclatura oficial é direcional e assimétrica: **conversão** significa UM
 - **RCFT:** `LIVE_CONTENT/CONTEXTO_ATIVO_DIRETRIZ_SIMPLICIDADE_2026-12-14.md`, criado antes da atualização da BCE.
 - **Limites:** atualização documental conceitual. Nenhum código, missão, tarefa, agente, crédito, infraestrutura ou fila operacional foi alterado. A fila principal de curadoria F3.3 permanece inalterada.
 - **Próximo passo:** nenhum trabalho técnico foi autorizado por esta atualização. Aplicar a diretriz nas próximas interações e decisões de produto; mudanças técnicas somente quando necessárias e autorizadas.
+
+
+## Atualização lateral — Ethereum como camada de materialização externa da MWN (2026-12-17)
+
+- **Fonte canônica:** [DOM-20 §23 — Ethereum como camada de materialização externa da MWN](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#23-ethereum-como-camada-de-materializacao-externa-da-mwn-2026-12-17).
+- **Decisão:** [DEC-BCE-025](REGISTRO_DECISOES.md#dec-bce-025--ethereum-como-camada-de-materializacao-externa-da-mwn).
+- **Índice:** DOM-20 atualizado para incluir §§19–23 e o ciclo de materialização Ethereum.
+- **Commits:** DOM-20 `c2973bc7bcc76709682bea81e0576cdec3bb5673`; Registro de Decisões `7522be6d2b759880cf42d232b17ebb387f74c807`; Índice Curatorial `926e21110417521da9781a41bdeb31e83ee29f51`.
+- **Síntese:** UMS permanece unidade interna de utilidade; MWN empacotada no Gateway ainda não é ERC-20 externalizada. A ordem de externalização inicia o processo de `mint` na Ethereum e a representação criada é enviada à conta do Necowalker em Exchange independente. Não há liquidação fiduciária entre Gateway e Exchange. O `burn` ocorre somente na execução efetiva da reconversão MWN→UMS; depósito no Gateway não equivale a reconversão. A MeshWave garante capacidade operacional interna, não preço, liquidez ou valorização externa.
+- **Limites:** atualização conceitual/documental. Não foram implantados contrato ERC-20, integração Ethereum–Gateway, endereço canônico, integração com Exchange ou consenso NECO. Classificação jurídica, enquadramento regulatório e marco tributário permanecem hipóteses para análise; não foram declarados como conclusões oficiais.
+- **Nomenclatura:** referências atuais do DOM-20 e do registro de decisões foram atualizadas de MW-Ex para Gateway.
+- **Fila principal:** nenhuma missão, tarefa, agente, crédito ou fila operacional foi alterada.
