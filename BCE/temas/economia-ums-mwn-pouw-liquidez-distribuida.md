@@ -809,3 +809,22 @@ A arquitetura híbrida deve buscar continuidade operacional sem substituir a par
 **Ainda não decidido:** quantidade de validadores por operação; quórum ou limiar de autorização; método de seleção e substituição; prazos e tratamento de indisponibilidade; se a autorização de `mint`/`burn` utilizará exatamente o mesmo conjunto e protocolo do consenso geral NECO ou um processo específico; mecanismos criptográficos e forma de agregação das autorizações; critérios de elegibilidade de web services e VSNs; e parâmetros de remuneração PoUW.
 
 **Limites e estado:** esta seção registra uma diretriz arquitetural conceitual. Não declara que a autorização distribuída de MWN, o consenso NECO, a seleção de validadores, a remuneração por essas operações ou a integração com o contrato ERC-20 estejam implementados. O estado técnico conhecido da blockchain MeshWave permanece rudimentar e sem consenso distribuído.
+
+
+## 25. Separação preferencial entre consenso NECO e autorização de operações MWN — 2026-12-17
+
+A participação na validação do consenso geral da blockchain NECO e a participação na autorização das operações de `mint` e `burn` da MWN devem constituir, como regra geral, grupos distintos.
+
+**Diretriz conceitual adotada:**
+
+1. **Separação como regra:** os nós participantes do consenso NECO não devem integrar, por padrão, o grupo responsável pela autorização de `mint` e `burn` da MWN. A separação funcional busca ampliar a independência entre processos, reduzir a concentração de autoridade e fortalecer a segurança.
+2. **Participação ampla:** a organização em grupos separados deve favorecer a democratização das oportunidades de participação e de reconhecimento de trabalho útil em UMS, evitando que a autorização de operações MWN se torne uma função concentrada no mesmo conjunto de nós que valida continuamente os blocos.
+3. **Exceção por insuficiência:** a separação não é absoluta. Se a disponibilidade de Necowalkers reais elegíveis para a autorização MWN for insuficiente, um nó que também participe do consenso NECO poderá ser admitido no grupo de autorização, conforme os critérios aplicáveis. Essa possibilidade é uma contingência operacional, não a regra de composição.
+4. **Arquitetura híbrida preservada:** a prioridade continua sendo a participação de nós reais de Necowalkers. Web services, VSNs e outras infraestruturas virtuais podem complementar a capacidade e manter a operacionalidade quando os participantes reais estiverem indisponíveis ou forem insuficientes. A execução virtual não deve ser confundida automaticamente com novos participantes independentes.
+5. **PoUW permanece baseado no trabalho:** integrar qualquer um dos grupos não gera UMS automaticamente. O reconhecimento depende da execução efetiva de trabalho útil e tecnicamente válido, conforme as regras gerais de PoUW. A separação dos grupos, por si só, não define remuneração nem cria uma emissão adicional.
+
+A distinção entre os grupos é uma regra de independência organizacional, não uma proibição absoluta de sobreposição em situações de escassez. A contingência deve preservar a prioridade dos nós reais e a continuidade operacional, sem transformar a exceção em composição permanente ou indistinta dos grupos.
+
+**Ainda não decidido:** critérios objetivos para caracterizar insuficiência de participantes reais; como e por quem a exceção será ativada; duração da sobreposição; composição e seleção dos grupos por operação; quantidade de participantes, quórum e limiares; e eventual relação entre os mecanismos de autorização MWN e o protocolo geral de consenso NECO.
+
+**Limites e estado:** esta seção registra uma diretriz conceitual. Não declara implementados grupos separados, seleção dinâmica, critérios de contingência, autorização distribuída de MWN ou consenso NECO. O estado técnico conhecido da blockchain MeshWave permanece rudimentar e sem consenso distribuído.
