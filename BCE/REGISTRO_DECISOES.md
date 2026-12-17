@@ -309,3 +309,15 @@ O registro é conceitual; não confirma a implementação do DID único, agrega�
 - **Princípio de independência:** múltiplas instâncias virtuais ou servidores não constituem automaticamente múltiplos participantes independentes. A infraestrutura virtual complementa a participação dos Necowalkers; não a substitui nem gera, por si só, diversidade econômica ou identidade independente.
 - **Limites e pendências:** não foram definidos número de validadores, quórum, limiar de autorização, seleção/substituição, prazos, remuneração, elegibilidade operacional, mecanismo de assinatura/agregação ou se a autorização de `mint`/`burn` compartilhará exatamente o protocolo e o conjunto de validadores do consenso geral NECO. Não declara autorização distribuída, consenso NECO ou integração ERC-20 implementados. O estado técnico conhecido da blockchain MeshWave permanece rudimentar e sem consenso distribuído.
 - **Referência canônica:** [DOM-20 §24 — Autorização distribuída de operações MWN e prioridade a validadores reais](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#24-autorizacao-distribuida-de-operacoes-mwn-e-prioridade-a-validadores-reais-2026-12-17).
+
+
+### DEC-BCE-027 — Separação preferencial entre consenso NECO e autorização MWN
+
+- **Data:** 2026-12-17
+- **Estado:** ADOTADA — diretriz conceitual; critérios de contingência, composição dos grupos, protocolo e implementação pendentes.
+- **Decisão:** A participação no consenso geral NECO e a autorização das operações de `mint` e `burn` da MWN devem ocorrer, como regra geral, em grupos distintos. A separação busca ampliar a independência entre funções, reduzir a concentração de autoridade, fortalecer a segurança e favorecer a distribuição das oportunidades de participação e reconhecimento de trabalho útil em UMS.
+- **Exceção:** se houver disponibilidade insuficiente de Necowalkers reais elegíveis para a autorização MWN, um nó que também participe do consenso NECO poderá integrar o grupo autorizador, segundo critérios ainda a definir. A sobreposição é contingencial e não altera a separação como regra geral.
+- **Arquitetura híbrida:** permanece a prioridade a nós reais, com web services, VSNs e outras infraestruturas virtuais como complemento para continuidade operacional quando os participantes reais estiverem indisponíveis ou forem insuficientes. Instâncias virtuais não constituem automaticamente participantes independentes.
+- **PoUW:** a participação em qualquer grupo não gera UMS por si só. A remuneração depende de trabalho útil efetivamente executado e tecnicamente válido, conforme as regras gerais de PoUW.
+- **Pendências:** critérios de insuficiência, ativação e duração da exceção, composição e seleção dos grupos, quantidade de participantes, quórum, limiares e relação operacional entre a autorização MWN e o consenso NECO.
+- **Referência canônica:** [DOM-20 §25 — Separação preferencial entre consenso NECO e autorização de operações MWN](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#25-separacao-preferencial-entre-consenso-neco-e-autorizacao-de-operacoes-mwn--2026-12-17).
