@@ -828,3 +828,22 @@ A distinção entre os grupos é uma regra de independência organizacional, nã
 **Ainda não decidido:** critérios objetivos para caracterizar insuficiência de participantes reais; como e por quem a exceção será ativada; duração da sobreposição; composição e seleção dos grupos por operação; quantidade de participantes, quórum e limiares; e eventual relação entre os mecanismos de autorização MWN e o protocolo geral de consenso NECO.
 
 **Limites e estado:** esta seção registra uma diretriz conceitual. Não declara implementados grupos separados, seleção dinâmica, critérios de contingência, autorização distribuída de MWN ou consenso NECO. O estado técnico conhecido da blockchain MeshWave permanece rudimentar e sem consenso distribuído.
+
+
+## 26. Grupos de autorização independentes para cada operação MWN — 2026-12-17
+
+A autorização de cada operação de 'mint' e de 'burn' da MWN deverá possuir seu próprio grupo temporário, selecionado dinamicamente para aquela operação específica.
+
+**Diretriz conceitual adotada:**
+
+1. **Grupo de Mint:** cada operação de 'mint' terá um grupo de autorização próprio, selecionado para avaliar e autorizar aquela operação.
+2. **Grupo de Burn:** cada operação de 'burn' terá um grupo de autorização próprio, selecionado para avaliar e autorizar aquela operação.
+3. **Granularidade por operação:** os grupos de 'mint' e 'burn' são distintos e não compartilham automaticamente sua composição. A seleção é feita de forma independente para cada operação, e não por meio de um único grupo permanente responsável por todas as operações.
+4. **Regras gerais preservadas:** ambos os processos mantêm a arquitetura híbrida, a prioridade aos Necowalkers reais e a separação preferencial em relação ao grupo de consenso NECO. A sobreposição excepcional de um validador NECO continua sujeita à contingência por insuficiência de participantes reais elegíveis, conforme a seção 25.
+5. **PoUW:** a seleção ou inclusão em um grupo não gera UMS por si só. O reconhecimento depende do trabalho útil efetivamente executado e tecnicamente válido, conforme as regras gerais de PoUW.
+
+A composição concreta, os critérios de seleção e a eventual coincidência de participantes entre grupos formados para operações diferentes permanecem sujeitos às regras operacionais ainda não especificadas. O princípio adotado é a independência da seleção e a ausência de compartilhamento automático de composição.
+
+**Ainda não decidido:** quantidade de participantes por operação; quórum e limiares; critérios de seleção e substituição; duração da autorização; critérios de elegibilidade; e tratamento de indisponibilidade.
+
+**Limites e estado:** esta seção registra uma diretriz conceitual. Não declara implementados grupos de autorização separados por operação, seleção dinâmica, autorização distribuída de MWN, contrato ERC-20 ou consenso NECO. O estado técnico conhecido da blockchain MeshWave permanece rudimentar e sem consenso distribuído.
