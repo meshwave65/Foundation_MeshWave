@@ -644,3 +644,13 @@ A nomenclatura oficial é direcional e assimétrica: **conversão** significa UM
 - **Limites:** atualização conceitual/documental. Não foram implantados contrato ERC-20, integração Ethereum–Gateway, endereço canônico, integração com Exchange ou consenso NECO. Classificação jurídica, enquadramento regulatório e marco tributário permanecem hipóteses para análise; não foram declarados como conclusões oficiais.
 - **Nomenclatura:** referências atuais do DOM-20 e do registro de decisões foram atualizadas de MW-Ex para Gateway.
 - **Fila principal:** nenhuma missão, tarefa, agente, crédito ou fila operacional foi alterada.
+
+
+## Atualização lateral — arquitetura híbrida de validadores para operações MWN (2026-12-17)
+
+- **Fonte canônica:** [DOM-20 §24](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#24-autorizacao-distribuida-de-operacoes-mwn-e-prioridade-a-validadores-reais-2026-12-17).
+- **Decisão:** [DEC-BCE-026](REGISTRO_DECISOES.md#dec-bce-026--arquitetura-hibrida-de-validadores-para-autorizacao-de-operacoes-mwn).
+- **Índice curatorial:** atualizado para incluir a diretriz e seus limites.
+- **Síntese:** autorização de `mint`/`burn` da MWN concebida em arquitetura híbrida, priorizando nós reais de Necowalkers e admitindo web services/VSNs como complemento. Identidade do validador é separada da infraestrutura executora. PoUW reconhece trabalho efetivamente executado e tecnicamente válido; convocação ou disponibilidade não remuneram por si.
+- **Pendências preservadas:** quórum, composição, seleção, substituição, prazos, remuneração, mecanismos criptográficos e relação com o protocolo geral de consenso NECO não foram definidos.
+- **Limites:** atualização exclusivamente documental e conceitual. Não houve alteração de código, contrato, Gateway, consenso, seleção operacional ou emissão/queima de MWN. O estado conhecido da blockchain MeshWave permanece rudimentar e sem consenso distribuído.
