@@ -336,3 +336,13 @@ Estes documentos são materiais de projeto para preparação e diálogo; não s�
 - **Arquitetura híbrida:** nós reais permanecem prioritários; infraestrutura virtual complementa a capacidade e a continuidade operacional, sem ser contabilizada automaticamente como participantes independentes.
 - **PoUW:** participação em grupo não gera UMS automaticamente; somente trabalho útil efetivamente executado e tecnicamente válido pode ser reconhecido segundo as regras aplicáveis.
 - **Limites:** critérios de insuficiência, acionamento/duração da exceção, composição, seleção, quórum e protocolo permanecem pendentes. Nenhuma implementação foi declarada.
+
+
+## Atualização lateral — grupos independentes de autorização para cada operação MWN (2026-12-17)
+
+- **Fonte canônica:** [DOM-20 §26](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#26-grupos-de-autorizacao-independentes-para-cada-operacao-mwn--2026-12-17).
+- **Decisão:** [DEC-BCE-028](REGISTRO_DECISOES.md#dec-bce-028--grupos-independentes-de-autorizacao-para-cada-operacao-mwn).
+- **Diretriz:** cada operação de 'mint' e cada operação de 'burn' terá seu próprio grupo temporário, selecionado dinamicamente e de forma independente. Não haverá compartilhamento automático de composição nem grupo permanente único para todas as operações.
+- **Relação com DEC-BCE-027:** mantém-se a separação preferencial entre consenso NECO e autorização MWN, com a exceção de sobreposição já definida para insuficiência de Necowalkers reais elegíveis.
+- **PoUW:** inclusão no grupo não gera UMS automaticamente; é necessário trabalho útil efetivamente executado e tecnicamente válido.
+- **Limites:** quantidade de participantes, quórum, critérios de seleção, substituição, indisponibilidade e eventual coincidência de participantes entre operações distintas permanecem pendentes. Nenhuma implementação foi declarada.
