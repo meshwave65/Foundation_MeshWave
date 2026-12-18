@@ -684,3 +684,17 @@ A nomenclatura oficial é direcional e assimétrica: **conversão** significa UM
 - **Limites:** não foi definido esquema, proporção fixa UMS/identificador, padrão de token, mecanismo de rastreamento, frequência de monitoramento ou política de conciliação. Não houve alteração de código, contrato, Gateway, cadeia, banco, serviço ou infraestrutura.
 - **Tarefa principal preservada:** evolução incremental do Gateway no simulador `meshwave65/mwc-ums-sim`; a discussão lateral não altera o escopo nem o próximo passo de implementação do ledger interno. Estado remoto consultado: `main` em `ef4c641b7c28a99a4d8d51a36865c5f33bf3b312`; auditoria técnica anterior permanece somente leitura.
 - **Recontextualização:** após persistir DOM-20, índice e controle, complementar o RCFT com os commits e referências efetivamente publicados. Na retomada, ler primeiro o RCFT e então conferir o estado atual do simulador.
+
+
+## Retomada da tarefa principal — ledger interno do Gateway (2026-12-18)
+
+- **Repositório:** `meshwave65/mwc-ums-sim`.
+- **Branch:** `feature/gateway-internal-ledger`.
+- **PR:** [#6 — feat: add internal Gateway MWN ledger](https://github.com/meshwave65/mwc-ums-sim/pull/6).
+- **Commit da branch:** `539a10a9a962187625a5b88175799bf4a23aa064`.
+- **Estado:** PR aberto; CI `50382083827` em fila (`queued`) na última consulta. Não integrado à `main`; nenhum deploy de produção executado manualmente.
+- **Escopo implementado na branch:** UMS→MWN como MINT interno no Gateway; IDs únicos para unidades MWN; BURN interno na reconversão; eventos e IDs registrados na MWBlockchain pelo pipeline de persistência existente; Ethereum_sim reservada para MINT externo acionado por ordem explícita.
+- **Limites preservados:** nenhuma interface/fluxo de externalização, BURN externo, monitoramento de circulação, pool de reutilização de IDs ou schema Supabase novo. As hipóteses exploratórias do DOM-20 §27 não foram promovidas a requisitos.
+- **Validação:** testes de motor, integridade dos IDs, registros de MINT/BURN e validação cruzada Ethereum_sim atualizados; resultado de CI ainda não disponível.
+- **RCFT:** `BCE/sessoes/2026-12-18_mwn-identificadores-reutilizaveis-e-rastreabilidade-externa_rcft.md`, complementado com estado e PR.
+- **Próximo passo:** acompanhar CI do PR #6; corrigir falhas, se houver; somente integrar após validação técnica.
