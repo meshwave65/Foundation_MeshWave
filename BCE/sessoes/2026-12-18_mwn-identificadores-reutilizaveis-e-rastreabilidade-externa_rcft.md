@@ -85,3 +85,12 @@ Após a atualização documental, retornar à tarefa principal no repositório `
 - Nenhum código ou infraestrutura do simulador foi alterado.
 - **Frente principal retomada:** `meshwave65/mwc-ums-sim`, branch `main`; commit observado na consulta inicial `ef4c641b7c28a99a4d8d51a36865c5f33bf3b312`.
 - **Próximo passo:** retomar a implementação incremental do ledger interno do Gateway, conferindo novamente o estado remoto e os arquivos relevantes antes de qualquer alteração.
+
+
+## Verificação da retomada da tarefa principal — 2026-12-18
+
+- Estado remoto do simulador conferido novamente: `meshwave65/mwc-ums-sim/main` permanece em `ef4c641b7c28a99a4d8d51a36865c5f33bf3b312`.
+- Branch de trabalho criada a partir dessa `main`: `feature/gateway-internal-ledger`.
+- Nenhum arquivo do simulador foi alterado nesta retomada; a branch está preparada, ainda sem commits de implementação.
+- A proposta exploratória registrada na §27 do DOM-20 não será tratada como regra de implementação. A tarefa principal deve seguir as regras operacionais previamente estabelecidas, até que o responsável aprove uma revisão conceitual.
+- Próxima ação única: implementar e testar o ledger interno do Gateway na branch criada, sem adicionar externalização, monitoramento de circulação ou reutilização de identificadores provenientes apenas da hipótese lateral.
