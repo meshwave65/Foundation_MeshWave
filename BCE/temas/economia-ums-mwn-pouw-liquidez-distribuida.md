@@ -2,7 +2,7 @@
 
 **Tipo de documento:** registro conceitual e arquitetural  
 **Data de elaboração:** 2026-10-25  
-**Última atualização:** 2026-12-17  
+**Última atualização:** 2026-12-18  
 **Estado:** consolidação de conclusões conceituais discutidas; não constitui especificação final nem comprovação de implementação  
 **Escopo:** princípios de remuneração por trabalho útil, contabilização em UMS, conversão e circulação de MWN, gestão automática de saldos e integridade econômica.
 
@@ -847,3 +847,67 @@ A composição concreta, os critérios de seleção e a eventual coincidência d
 **Ainda não decidido:** quantidade de participantes por operação; quórum e limiares; critérios de seleção e substituição; duração da autorização; critérios de elegibilidade; e tratamento de indisponibilidade.
 
 **Limites e estado:** esta seção registra uma diretriz conceitual. Não declara implementados grupos de autorização separados por operação, seleção dinâmica, autorização distribuída de MWN, contrato ERC-20 ou consenso NECO. O estado técnico conhecido da blockchain MeshWave permanece rudimentar e sem consenso distribuído.
+
+
+## 27. Hipóteses exploratórias: identificadores internos reutilizáveis e rastreabilidade externa — 2026-12-18
+
+**Classificação:** exploração conceitual; hipóteses e possibilidades em discussão. Esta seção não constitui definição aprovada, requisito, decisão arquitetural, especificação técnica ou autorização de implementação.
+
+### 27.1 Pool reutilizável de identificadores internos
+
+Foi levantada a possibilidade de manter no Gateway um conjunto de identificadores internos reutilizáveis para as MWN que estejam representadas internamente.
+
+A hipótese parte da distinção entre:
+- **UMS:** saldo agregado na carteira interna, sem identificação unitária de cada crédito;
+- **MWN interna:** unidade criada pelo processo de conversão UMS→MWN e à qual o Gateway atribui um identificador interno único enquanto estiver atribuída;
+- **MWN externalizada:** representação pública materializada na Ethereum, com referências próprias da rede externa.
+
+Quando uma conversão UMS→MWN criar unidades internas, o Gateway poderia procurar primeiro identificadores sem atribuição e reutilizá-los. Novos identificadores seriam criados somente quando o conjunto disponível não fosse suficiente. O responsável considerou indiferente a ordem de escolha entre identificadores livres; FIFO não é requisito desta hipótese.
+
+### 27.2 Liberação do identificador na externalização e reatribuição no retorno
+
+A possibilidade discutida difere de um modelo em que o identificador interno fica reservado durante toda a circulação externa:
+
+1. Na conversão UMS→MWN, o Gateway atribui um identificador interno disponível.
+2. Quando a MWN é materializada externamente por uma MINT confirmada na Ethereum, a representação interna sofre BURN e o identificador interno é liberado para reutilização.
+3. Enquanto a representação pública circula externamente, não há necessidade, nesta hipótese, de manter reservado o identificador interno anterior.
+4. Quando uma MWN retorna ao Gateway após o BURN externo correspondente, o Gateway pode atribuir-lhe qualquer identificador interno livre. Não é necessário recuperar o identificador que a unidade possuía antes da externalização.
+5. Se uma MWN interna for reconvertida diretamente em UMS, o BURN interno libera seu identificador para reutilização.
+
+Assim, o identificador interno seria uma referência operacional temporária de uma MWN atribuída no Gateway, e não uma identidade permanente que acompanha a representação externa. A liberação pressupõe que a operação externa correspondente tenha sido confirmada; o mecanismo de confirmação e conciliação não foi definido.
+
+### 27.3 Histórico separado do cadastro de identificadores
+
+A reutilização do identificador não significaria apagar o histórico. Foi considerada a separação conceitual entre:
+- cadastro enxuto dos identificadores disponíveis ou atualmente atribuídos;
+- registros dos períodos de atribuição de cada identificador;
+- histórico das operações MINT/BURN e demais eventos associados.
+
+Essa separação poderia permitir que o mesmo identificador fosse utilizado em diferentes períodos, mantendo os metadados de cada atribuição e operação. Foram mencionados como metadados possíveis: titular/carteira, quantidade, datas, origem/destino, tipo e estado da operação, referências externas e resultado da confirmação.
+
+A hipótese busca fazer a quantidade de identificadores depender principalmente do volume simultâneo de MWN atribuídas internamente, e não do número histórico de conversões. Não foi estabelecida uma proporção fixa entre UMS e identificadores; a referência a um identificador por 1.000 UMS foi apenas um exemplo não validado. A reutilização do cadastro não elimina o crescimento legítimo do histórico de operações.
+
+### 27.4 Possível rastreabilidade e conciliação da circulação externa
+
+Também foi considerada a possibilidade de acompanhar movimentações públicas da MWN e comparar a trajetória observada com as operações esperadas e autorizadas pelo Gateway, buscando identificar inconsistências.
+
+Metadados candidatos discutidos:
+- identificação da rede e do contrato/token público;
+- hash da transação;
+- endereços de origem e destino;
+- número e hash do bloco;
+- posição do evento na transação, quando aplicável;
+- timestamp e quantidade movimentada;
+- referência à operação do Gateway que autorizou ou originou a movimentação.
+
+Esses campos são possibilidades para estudo, não um esquema definido. Em um token fungível ERC-20, normalmente não há um identificador serial individual para cada unidade; a rastreabilidade pode depender da análise dos eventos de transferência, endereços, quantidades e transações. Portanto, não se presume que seja possível seguir uma unidade individual em qualquer cenário de custódia ou movimentação agregada.
+
+O objetivo exploratório seria conciliar o histórico conhecido com a circulação observável e sinalizar movimentações inesperadas, lacunas ou divergências. Não foi decidido se esse acompanhamento seria contínuo ou acionado apenas em operações de retorno ao Gateway, nem como seriam tratados endereços de custódia compartilhada, intermediários ou informações insuficientes para atribuir uma movimentação a uma entidade.
+
+### 27.5 Motivação de eficiência e limites
+
+A motivação expressa foi evitar a criação redundante de identificadores e o crescimento desnecessário de estruturas operacionais, preservando os registros necessários para auditoria. O princípio exploratório é reutilizar recursos de identificação liberados e evitar duplicação de metadados, sem confundir economia no cadastro com eliminação do histórico.
+
+**Questões ainda abertas:** viabilidade conforme o padrão de token adotado; forma de reconciliar retornos de ativos fungíveis; condições seguras para liberar e reatribuir identificadores; estrutura mínima de histórico; fontes e frequência de observação da blockchain; e critérios para classificar divergências.
+
+**Limites e estado:** nenhuma destas hipóteses foi validada tecnicamente ou adotada como regra. Esta atualização não altera o ciclo conceitual já registrado nas seções anteriores, não modifica a tarefa de implementação em andamento e não declara pool de identificadores, rastreamento externo, indexador de blockchain ou mecanismo de conciliação implementados.
