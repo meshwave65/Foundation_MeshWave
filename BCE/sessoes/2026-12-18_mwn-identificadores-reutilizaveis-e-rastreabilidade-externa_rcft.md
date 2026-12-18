@@ -1,0 +1,72 @@
+# RCFT — Gateway MWN: identificadores reutilizáveis e rastreabilidade externa
+
+## Identificação
+- **Frente de trabalho principal:** evolução do Gateway no simulador MWN/UMS.
+- **Projeto/repositório:** `meshwave65/mwc-ums-sim`.
+- **Branch de referência:** `main`.
+- **Commit remoto verificado:** `ef4c641b7c28a99a4d8d51a36865c5f33bf3b312` — `fix: separate reconversion financial accounting`.
+- **Data do registro:** 2026-12-18.
+- **Registro:** contexto inicial criado antes da atualização temática da BCE, conforme §10 do PROTOCOLO_RECONTEXTUALIZACAO.md.
+
+## Tarefa principal — não confundir com a discussão lateral
+Prosseguir com a evolução incremental do Gateway no simulador, após a auditoria já realizada do estado atual de MINT/BURN e da cadeia Ethereum_sim. O foco permanece em materializar o fluxo operacional já definido para Gateway → Ethereum_sim → persistência, sem ampliar o escopo para novas funcionalidades conceituais.
+
+### Estado técnico conhecido na interrupção
+Auditoria do repositório `mwc-ums-sim` realizada anteriormente, sem alterações de código após o PR #5:
+- UMS→MWN ainda é tratado pelo motor como se gerasse MINT na Ethereum_sim, em desacordo com a separação conceitual mais recente.
+- O fluxo atual deriva transações Ethereum_sim de `state.ethereumTransactions`; não há fila independente de ordens externas executadas.
+- A cadeia Ethereum_sim registra MINT, mas não implementa BURN.
+- Não existe ledger interno do Gateway com identificadores individuais e eventos MINT/BURN.
+- Persistência de cadeias usa a fila existente do Supabase; o envio depende de autenticação no App.
+- A auditoria foi somente leitura; nenhum código, branch ou PR foi alterado após o PR #5.
+
+### Próximo passo da tarefa principal
+Retomar a implementação do ledger interno do Gateway, começando pelo desenho mínimo necessário para substituir o comportamento atual de UMS→MWN como MINT externo. Não iniciar monitoramento externo, integração com exchanges, MW-Ex, transferências ou outras possibilidades discutidas lateralmente.
+
+## Formulações laterais preservadas nesta sessão
+**Classificação geral: hipóteses e possibilidades conceituais em discussão. Não são definições aprovadas, requisitos, decisões arquiteturais nem autorização de implementação.**
+
+1. **Pool de identificadores internos reutilizáveis**
+   - UMS representa saldo agregado em carteira e não exige identificador unitário.
+   - Ao converter UMS em MWN interna, o Gateway atribuiria um identificador único à unidade MWN.
+   - Após BURN interno de reconversão, o identificador não seria apagado: ficaria sem atribuição e disponível para reutilização.
+   - Na criação de MWN, o Gateway procuraria primeiro identificadores livres e só criaria novos quando não houvesse disponíveis.
+   - A ordem de escolha entre identificadores livres foi considerada indiferente pelo responsável; FIFO não é requisito.
+
+2. **Independência entre identificador interno e representação externa**
+   - Na materialização externa, a hipótese é executar BURN da representação interna e MINT na Ethereum.
+   - O identificador interno seria liberado nesse momento, sem permanecer reservado durante a circulação externa.
+   - Uma MWN que retorne da Ethereum ao Gateway poderia receber qualquer identificador interno livre; não precisaria recuperar o identificador que possuía antes da saída.
+   - Portanto, o identificador interno seria uma referência operacional reutilizável do Gateway, não uma identidade permanente do ativo externo.
+
+3. **Histórico de atribuições e operações**
+   - A liberação/reutilização do identificador não apagaria o histórico.
+   - Atribuições sucessivas e operações MINT/BURN poderiam manter metadados próprios, associados ao identificador e à operação correspondente.
+   - A separação entre cadastro do identificador, períodos de atribuição e eventos operacionais foi discutida como possibilidade, não como esquema aprovado.
+
+4. **Rastreabilidade externa e conciliação**
+   - Foi levantada a possibilidade de acompanhar a circulação externa de um ativo e conciliar o histórico esperado pelo Gateway com movimentações observáveis na blockchain.
+   - Metadados candidatos discutidos: identificador público do ativo (quando individualizado), hash da transação, endereços de origem/destino, número do bloco, timestamp e referência à operação autorizadora.
+   - O objetivo hipotético seria detectar movimentações inesperadas ou inconsistências de trajetória.
+   - Não se decidiu se o acompanhamento seria contínuo ou apenas acionado no retorno ao Gateway.
+   - Não se definiu mecanismo de identificação de exchanges nem se presumiu que todos os ativos públicos sejam individualizados.
+
+5. **Eficiência de recursos**
+   - Motivação: reduzir criação redundante de identificadores e limitar o conjunto interno ao necessário para a quantidade simultânea de MWN atribuídas, reutilizando os identificadores liberados.
+   - A hipótese de um identificador por determinada quantidade fixa de UMS (ex.: 1.000) foi mencionada apenas como exemplo e não foi validada.
+   - Reutilização do cadastro não elimina o crescimento legítimo do histórico de operações; evitar duplicação de metadados foi apontado como possibilidade adicional.
+
+## Limites e questões em aberto
+- Não foi validada a viabilidade técnica do modelo em relação ao padrão de token/contrato que venha a representar MWN na Ethereum.
+- Não foi definido se a MWN externa é fungível ou individualizada, nem como reconciliar unidades em custódia agregada.
+- Não foram definidos esquema de dados, política de retenção, indexação, monitoramento, frequência de consulta ou mecanismo de prova.
+- Nenhuma das hipóteses acima deve alterar o próximo passo da tarefa principal sem nova orientação explícita.
+
+## Mapa de persistência BCE
+- Fonte temática canônica identificada: `Foundation_MeshWave/BCE/temas/economia-ums-mwn-pouw-liquidez-distribuida.md` (DOM-20), pois já cobre UMS, MWN, Gateway e materialização Ethereum.
+- Índice curatorial a atualizar: `BCE/INDICE_CURATORIAL.md`.
+- Controle/checkpoint a atualizar: `BCE/CONTROLE_MESTRE.md` e este RCFT, após confirmação das referências e commits.
+- Não criar novo DOM nem nova decisão formal: o conteúdo permanece exploratório e o DOM-20 é o destino canônico adequado.
+
+## Retomada
+Após a atualização documental, retornar à tarefa principal no repositório `mwc-ums-sim`: implementar incrementalmente o ledger interno do Gateway conforme as regras operacionais já explicitamente definidas antes desta discussão lateral. Antes de alterar código, conferir novamente o estado real de `main` e os arquivos relevantes.
