@@ -698,3 +698,14 @@ A nomenclatura oficial é direcional e assimétrica: **conversão** significa UM
 - **Validação:** testes de motor, integridade dos IDs, registros de MINT/BURN e validação cruzada Ethereum_sim atualizados; resultado de CI ainda não disponível.
 - **RCFT:** `BCE/sessoes/2026-12-18_mwn-identificadores-reutilizaveis-e-rastreabilidade-externa_rcft.md`, complementado com estado e PR.
 - **Próximo passo:** acompanhar CI do PR #6; corrigir falhas, se houver; somente integrar após validação técnica.
+
+
+## Conclusão da integração — ledger interno do Gateway (2026-12-18)
+
+- **PR #6:** [feat: add internal Gateway MWN ledger](https://github.com/meshwave65/mwc-ums-sim/pull/6) — MERGED.
+- **Commit integrado em main:** `9f94f1ccce1be8d1a54a7d6622c1064dad10ab5a`.
+- **CI:** build e testes de regressão concluídos com sucesso no workflow `50382083827`.
+- **Deploy automático verificado:** Vercel, projeto `neco-gateway-sim`, ambiente production, estado `READY`; commit corresponde ao SHA integrado. URL: https://neco-gateway-sim.vercel.app/.
+- **Implementação entregue:** conversão UMS→MWN gera MINT interno no Gateway; unidades recebem IDs internos únicos; reconversão gera BURN interno; eventos e referências de unidades são registrados na MWBlockchain usando o pipeline existente; Ethereum_sim fica reservada para MINT externo por ordem explícita.
+- **Escopo não incluído:** externalização pela UI, BURN externo, retorno externo, pool de IDs reutilizáveis, rastreamento de movimentações públicas, monitoramento de exchanges ou novo schema de persistência.
+- **Continuidade:** as ideias exploratórias da DOM-20 §27 permanecem hipóteses, sem alteração de status. Próxima tarefa deve partir do código já integrado em `main`, sem antecipar esses itens.
