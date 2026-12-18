@@ -108,3 +108,15 @@ Após a atualização documental, retornar à tarefa principal no repositório `
 - **Integração/deploy:** PR não integrado; nenhum deploy manual ou alteração de produção.
 - **Limite de escopo:** pool de IDs reutilizáveis e rastreabilidade de movimentações externas continuam apenas hipóteses do DOM-20 §27; não foram implementados.
 - **Próximo passo único:** obter o resultado do CI do PR #6 e corrigir qualquer falha antes de integrar.
+
+
+## Resultado final da implementação — 2026-12-18
+
+- **PR #6:** https://github.com/meshwave65/mwc-ums-sim/pull/6 — MERGED.
+- **Commit em `main`:** `9f94f1ccce1be8d1a54a7d6622c1064dad10ab5a`.
+- **CI:** workflow `50382083827` concluído com sucesso; etapas Build e Regression tests aprovadas.
+- **Deploy automático:** Vercel `neco-gateway-sim`, target `production`, estado `READY`, commit SHA conferido; URL https://neco-gateway-sim.vercel.app/.
+- **Resultado técnico:** UMS→MWN agora cria MINT interno no Gateway e IDs únicos por unidade; MWN→UMS consome unidades ativas e registra BURN interno; eventos e referências dos IDs entram na MWBlockchain e seguem pelo pipeline de persistência já existente. Ethereum_sim não recebe MINT na conversão interna e continua aceitando MINT externo por ordem explícita.
+- **Economia:** testes de regressão preservaram a projeção econômica e a contabilização BRL existentes.
+- **Hipóteses do DOM-20 §27:** continuam exclusivamente conceituais; pool de IDs reutilizáveis e monitoramento/rastreabilidade externa não foram implementados.
+- **Estado da tarefa:** etapa do ledger interno concluída e integrada. Próxima evolução deve começar por nova auditoria do estado real de `main` e permanecer dentro do próximo escopo já definido, sem puxar as hipóteses laterais automaticamente.
