@@ -70,3 +70,18 @@ Retomar a implementação do ledger interno do Gateway, começando pelo desenho 
 
 ## Retomada
 Após a atualização documental, retornar à tarefa principal no repositório `mwc-ums-sim`: implementar incrementalmente o ledger interno do Gateway conforme as regras operacionais já explicitamente definidas antes desta discussão lateral. Antes de alterar código, conferir novamente o estado real de `main` e os arquivos relevantes.
+
+## Complemento após persistência BCE
+
+### Artefatos efetivamente publicados
+- **DOM-20 §27:** `BCE/temas/economia-ums-mwn-pouw-liquidez-distribuida.md` — hipóteses exploratórias registradas; commit `66362092ab6a0adb6551b38f50d46e88932d6639`.
+- **Índice curatorial:** `BCE/INDICE_CURATORIAL.md` — DOM-20 atualizado para referenciar §27 e sua classificação exploratória; commit `71ac82b79a9e25f31d2a141313be6a26e8ecc6c4`.
+- **Controle mestre:** `BCE/CONTROLE_MESTRE.md` — atualização lateral registrada, tarefa principal preservada; commit `fc806af31911532124b457cee391572dcde012f9`.
+- **RCFT inicial:** commit `24a1326ba1fbf3f4a240253abe975de7565e84a3`; este complemento documenta as referências publicadas.
+
+### Estado de publicação e retorno
+- Os quatro arquivos foram gravados na branch `main` do repositório `meshwave65/Foundation_MeshWave`.
+- Nenhuma decisão formal foi adicionada ao Registro de Decisões, pois o conteúdo permanece hipotético.
+- Nenhum código ou infraestrutura do simulador foi alterado.
+- **Frente principal retomada:** `meshwave65/mwc-ums-sim`, branch `main`; commit observado na consulta inicial `ef4c641b7c28a99a4d8d51a36865c5f33bf3b312`.
+- **Próximo passo:** retomar a implementação incremental do ledger interno do Gateway, conferindo novamente o estado remoto e os arquivos relevantes antes de qualquer alteração.
