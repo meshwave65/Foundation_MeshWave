@@ -94,3 +94,17 @@ Após a atualização documental, retornar à tarefa principal no repositório `
 - Nenhum arquivo do simulador foi alterado nesta retomada; a branch está preparada, ainda sem commits de implementação.
 - A proposta exploratória registrada na §27 do DOM-20 não será tratada como regra de implementação. A tarefa principal deve seguir as regras operacionais previamente estabelecidas, até que o responsável aprove uma revisão conceitual.
 - Próxima ação única: implementar e testar o ledger interno do Gateway na branch criada, sem adicionar externalização, monitoramento de circulação ou reutilização de identificadores provenientes apenas da hipótese lateral.
+
+
+## Progresso da retomada — implementação em revisão
+
+- **Branch:** `feature/gateway-internal-ledger`.
+- **PR aberto:** [#6 — feat: add internal Gateway MWN ledger](https://github.com/meshwave65/mwc-ums-sim/pull/6).
+- **Head:** `539a10a9a962187625a5b88175799bf4a23aa064`.
+- **Alterações:** conversão UMS→MWN passou a gerar MINT interno no Gateway; cada unidade recebe ID interno único; reconversão gera BURN interno e remove as unidades ativas correspondentes; eventos e IDs entram nos blocos MWBlockchain; Ethereum_sim não recebe MINT durante conversão interna e continua validando MINT externo por ordem explícita.
+- **Persistência:** reutilizado o pipeline existente da MWBlockchain/Supabase; nenhum schema novo.
+- **Testes:** atualizados para cobrir MINT interno, BURN, correspondência entre IDs criados/queimados/ativos e validação independente de MINT externo.
+- **CI:** workflow `50382083827` estava `queued` na última consulta. Resultado ainda não confirmado.
+- **Integração/deploy:** PR não integrado; nenhum deploy manual ou alteração de produção.
+- **Limite de escopo:** pool de IDs reutilizáveis e rastreabilidade de movimentações externas continuam apenas hipóteses do DOM-20 §27; não foram implementados.
+- **Próximo passo único:** obter o resultado do CI do PR #6 e corrigir qualquer falha antes de integrar.
