@@ -7,6 +7,7 @@
 - **Repositório de conhecimento:** `meshwave65/Foundation_MeshWave`
 - **Branch / commit inicial:** `main` / `c73c4f6d795e051022fed366c669146670e9a37c`
 - **RCFT inicial publicado:** `9004654901a75d420ed96244bf33abfa9e60705c` (commit `9004654`).
+- **Publicação da curadoria BCE:** commit `df3e7f52287793e9cf8aad4bf3e4b7bcc071c56f` (`df3e7f5`), publicado em `origin/main`; árvore limpa após o push.
 - **Ambiente:** Manus Sandbox; clone em `/home/ubuntu/projects/foundation`
 - **Missão relacionada:** SCP MISSION_0035 / `SCP-TASK-000162`, rascunho local; não foi despachada no Supabase porque o gate exige TR atual validado. Estado remoto deve ser consultado novamente antes de qualquer tentativa futura.
 - **Data/hora de abertura:** 2026-12-19, 18:24 (UTC−03)
@@ -21,7 +22,7 @@ Esta atualização lateral da BCE **não** altera a fila principal F3.3, que per
 
 1. Determinar, após auditoria documental restrita à BCE, se o domínio cabe em DOM existente ou exige novo DOM coeso; verificar índice, decisões e IDs atuais.
 2. Persistir requisitos e distinções como conceituais/propostos, não como implementação: módulos para telefones/computadores; ambiente sandbox no equipamento participante; contribuição compulsória mínima de 1% de armazenamento e 1% de processamento; adicionais voluntários com quantidade e horários escolhidos pelo participante; remuneração em UMS somente se a rede efetivamente usar recursos adicionais.
-3. Registrar explicitamente que a base de cálculo do 1%, medição, limites, segurança/isolation da sandbox, arquitetura, interfaces, execução, prova de utilidade e critérios de remuneração permanecem sem especificação ou validação quando assim confirmado.
+3. Registrar explicitamente que a base de cálculo do 1%, medição, limites, segurança/isolamento da sandbox, arquitetura, interfaces, execução, prova de utilidade e critérios de remuneração permanecem sem especificação ou validação quando assim confirmado.
 4. Manter referências canônicas a DOM-01, DOM-02, DOM-20, DOM-22, DOM-24 e, se pertinente, DOM-07; não duplicar conceitos já definidos.
 5. Atualizar índice, controle mestre e checkpoint, sem reordenar nem desbloquear F3.3; documentar proveniência e próximos passos.
 6. Publicar commits pequenos em `main` quando autorizados/disponíveis; confirmar estado remoto.
@@ -89,4 +90,4 @@ RCFT inicial persistido antes da curadoria temática. A auditoria documental con
 | Data | Alteração | Estado |
 |---|---|---|
 | 2026-12-19 | Criação do pacote inicial de contexto da frente FSM/FPM, antes de qualquer curadoria temática. | Commit `9004654`, publicado em `main`. |
-| 2026-12-19 | Curadoria documental lateral: criado DOM-26 v0.1.0, índice e controle atualizados; fontes brutas e pipeline SCP não alterados. | Publicação final a confirmar após validação, commit e push desta unidade. |
+| 2026-12-19 | Curadoria documental lateral: criado DOM-26 v0.1.0, índice e controle atualizados; fontes brutas e pipeline SCP não alterados. | Commit `df3e7f5`, publicado em `main`; verificação em `origin/main` confirmada. |
