@@ -98,3 +98,25 @@ A carteira unificada por DID consolida os eventos econômicos dos nós associado
 Até mesmo um dispositivo fixo pode consumir UMS ao manter conectividade, anunciar presença e transmitir pacotes, ainda que também ofereça recursos e termine com saldo líquido positivo. A definição completa da parcela mínima, das contribuições voluntárias e dos limites de remuneração está na fonte canônica [DOM-20 §22](economia-ums-mwn-pouw-liquidez-distribuida.md).
 
 **Limite:** esta atualização é conceitual. Não confirma que associação DID↔nós, carteira unificada, medição da parcela mínima, contabilização ou ledger estejam implementados.
+
+
+## 10. Todos os NECOwalkers são simultaneamente consumidores e contribuintes — nós deficitários e superavitários (2026-12-19)
+
+Não existem duas categorias de usuários, uma de consumidores e outra de contribuintes. **Todo NECOwalker é, ao mesmo tempo, consumidor e contribuinte da MeshWave.** A participação na rede pressupõe consumo de recursos e serviços necessários à própria conexão e operação, mesmo quando o dispositivo parece estar apenas disponibilizando capacidade.
+
+Todo participante contribui, no mínimo, com a parcela compulsória de 1% de armazenamento e 1% de processamento destinada à rede. Essa parcela pertence à rede e não gera UMS individual. Além dela, o participante pode disponibilizar voluntariamente capacidades adicionais, cuja contribuição útil poderá ser reconhecida e remunerada por PoUW.
+
+Mesmo um nó dedicado predominantemente à oferta de recursos consome algo da rede: precisa conectar-se, anunciar e atualizar seus serviços, comunicar sua disponibilidade, participar da coordenação e realizar operações necessárias à validação de suas próprias contribuições. Por isso, não deve ser classificado como exclusivamente contribuinte ou como consumidor zero.
+
+A distinção econômica pertinente ocorre no nível dos nós:
+
+- **Nó deficitário:** o consumo de UMS associado à sua operação supera a remuneração em UMS gerada por suas contribuições úteis.
+- **Nó superavitário:** a remuneração em UMS gerada por suas contribuições úteis supera o consumo associado à sua operação.
+
+Um mesmo NECOwalker pode possuir nós deficitários e superavitários simultaneamente. A carteira unificada por DID consolida os créditos e débitos de todos os dispositivos associados; o resultado líquido do conjunto determina se o saldo da carteira aumenta ou diminui. Não há carteiras econômicas independentes por dispositivo nem transferência de UMS entre os nós do mesmo titular.
+
+**Regra central:** todos contribuem e consomem; o que varia é o saldo líquido de cada nó e o resultado consolidado da carteira unificada. “Consumidor” e “contribuinte” não são perfis mutuamente exclusivos de NECOwalker.
+
+O bônus inicial de boas-vindas deve ser compreendido nesse contexto: oferece ao novo participante capacidade operacional inicial para conectar e ativar seus dispositivos, iniciar o consumo e a contribuição e permitir que o resultado econômico consolidado comece a se formar, sem impor uma compra imediata de MWN como condição de entrada.
+
+**Limite:** esta seção consolida o princípio econômico e a classificação conceitual. Não declara implementados o bônus de boas-vindas, a associação de múltiplos dispositivos, a medição individual por nó, a contabilização consolidada ou os mecanismos de PoUW.
