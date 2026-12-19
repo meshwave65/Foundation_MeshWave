@@ -353,3 +353,15 @@ O registro é conceitual; não confirma a implementação do DID único, agrega�
 
 
 - **Correção conceitual (2026-12-19):** manutenção de liquidez e estabilidade sistêmica é reconhecida como PoUW operacional. A utilidade pode ser direta, operacional ou estrutural; não se limita a serviços prestados diretamente a participantes. Esta correção substitui a formulação anterior que separava a finalidade de manutenção de liquidez do reconhecimento de PoUW.
+
+
+### DEC-BCE-030 — Participação econômica universal e classificação por nós deficitários e superavitários
+
+- **Data:** 2026-12-19
+- **Estado:** ADOTADA — princípio econômico e classificação conceitual; medição, contabilização e implementação pendentes.
+- **Decisão:** Todo NECOwalker é simultaneamente consumidor e contribuinte da MeshWave. Não existem perfis mutuamente exclusivos de usuários consumidores e usuários contribuintes. Todo participante consome recursos necessários à sua conexão, comunicação, coordenação e operação e contribui, no mínimo, com a parcela compulsória de 1% de armazenamento e 1% de processamento destinada à rede, sem geração de UMS individual por essa parcela. Contribuições voluntárias adicionais podem ser reconhecidas e remuneradas por PoUW, conforme sua utilidade comprovada.
+- **Classificação econômica:** a distinção pertinente é entre nós deficitários e nós superavitários. Um nó é deficitário quando seu consumo supera a remuneração gerada por suas contribuições úteis; é superavitário quando a remuneração supera seu consumo. Um mesmo NECOwalker pode reunir nós dos dois tipos. A carteira unificada por DID consolida os créditos e débitos de todos os dispositivos associados, e seu saldo reflete o resultado líquido do conjunto.
+- **Bônus de boas-vindas:** deve oferecer capacidade operacional inicial para o participante conectar e ativar seus dispositivos, iniciar consumo e contribuição e formar seu resultado econômico consolidado, sem exigir compra imediata de MWN como condição de entrada.
+- **Motivo:** corrigir a classificação indevida de participantes em dois perfis separados e preservar a natureza recíproca da participação na rede, inclusive para dispositivos predominantemente provedores de recursos.
+- **Limites:** o bônus, a medição individual por nó, a associação de dispositivos, a contabilização consolidada e os mecanismos de PoUW não são declarados implementados por esta decisão.
+- **Referência canônica:** [DOM-22 §10 — Todos os NECOwalkers são simultaneamente consumidores e contribuintes](temas/economia-centrada-no-meshwalker-carteira-unificada.md#10-todos-os-necowalkers-sao-simultaneamente-consumidores-e-contribuintes--nos-deficitarios-e-superavitarios-2026-12-19).
