@@ -984,3 +984,33 @@ Permanecem sem decisão:
 8. governança, autorização, transparência e auditoria do mecanismo.
 
 **Limites e estado:** esta seção registra uma tese econômica relevante para o modelo MeshWave e uma hipótese de mecanismo de expansão. Não estabelece parâmetros, direitos de emissão, garantia de resgate ou obrigação jurídica definitiva; não declara emissão antecipada pela NECO, liquidação em UMS ou queima correspondente implementadas. Nenhuma alteração de código, contrato, Gateway ou infraestrutura decorre deste registro.
+
+
+### 28.7 Vedação ao uso da liquidez antecipada como financiamento da NECO — liquidação imediata e neutralidade patrimonial
+
+A antecipação de liquidez é instrumento estritamente sistêmico. **Não pode ser utilizada para financiar a NECO, formar caixa livre, reforçar seu patrimônio disponível, custear suas atividades próprias ou gerar receita apropriável pela entidade.** Sua finalidade exclusiva é suprir insuficiência temporária de liquidez da rede e preservar sua capacidade de operação e expansão.
+
+O mecanismo deverá separar contabilmente o fluxo bruto de remuneração da NECO do valor imediatamente destinado à liquidação/queima da antecipação. A NECO pode receber créditos identificáveis em sua carteira para preservar a rastreabilidade e o histórico de cada operação, mas o montante correspondente deve ser simultaneamente destinado à queima ou baixa vinculada à manutenção de liquidez. Esses créditos não constituem saldo livre ou recurso disponível para uso da NECO.
+
+**Exemplo ilustrativo apresentado na discussão:** supondo que a NECO receba 1.000 UMS por segundo como remuneração de operações da rede e que seja identificada necessidade de disponibilizar 10.000 UMS para atender participantes ou outra demanda sistêmica sem liquidez suficiente, o mecanismo poderá registrar a disponibilização dessas 10.000 UMS como crédito de manutenção de liquidez. Nos dez segundos seguintes, os créditos de 1.000 UMS por segundo na carteira da NECO seriam registrados individualmente e, em cada ocorrência, o equivalente seria imediatamente queimado/baixado como débito de manutenção de liquidez, até a liquidação dos 10.000 UMS antecipados.
+
+O exemplo ilustra a lógica de rastreabilidade: registrar cada crédito e seu débito correspondente, sem permitir que a NECO acumule ou utilize o fluxo como financiamento. A equivalência temporal e quantitativa do exemplo não define, por si só, parâmetros universais do protocolo.
+
+Devem existir lançamentos distintos e vinculados, por exemplo:
+- **CRÉDITO DE MANUTENÇÃO DE LIQUIDEZ:** registro da remuneração/entrada contabilizada na carteira NECO e vinculada à liquidação da antecipação;
+- **DÉBITO / QUEIMA DE MANUTENÇÃO DE LIQUIDEZ:** baixa imediata do mesmo montante, vinculada ao crédito e à antecipação que está sendo liquidada.
+
+A nomenclatura final dos eventos e sua classificação contábil/protocolar permanecem sujeitas à especificação. O registro desses créditos e débitos não deve ser confundido com UMS livremente disponíveis à NECO, nem a rubrica de manutenção de liquidez deve ser apresentada como PoUW por trabalho realizado se não corresponder a uma contribuição útil efetivamente executada. O PoUW continua sujeito aos seus critérios próprios; a categoria de manutenção de liquidez identifica a finalidade econômica e o tratamento contábil do mecanismo.
+
+**Regra central:** a NECO atua como administradora do mecanismo de estabilidade de liquidez, não como beneficiária financeira da antecipação. O fluxo deve ser rastreável operação por operação e neutralizado imediatamente, sem saldo apropriável pela NECO.
+
+Esta diretriz complementa e restringe a hipótese registrada nos §§28.2–28.6: qualquer referência anterior a UMS recebidas pela NECO para liquidar antecipações deve ser interpretada sob esta regra de crédito vinculado e baixa/queima imediata, e nunca como receita acumulável ou financiamento da própria NECO.
+
+### 28.8 Questões específicas ainda abertas
+
+1. Definir se a queima é executada na mesma transação atômica do crédito vinculado ou por duas transações imediatamente sequenciais, com bloqueio de uso entre ambas.
+2. Definir a ordem de prioridade quando a remuneração da NECO for inferior ao saldo antecipado ainda pendente.
+3. Definir se o mecanismo liquida antecipações por ordem cronológica (FIFO) ou por outro critério determinístico.
+4. Definir o tratamento de falha parcial entre crédito e queima, garantindo que nenhum crédito vinculado permaneça utilizável.
+5. Definir a representação contábil e os eventos auditáveis, mantendo separados o fluxo bruto, o valor liquidado e o saldo de antecipação.
+6. Esclarecer a relação entre o exemplo de emissão/crédito de UMS para liquidez e a hipótese anterior de antecipação/emissão de MWN, evitando misturar unidades e obrigações distintas no protocolo final.
