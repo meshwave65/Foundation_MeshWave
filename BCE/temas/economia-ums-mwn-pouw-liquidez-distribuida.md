@@ -911,3 +911,76 @@ A motivação expressa foi evitar a criação redundante de identificadores e o 
 **Questões ainda abertas:** viabilidade conforme o padrão de token adotado; forma de reconciliar retornos de ativos fungíveis; condições seguras para liberar e reatribuir identificadores; estrutura mínima de histórico; fontes e frequência de observação da blockchain; e critérios para classificar divergências.
 
 **Limites e estado:** nenhuma destas hipóteses foi validada tecnicamente ou adotada como regra. Esta atualização não altera o ciclo conceitual já registrado nas seções anteriores, não modifica a tarefa de implementação em andamento e não declara pool de identificadores, rastreamento externo, indexador de blockchain ou mecanismo de conciliação implementados.
+
+
+## 28. Genesis UMS, liquidez de entrada e antecipação de expansão pela NECO — 2026-12-19
+
+**Classificação:** tese econômica estrutural identificada e registrada para continuidade; seus princípios orientadores são relevantes para o modelo, mas o mecanismo operacional, os limites e a contabilização ainda dependem de especificação. Esta seção não declara qualquer mecanismo implementado.
+
+### 28.1 O problema de partida e expansão
+
+A rede enfrenta uma dependência circular de liquidez: o participante precisa de UMS para contratar e consumir serviços; ao mesmo tempo, sua capacidade de gerar UMS depende de realizar contribuições úteis à rede, reconhecidas por PoUW. Um novo participante pode, portanto, precisar de capacidade econômica antes de ter histórico ou condições de produzir UMS.
+
+A emissão/alocação Genesis de UMS tem relevância estrutural porque permite formar a base econômica inicial a partir da qual a rede pode começar a operar. A mesma questão reaparece durante a expansão: novos participantes precisam ingressar com capacidade de consumir serviços antes que suas próprias contribuições tenham sido executadas e remuneradas.
+
+A Genesis inicial resolve o bootstrap original, mas não garante, por si só, liquidez suficiente para todas as etapas futuras de crescimento.
+
+### 28.2 Duas fontes conceitualmente distintas
+
+É necessário distinguir:
+
+1. **UMS reconhecidas por PoUW:** remuneração decorrente de contribuição útil efetivamente realizada e comprovada. É a fonte ordinária de reconhecimento econômico da atividade da rede.
+2. **Liquidez antecipada para expansão:** capacidade disponibilizada antes da produção correspondente, para permitir a entrada de participantes e atender ao crescimento quando a liquidez já existente for insuficiente.
+
+A antecipação não comprova trabalho realizado e não deve ser confundida com remuneração PoUW. Ela representa financiamento/adiantamento de capacidade econômica futura, com obrigação de liquidação segundo regras próprias.
+
+### 28.3 Papel potencial da NECO como provedora de liquidez antecipada
+
+Foi identificada a possibilidade de a NECO atuar como provedora de liquidez para a expansão do ecossistema:
+
+1. O novo participante procura obter MWN já disponíveis no mercado.
+2. Se a oferta de MWN disponível for insuficiente para atender à necessidade legítima de entrada ou expansão, a NECO poderá disponibilizar/emitar MWN antecipadamente, dentro de limites e condições protocolados.
+3. A rede passa a operar e os participantes realizam contribuições úteis.
+4. A produção reconhecida por PoUW gera UMS segundo as regras ordinárias.
+5. A liquidez antecipada é liquidada conforme a rede remunera a NECO em UMS; as MWN correspondentes à antecipação são posteriormente queimadas, retirando-as de circulação.
+
+A ideia foi descrita como uma espécie de antecipação de receita/capacidade produtiva futura: a expansão não precisa aguardar que toda a liquidez necessária seja previamente acumulada pela atividade da própria rede.
+
+### 28.4 Relação entre Genesis e antecipação
+
+A emissão Genesis e a antecipação de liquidez cumprem funções diferentes e complementares:
+
+- Genesis: estabelece a base inicial de capacidade econômica para o nascimento da rede.
+- Mercado de MWN: pode atender à demanda posterior de novos participantes usando unidades já disponíveis em circulação.
+- Antecipação pela NECO: mecanismo potencial para suprir insuficiência de oferta de MWN quando a expansão exigir liquidez adicional.
+- PoUW: gera a remuneração ordinária por contribuições úteis realizadas.
+- Liquidação e queima: mecanismo proposto para encerrar a antecipação, retirando de circulação as MWN antecipadas à medida que a obrigação seja liquidada.
+
+A necessidade de uma base Genesis não implica, por si só, que toda expansão deva ocorrer por novas emissões Genesis de UMS. A hipótese de antecipação descrita nesta seção refere-se à disponibilização antecipada de MWN pela NECO, com liquidação futura em UMS e queima das MWN correspondentes. A terminologia e o tratamento contábil definitivos ainda precisam ser fechados.
+
+### 28.5 Princípios e controles a preservar
+
+O desenho futuro deverá distinguir de forma auditável:
+- estoque e distribuição Genesis de UMS;
+- UMS produzidas por PoUW;
+- MWN adquiridas no mercado por novos participantes;
+- MWN antecipadas/emitas pela NECO;
+- saldo de antecipações ainda não liquidado;
+- UMS efetivamente recebidas pela NECO como liquidação;
+- MWN efetivamente queimadas em decorrência da liquidação.
+
+A antecipação não deve ser ilimitada nem presumida como receita realizada. Deverá possuir registro próprio, limites de exposição, identificação de origem, condições de liquidação e conciliação entre MWN antecipadas, UMS recebidas e MWN queimadas. A existência de demanda por expansão, isoladamente, não prova capacidade futura de liquidação.
+
+### 28.6 Questões ainda abertas
+
+Permanecem sem decisão:
+1. se a antecipação será contabilizada como emissão de MWN, empréstimo de liquidez, adiantamento ou outra categoria protocolar;
+2. critérios objetivos para determinar insuficiência de MWN no mercado e autorizar a antecipação;
+3. limites por operação, participante, período e exposição total da NECO;
+4. como a NECO receberá UMS para liquidar a antecipação, respeitando o princípio de que UMS são pessoais e não circulam entre carteiras;
+5. relação entre UMS Genesis, reservas iniciais, UMS PoUW e eventual necessidade de novas alocações excepcionais;
+6. taxa, proporção ou regra de liquidação e momento de queima das MWN antecipadas;
+7. tratamento de antecipações parcialmente liquidadas, vencidas ou não recuperáveis;
+8. governança, autorização, transparência e auditoria do mecanismo.
+
+**Limites e estado:** esta seção registra uma tese econômica relevante para o modelo MeshWave e uma hipótese de mecanismo de expansão. Não estabelece parâmetros, direitos de emissão, garantia de resgate ou obrigação jurídica definitiva; não declara emissão antecipada pela NECO, liquidação em UMS ou queima correspondente implementadas. Nenhuma alteração de código, contrato, Gateway ou infraestrutura decorre deste registro.
