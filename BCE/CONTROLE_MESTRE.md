@@ -726,5 +726,13 @@ A nomenclatura oficial é direcional e assimétrica: **conversão** significa UM
 - **Fonte canônica:** [DOM-20 §28.7–§28.8](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#28-genesis-ums-liquidez-de-entrada-e-antecipacao-de-expansao-pela-neco--2026-12-19).
 - **Regra:** adiantamentos de liquidez servem exclusivamente à estabilidade/expansão da rede. Não podem ser usados como financiamento, caixa livre ou receita apropriável pela NECO. Créditos lançados na carteira NECO para rastreabilidade devem ser imediatamente vinculados a débito/queima equivalente.
 - **Exemplo ilustrativo:** 10.000 UMS de necessidade, liquidadas por créditos e queimas vinculadas de 1.000 UMS/s ao longo de dez segundos. Não são parâmetros definitivos.
-- **Distinção:** crédito/débito de manutenção de liquidez é categoria de registro e finalidade econômica, não reconhecimento automático de PoUW.
+- **Classificação corrigida:** manutenção de liquidez e estabilidade sistêmica é PoUW operacional, por constituir trabalho útil à continuidade e à capacidade de atendimento da rede. Somente PoUW gera UMS; a categoria de crédito/débito registra essa modalidade de contribuição útil.
 - **Limites:** especificação contábil, atomicidade, ordem de liquidação, falhas parciais e compatibilização entre UMS e MWN pendentes. Atualização documental; nenhuma implementação declarada.
+
+
+## Correção conceitual — manutenção de liquidez como PoUW operacional (2026-12-19)
+
+- **Fonte canônica:** [DOM-20 §28.9](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#289-manutencao-de-liquidez-como-pouw-operacional--correcao-conceitual-2026-12-19).
+- **Registro:** [DEC-BCE-029](REGISTRO_DECISOES.md#dec-bce-029--genesis-ums-e-antecipacao-de-liquidez-para-expansao-da-rede).
+- **Regra:** manutenção de liquidez e estabilidade sistêmica é PoUW operacional; PoUW inclui trabalho útil direto, operacional e estrutural. Somente PoUW gera UMS.
+- **Neutralidade da NECO:** os créditos vinculados à liquidação continuam sujeitos à baixa/queima correspondente, sem saldo apropriável ou financiamento próprio.
