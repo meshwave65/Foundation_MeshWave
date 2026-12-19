@@ -2,6 +2,7 @@
 
 ## Identificação
 
+- **Versão do registro:** 1.01
 - **ID da frente:** RCFT-NECO-FSM-FPM-2026-12-19
 - **Projeto:** NECO Network Ecosystem (NECO; referências históricas MeshWave/Meshwalker permanecem conforme a fonte)
 - **Repositório de conhecimento:** `meshwave65/Foundation_MeshWave`
@@ -9,8 +10,8 @@
 - **RCFT inicial publicado:** `9004654901a75d420ed96244bf33abfa9e60705c` (commit `9004654`).
 - **Publicação da curadoria BCE:** commit `df3e7f52287793e9cf8aad4bf3e4b7bcc071c56f` (`df3e7f5`), publicado em `origin/main`; árvore limpa após o push.
 - **Ambiente:** Manus Sandbox; clone em `/home/ubuntu/projects/foundation`
-- **Missão relacionada:** SCP MISSION_0035 / `SCP-TASK-000162`, rascunho local; não foi despachada no Supabase porque o gate exige TR atual validado. Estado remoto deve ser consultado novamente antes de qualquer tentativa futura.
-- **Data/hora de abertura:** 2026-12-19, 18:24 (UTC−03)
+- **Missão relacionada:** SCP MISSION_0035, rascunho documental publicado em `meshwave65/SofiaControlPanel` no commit `33f839726ac60265384d287d99747821edb4a703`. Não existe confirmação de registro operacional em `sofia.tasks` nem de despacho. A tentativa anterior foi recusada pelo gate que exige TR atual validado; nenhuma nova escrita no banco foi feita.
+- **Data/hora de abertura/atualização:** 2026-12-19, 18:24–18:30 (UTC−03)
 
 ## Tarefa principal e exclusões
 
@@ -49,9 +50,9 @@ Esta atualização lateral da BCE **não** altera a fila principal F3.3, que per
 
 ### Fatos operacionais confirmados nesta frente
 
-- Repositórios privados independentes criados: `meshwave65/fsm` e `meshwave65/fpm`; cada um tem README inicial remoto.
-- Versões corrigidas dos READMEs estão locais e ainda não publicadas; esclarecem que a base de cálculo do 1% está pendente.
-- No SCP, existe rascunho local `MISSION_0035` e atualização local do `MISSIONS_INDEX.md`; nenhuma publicação foi confirmada.
+- Repositórios privados independentes criados: `meshwave65/fsm` e `meshwave65/fpm`; seus READMEs corrigidos estão publicados e sincronizados nos commits listados abaixo, esclarecendo que a base de cálculo do 1% está pendente.
+- No SCP, o rascunho documental de `MISSION_0035`, `MISSIONS_INDEX.md`, handoff e OR `OR-20261219-0001` foram publicados em `main`, commit `33f839726ac60265384d287d99747821edb4a703`; o OR está `SUBMITTED`, `oracle_status: PENDING`. A missão operacional não está confirmada no Supabase e não foi despachada.
+- Os READMEs corrigidos dos módulos foram publicados: FSM `1444db38a1c95911710cba7e7e225f95d22ceb56`; FPM `98c4b2dda7e5d75957f20dcea70c3e39da45e0de`. Ambos os repositórios estão sincronizados com `origin/main`.
 - A tentativa de inserir a missão no Supabase foi recusada pelo gate `mission 162 requires a validated current TR before dispatch`; não há confirmação de inserção. Não contornar o gate.
 
 ### Questões abertas
@@ -75,7 +76,7 @@ Esta atualização lateral da BCE **não** altera a fila principal F3.3, que per
 
 RCFT inicial persistido antes da curadoria temática. A auditoria documental concluiu que DOM-24 tem escopo restrito a agentes/serviços de IA e que DOM-01/20/22 são fontes canônicas das regras econômicas gerais. **DOM-26 integrado FSM/FPM foi criado** (v0.1.0), com sandbox incluída e requisitos/estado separados entre AS-IS e TO-BE.
 
-**Próximo passo único:** verificar estado remoto atual de `meshwave65/fsm` e `meshwave65/fpm`, então atualizar/publicar os READMEs corrigidos com referência a DOM-26; antes de especificar a implementação, obter definição da base e janela de cálculo do 1% e das plataformas iniciais. A missão SCP continua bloqueada até validação humana do TR v1.0.
+**Próximo passo único:** solicitar ao operador validação explícita do `TR-v1.0-DRAFT.md` da MISSION_0035 ou as correções desejadas. Até então, não despachar, não iniciar implementação e não tentar registrar/alterar `sofia.tasks`. Após validação, consultar de novo o estado operacional e confirmar elegibilidade/chave; não presumir que a chave 162 esteja disponível. Os READMEs FSM/FPM já estão publicados nos commits acima; a especificação técnica e implementação seguem pendentes, incluindo base/janela do 1%, plataformas, sandbox e limites.
 
 ## Mapa de persistência BCE
 
@@ -84,6 +85,8 @@ RCFT inicial persistido antes da curadoria temática. A auditoria documental con
 - Índice: `BCE/INDICE_CURATORIAL.md`, DOM-26 adicionado e registro lateral criado.
 - Controle mestre: `BCE/CONTROLE_MESTRE.md`, atualização lateral adicionada sem alterar a fila F3.3.
 - Registro de decisões: não alterado; nenhum desenho técnico foi aprovado e não foi necessário criar decisão formal de arquitetura.
+- Continuidade SCP: MISSION_0035, índice e handoff publicados em `meshwave65/SofiaControlPanel` no commit `33f839726ac60265384d287d99747821edb4a703`; OR `OR-20261219-0001` indexado com estado `SUBMITTED/PENDING`. Publicação documental não equivale a registro operacional, validação do TR ou dispatch.
+- Repositórios de módulos: README FSM commit `1444db38a1c95911710cba7e7e225f95d22ceb56`; README FPM commit `98c4b2dda7e5d75957f20dcea70c3e39da45e0de`; ambos conferidos em `origin/main`.
 
 ## Histórico de atualização do RCFT
 
@@ -91,3 +94,4 @@ RCFT inicial persistido antes da curadoria temática. A auditoria documental con
 |---|---|---|
 | 2026-12-19 | Criação do pacote inicial de contexto da frente FSM/FPM, antes de qualquer curadoria temática. | Commit `9004654`, publicado em `main`. |
 | 2026-12-19 | Curadoria documental lateral: criado DOM-26 v0.1.0, índice e controle atualizados; fontes brutas e pipeline SCP não alterados. | Commit `df3e7f5`, publicado em `main`; verificação em `origin/main` confirmada. |
+| 2026-12-19 | Atualização de continuidade: READMEs FSM/FPM corrigidos publicados; MISSION_0035, handoff e OR SCP publicados; registro operacional/dispatch continuam não confirmados, TR aguarda validação humana. F3.3 preservada. | FSM `1444db3`; FPM `98c4b2d`; SCP `33f8397`; este RCFT e controle mestre a publicar nesta revisão 1.01. |
