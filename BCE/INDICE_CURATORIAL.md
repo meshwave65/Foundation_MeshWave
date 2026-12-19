@@ -355,3 +355,6 @@ Estes documentos são materiais de projeto para preparação e diálogo; não s�
 - **Síntese:** a Genesis UMS permite o bootstrap inicial; a expansão pode exigir liquidez adicional antes que novos participantes tenham produzido UMS por PoUW. A hipótese é priorizar MWN já disponíveis no mercado e, se insuficientes, permitir antecipação limitada pela NECO, liquidada futuramente em UMS produzidas por PoUW, com queima das MWN correspondentes.
 - **Distinção:** remuneração PoUW e antecipação de liquidez são categorias econômicas diferentes.
 - **Pendências:** critérios de escassez, limites, contabilização, liquidação compatível com UMS pessoais/não transferíveis, queima, perdas, governança e auditoria. Nenhum mecanismo foi declarado implementado.
+
+- **Refinamento essencial:** a antecipação é exclusivamente sistêmica e não pode financiar a NECO. Créditos registrados na carteira da NECO para rastreabilidade devem ser imediatamente vinculados a débito/queima equivalente, sem saldo livre ou apropriável. O exemplo de 1.000 UMS/s por dez segundos liquidando 10.000 UMS é ilustrativo, não parâmetro aprovado.
+- **Classificação:** crédito/débito de manutenção de liquidez não equivale automaticamente a PoUW por trabalho executado. Atomicidade, ordem de liquidação, falhas parciais e conciliação entre UMS e MWN permanecem pendentes.
