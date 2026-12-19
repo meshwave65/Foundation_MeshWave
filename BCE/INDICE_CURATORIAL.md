@@ -376,3 +376,12 @@ Estes documentos são materiais de projeto para preparação e diálogo; não s�
 - **Classificação econômica:** nós são deficitários ou superavitários conforme o resultado líquido entre consumo e remuneração por contribuições úteis. Uma carteira unificada consolida os resultados de todos os nós associados ao mesmo DID.
 - **Bônus de boas-vindas:** oferece capacidade inicial para que o novo participante conecte dispositivos, opere e comece a formar seu resultado econômico consolidado sem exigência de compra imediata de MWN.
 - **Limites:** definição conceitual. Não declara implementados bônus, medição por nó, carteira unificada ou contabilização consolidada.
+
+
+## Complemento — compensação consolidada e excedente monetizável da carteira (2026-12-19)
+
+- **Fonte canônica:** [DOM-22 §10.1](temas/economia-centrada-no-meshwalker-carteira-unificada.md#101-compensacao-economica-consolidada-e-excedente-monetizavel-da-carteira--2026-12-19).
+- **Decisão relacionada:** [DEC-BCE-030](REGISTRO_DECISOES.md#dec-bce-030--participacao-economica-universal-e-classificacao-por-nos-deficitarios-e-superavitarios).
+- **Regra:** excedentes de nós superavitários podem absorver o consumo de nós deficitários associados à mesma carteira unificada, sem transferências entre carteiras ou titularidades por dispositivo.
+- **Excedente líquido:** UMS remanescentes após o consumo consolidado podem ser acumuladas ou, conforme conversibilidade e condições de mercado, convertidas em MWN e vendidas. O conjunto de dispositivos pode, portanto, gerar receita líquida mesmo contendo nós individualmente deficitários.
+- **Limite:** não há garantia de preço, liquidez ou receita; conversão e venda dependem das regras aplicáveis. Registro conceitual, sem declaração de implementação.
