@@ -736,3 +736,13 @@ A nomenclatura oficial é direcional e assimétrica: **conversão** significa UM
 - **Registro:** [DEC-BCE-029](REGISTRO_DECISOES.md#dec-bce-029--genesis-ums-e-antecipacao-de-liquidez-para-expansao-da-rede).
 - **Regra:** manutenção de liquidez e estabilidade sistêmica é PoUW operacional; PoUW inclui trabalho útil direto, operacional e estrutural. Somente PoUW gera UMS.
 - **Neutralidade da NECO:** os créditos vinculados à liquidação continuam sujeitos à baixa/queima correspondente, sem saldo apropriável ou financiamento próprio.
+
+
+## Atualização lateral — participação econômica universal e classificação por nós deficitários e superavitários (2026-12-19)
+
+- **Fonte canônica:** [DOM-22 §10](temas/economia-centrada-no-meshwalker-carteira-unificada.md#10-todos-os-necowalkers-sao-simultaneamente-consumidores-e-contribuintes--nos-deficitarios-e-superavitarios-2026-12-19).
+- **Decisão:** [DEC-BCE-030](REGISTRO_DECISOES.md#dec-bce-030--participacao-economica-universal-e-classificacao-por-nos-deficitarios-e-superavitarios).
+- **Regra consolidada:** todo NECOwalker é simultaneamente consumidor e contribuinte; não existem perfis separados de usuários consumidores e contribuintes. Todo participante consome recursos necessários à sua operação e contribui, no mínimo, com 1% de armazenamento e 1% de processamento destinados à rede, sem UMS individual por essa parcela. Contribuições voluntárias adicionais podem ser remuneradas por PoUW.
+- **Classificação:** a condição deficitária ou superavitária pertence aos nós, conforme a diferença entre consumo e remuneração por contribuição útil. A carteira unificada por DID agrega os resultados dos dispositivos associados, podendo reunir nós com resultados diferentes.
+- **Bônus de boas-vindas:** permite que o novo participante inicie a operação e conecte seus dispositivos sem exigência de compra imediata de MWN, enquanto começa a formar seu resultado econômico consolidado.
+- **Limites:** registro conceitual; não declara implementados bônus, medição, associação de dispositivos ou contabilização consolidada.
