@@ -346,3 +346,12 @@ Estes documentos são materiais de projeto para preparação e diálogo; não s�
 - **Relação com DEC-BCE-027:** mantém-se a separação preferencial entre consenso NECO e autorização MWN, com a exceção de sobreposição já definida para insuficiência de Necowalkers reais elegíveis.
 - **PoUW:** inclusão no grupo não gera UMS automaticamente; é necessário trabalho útil efetivamente executado e tecnicamente válido.
 - **Limites:** quantidade de participantes, quórum, critérios de seleção, substituição, indisponibilidade e eventual coincidência de participantes entre operações distintas permanecem pendentes. Nenhuma implementação foi declarada.
+
+
+## Atualização lateral — Genesis UMS e antecipação de liquidez para expansão (2026-12-19)
+
+- **Fonte canônica:** [DOM-20 §28](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#28-genesis-ums-liquidez-de-entrada-e-antecipacao-de-expansao-pela-neco--2026-12-19).
+- **Decisão/registro:** [DEC-BCE-029](REGISTRO_DECISOES.md#dec-bce-029--genesis-ums-e-antecipacao-de-liquidez-para-expansao-da-rede).
+- **Síntese:** a Genesis UMS permite o bootstrap inicial; a expansão pode exigir liquidez adicional antes que novos participantes tenham produzido UMS por PoUW. A hipótese é priorizar MWN já disponíveis no mercado e, se insuficientes, permitir antecipação limitada pela NECO, liquidada futuramente em UMS produzidas por PoUW, com queima das MWN correspondentes.
+- **Distinção:** remuneração PoUW e antecipação de liquidez são categorias econômicas diferentes.
+- **Pendências:** critérios de escassez, limites, contabilização, liquidação compatível com UMS pessoais/não transferíveis, queima, perdas, governança e auditoria. Nenhum mecanismo foi declarado implementado.
