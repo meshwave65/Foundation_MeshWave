@@ -365,3 +365,12 @@ O registro é conceitual; não confirma a implementação do DID único, agrega�
 - **Motivo:** corrigir a classificação indevida de participantes em dois perfis separados e preservar a natureza recíproca da participação na rede, inclusive para dispositivos predominantemente provedores de recursos.
 - **Limites:** o bônus, a medição individual por nó, a associação de dispositivos, a contabilização consolidada e os mecanismos de PoUW não são declarados implementados por esta decisão.
 - **Referência canônica:** [DOM-22 §10 — Todos os NECOwalkers são simultaneamente consumidores e contribuintes](temas/economia-centrada-no-meshwalker-carteira-unificada.md#10-todos-os-necowalkers-sao-simultaneamente-consumidores-e-contribuintes--nos-deficitarios-e-superavitarios-2026-12-19).
+
+
+### Complemento à DEC-BCE-030 — compensação consolidada e excedente monetizável
+
+- **Regra:** o resultado econômico do NECOwalker é apurado pela consolidação de consumo e geração de todos os nós associados à mesma carteira. Excedentes gerados por nós superavitários absorvem contabilmente o consumo dos nós deficitários do mesmo titular, sem transferência de UMS entre carteiras ou titularidades independentes por dispositivo.
+- **Excedente:** depois de coberto o consumo consolidado, UMS remanescentes podem permanecer acumuladas ou, conforme as regras de conversibilidade e as condições de mercado, ser convertidas em MWN e vendidas. Assim, o conjunto de dispositivos pode transformar uma operação que contém nós individualmente deficitários em fonte líquida de receita para o titular.
+- **Proveniência:** os eventos continuam identificáveis por nó para medição e auditoria, embora o resultado econômico seja consolidado na carteira unificada.
+- **Limite:** conversão e venda dependem das regras e condições de mercado; não há garantia de preço, liquidez ou receita. Nenhuma implementação é declarada.
+- **Referência canônica:** [DOM-22 §10.1](temas/economia-centrada-no-meshwalker-carteira-unificada.md#101-compensacao-economica-consolidada-e-excedente-monetizavel-da-carteira--2026-12-19).
