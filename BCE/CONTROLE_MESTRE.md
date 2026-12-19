@@ -746,3 +746,12 @@ A nomenclatura oficial é direcional e assimétrica: **conversão** significa UM
 - **Classificação:** a condição deficitária ou superavitária pertence aos nós, conforme a diferença entre consumo e remuneração por contribuição útil. A carteira unificada por DID agrega os resultados dos dispositivos associados, podendo reunir nós com resultados diferentes.
 - **Bônus de boas-vindas:** permite que o novo participante inicie a operação e conecte seus dispositivos sem exigência de compra imediata de MWN, enquanto começa a formar seu resultado econômico consolidado.
 - **Limites:** registro conceitual; não declara implementados bônus, medição, associação de dispositivos ou contabilização consolidada.
+
+
+## Complemento — compensação consolidada e excedente monetizável da carteira (2026-12-19)
+
+- **Fonte canônica:** [DOM-22 §10.1](temas/economia-centrada-no-meshwalker-carteira-unificada.md#101-compensacao-economica-consolidada-e-excedente-monetizavel-da-carteira--2026-12-19).
+- **Decisão relacionada:** [DEC-BCE-030](REGISTRO_DECISOES.md#dec-bce-030--participacao-economica-universal-e-classificacao-por-nos-deficitarios-e-superavitarios).
+- **Regra:** o resultado econômico é consolidado na carteira do NECOwalker. Excedentes dos nós superavitários cobrem contabilmente o consumo dos nós deficitários do mesmo titular, sem transferência entre carteiras de dispositivos.
+- **Excedente:** UMS remanescentes podem ser acumuladas ou convertidas em MWN e vendidas, se as regras de conversibilidade e as condições de mercado permitirem. O conjunto pode gerar receita líquida mesmo contendo nós individualmente deficitários.
+- **Limite:** sem garantia de preço, liquidez ou receita; atualização conceitual, sem implementação declarada.
