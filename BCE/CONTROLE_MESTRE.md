@@ -755,3 +755,13 @@ A nomenclatura oficial é direcional e assimétrica: **conversão** significa UM
 - **Regra:** o resultado econômico é consolidado na carteira do NECOwalker. Excedentes dos nós superavitários cobrem contabilmente o consumo dos nós deficitários do mesmo titular, sem transferência entre carteiras de dispositivos.
 - **Excedente:** UMS remanescentes podem ser acumuladas ou convertidas em MWN e vendidas, se as regras de conversibilidade e as condições de mercado permitirem. O conjunto pode gerar receita líquida mesmo contendo nós individualmente deficitários.
 - **Limite:** sem garantia de preço, liquidez ou receita; atualização conceitual, sem implementação declarada.
+
+
+## Atualização lateral — 2026-12-19 — FSM/FPM
+
+- RCFT-NECO-FSM-FPM-2026-12-19 criado antes de qualquer alteração temática e publicado inicialmente em `9004654`; complementado nesta unidade com referências canônicas e commits finais.
+- Criado [DOM-26 — Módulos Federados de Armazenamento e Processamento](temas/modulos-federados-fsm-fpm.md), v0.1.0, como conceito/requisitos, não implementação. A convenção de baseline dos módulos é 1.0; isso não declara release executável.
+- FSM/FPM são um domínio técnico coeso; sandbox fica no mesmo DOM. DOM-24 permanece restrito a agentes/serviços de IA. DOM-01/20/22 preservam a fonte canônica das regras gerais de contribuição e UMS.
+- Índice e checkpoint atualizados. Não foram abertas fontes brutas em `KNOWLEDGE/`; nenhum código, banco, serviço ou infraestrutura foi alterado nesta atualização BCE.
+- A fila F3.3 permanece bloqueada em `MISSION_0011/F3.3-COORD-008`; nenhum próximo caminho físico foi escolhido.
+- Próxima ação da frente FSM/FPM: verificar os repositórios remotos e reconciliar os READMEs corrigidos com DOM-26; para especificação de implementação, obter definição da base/janela do 1% e das plataformas-alvo iniciais. O registro SCP ainda depende de TR v1.0 validado; não tentar despacho antes disso.

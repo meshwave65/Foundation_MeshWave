@@ -55,6 +55,7 @@ Este índice define a arquitetura documental da Base de Conhecimento Evolutivo. 
 
 | DOM-23 | `BCE/temas/afericao-servicos-qualidade-e-privacidade.md` | Como aferição opcional, protocolos abertos, homologação, governança e privacidade por adesão podem apoiar a verificação de serviços? | Definição conceitual do responsável em 2026-11-08; relacionada a DOM-02, DOM-14, DOM-15 e DOM-20 | CONCEITO REGISTRADO PARA ROADMAP — requisitos, comissão, homologação, aferidores e implementação pendentes |
 | DOM-24 | `BCE/temas/cooperativa-capacidade-computacional-agentes-ums.md` | Como participantes podem contribuir voluntariamente com agentes/capacidade de IA e usufruir da capacidade coletiva, respeitando a natureza interna da UMS e as regras dos fornecedores? | Esclarecimentos do responsável em 2026-11-27 e delimitação de escopo em 2026-12-16; OR-COOP-UMS-001; relação com DOM-01/20/22/23 | CONCEITO REGISTRADO — escopo preservado para contribuição voluntária de agentes/serviços de IA; parcela mínima geral do Meshwalker e remuneração de capacidades adicionais remetidas a DOM-01/20/22. Permissões dos fornecedores, governança, PoUW e conformidade permanecem pendentes |
+| DOM-26 | `BCE/temas/modulos-federados-fsm-fpm.md` | Qual é o estado constatado e a visão técnica dos módulos federados FSM/FPM e da sandbox local? | Solicitação explícita do responsável em 2026-12-19; repositórios privados `meshwave65/fsm` e `meshwave65/fpm` reportados no RCFT | CONCEITO REGISTRADO — módulos e sandbox são requisitos/propostas; código, arquitetura, segurança, instalação, medição, integração e operação não confirmados; contribuição e UMS remetidas a DOM-01/20/22 |
 
 ### P2 — Implementação, operações e segurança
 
@@ -385,3 +386,11 @@ Estes documentos são materiais de projeto para preparação e diálogo; não s�
 - **Regra:** excedentes de nós superavitários podem absorver o consumo de nós deficitários associados à mesma carteira unificada, sem transferências entre carteiras ou titularidades por dispositivo.
 - **Excedente líquido:** UMS remanescentes após o consumo consolidado podem ser acumuladas ou, conforme conversibilidade e condições de mercado, convertidas em MWN e vendidas. O conjunto de dispositivos pode, portanto, gerar receita líquida mesmo contendo nós individualmente deficitários.
 - **Limite:** não há garantia de preço, liquidez ou receita; conversão e venda dependem das regras aplicáveis. Registro conceitual, sem declaração de implementação.
+
+
+## Registro lateral — módulos federados FSM/FPM (2026-12-19)
+
+- [DOM-26 — Módulos Federados de Armazenamento e Processamento](temas/modulos-federados-fsm-fpm.md) é a fonte canônica integrada dos requisitos e lacunas FSM/FPM, incluindo sandbox.
+- DOM-01 §14.3, DOM-20 §22 e DOM-22 §10 permanecem as fontes canônicas das regras econômicas; DOM-24 continua restrito a agentes/serviços de IA.
+- Checkpoint/RCFT: [RCFT FSM/FPM](sessoes/2026-12-19_rcft-fsm-fpm.md).
+- Estado: conceito/requisitos registrados; implementação, especificação técnica e operação não confirmadas. Fila principal F3.3 preservada em `MISSION_0011/F3.3-COORD-008`.
