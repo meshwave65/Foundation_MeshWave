@@ -1000,7 +1000,7 @@ Devem existir lançamentos distintos e vinculados, por exemplo:
 - **CRÉDITO DE MANUTENÇÃO DE LIQUIDEZ:** registro da remuneração/entrada contabilizada na carteira NECO e vinculada à liquidação da antecipação;
 - **DÉBITO / QUEIMA DE MANUTENÇÃO DE LIQUIDEZ:** baixa imediata do mesmo montante, vinculada ao crédito e à antecipação que está sendo liquidada.
 
-A nomenclatura final dos eventos e sua classificação contábil/protocolar permanecem sujeitas à especificação. O registro desses créditos e débitos não deve ser confundido com UMS livremente disponíveis à NECO, nem a rubrica de manutenção de liquidez deve ser apresentada como PoUW por trabalho realizado se não corresponder a uma contribuição útil efetivamente executada. O PoUW continua sujeito aos seus critérios próprios; a categoria de manutenção de liquidez identifica a finalidade econômica e o tratamento contábil do mecanismo.
+A nomenclatura final dos eventos e sua classificação contábil/protocolar permanecem sujeitas à especificação. O registro desses créditos e débitos não deve ser confundido com UMS livremente disponíveis à NECO. **A manutenção da liquidez e da estabilidade sistêmica é, ela própria, uma contribuição útil à rede e constitui uma modalidade de PoUW operacional.** O trabalho útil não se limita à prestação direta de serviços a participantes: inclui também atividades necessárias à continuidade, ao equilíbrio operacional e à capacidade de atendimento da rede. Portanto, quando o mecanismo de manutenção de liquidez executa efetivamente essa função sistêmica, sua classificação é PoUW operacional e a UMS correspondente decorre dessa contribuição útil. O crédito de manutenção de liquidez identifica a finalidade econômica e o registro protocolar dessa modalidade de PoUW; não é uma exceção à regra de que somente PoUW gera UMS.
 
 **Regra central:** a NECO atua como administradora do mecanismo de estabilidade de liquidez, não como beneficiária financeira da antecipação. O fluxo deve ser rastreável operação por operação e neutralizado imediatamente, sem saldo apropriável pela NECO.
 
@@ -1014,3 +1014,12 @@ Esta diretriz complementa e restringe a hipótese registrada nos §§28.2–28.6
 4. Definir o tratamento de falha parcial entre crédito e queima, garantindo que nenhum crédito vinculado permaneça utilizável.
 5. Definir a representação contábil e os eventos auditáveis, mantendo separados o fluxo bruto, o valor liquidado e o saldo de antecipação.
 6. Esclarecer a relação entre o exemplo de emissão/crédito de UMS para liquidez e a hipótese anterior de antecipação/emissão de MWN, evitando misturar unidades e obrigações distintas no protocolo final.
+
+
+### 28.9 Manutenção de liquidez como PoUW operacional — correção conceitual (2026-12-19)
+
+A manutenção da liquidez e da estabilidade sistêmica é reconhecida como **PoUW operacional**. Trata-se de trabalho útil porque sustenta a continuidade da rede, permite atender demandas legítimas e evita que insuficiência de liquidez comprometa seu funcionamento ou sua expansão. O conceito de trabalho útil abrange tanto contribuições que atendem diretamente a usuários quanto contribuições operacionais e estruturais indispensáveis à própria rede.
+
+A criação/disponibilização de UMS pelo mecanismo especial de manutenção de liquidez é, portanto, reconhecida dentro do PoUW, e não como geração externa ou exceção à regra. A classificação PoUW operacional depende da finalidade e da função sistêmica efetivamente desempenhada pelo mecanismo. A rubrica de crédito de manutenção de liquidez registra essa modalidade de trabalho útil; os lançamentos de remuneração da NECO e sua baixa/queima vinculada continuam sujeitos à regra de neutralidade patrimonial do §28.7. A NECO não pode acumular ou apropriar-se desses valores como financiamento próprio.
+
+**Regra consolidada:** somente PoUW gera UMS; PoUW inclui trabalho útil direto, operacional e estrutural. A manutenção da liquidez e da estabilidade da rede enquadra-se como PoUW operacional quando efetivamente desempenha essa função.
