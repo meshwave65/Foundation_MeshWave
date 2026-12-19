@@ -2,7 +2,7 @@
 
 ## Identificação
 
-- **Versão do registro:** 1.02
+- **Versão do registro:** 1.03
 - **ID da frente:** RCFT-NECO-FSM-FPM-2026-12-19
 - **Projeto:** NECO Network Ecosystem (NECO; referências históricas MeshWave/Meshwalker permanecem conforme a fonte)
 - **Repositório de conhecimento:** `meshwave65/Foundation_MeshWave`
@@ -10,8 +10,8 @@
 - **RCFT inicial publicado:** `9004654901a75d420ed96244bf33abfa9e60705c` (commit `9004654`).
 - **Publicação da curadoria BCE:** commit `df3e7f52287793e9cf8aad4bf3e4b7bcc071c56f` (`df3e7f5`), publicado em `origin/main`; árvore limpa após o push.
 - **Ambiente:** Manus Sandbox; clone em `/home/ubuntu/projects/foundation`
-- **Missão relacionada:** SCP MISSION_0035, rascunho documental publicado em `meshwave65/SofiaControlPanel` no commit `33f839726ac60265384d287d99747821edb4a703`. Não existe confirmação de registro operacional em `sofia.tasks` nem de despacho. A tentativa anterior foi recusada pelo gate que exige TR atual validado; nenhuma nova escrita no banco foi feita.
-- **Data/hora de abertura/atualização:** 2026-12-19, 18:24–18:32 (UTC−03)
+- **Missão relacionada:** SCP MISSION_0035; TR v1.0 VALIDATED pela aprovação humana de `2026-12-19T18:55:34-03:00`, registrada documentalmente no repositório GitHub do SCP como arquivo separado. Consultas read-only atuais não localizaram registro raiz/documento no catálogo operacional; sem tarefa filha e sem despacho. A skill de despacho permanece DRAFT e limitada a testes autorizados.
+- **Data/hora de abertura/atualização:** 2026-12-19, 18:24–18:59 (UTC−03)
 
 ## Tarefa principal e exclusões
 
@@ -62,7 +62,7 @@ Esta atualização lateral da BCE **não** altera a fila principal F3.3, que per
 - Protocolo de descoberta/alocação, execução e verificação de uso útil; medição e contabilização de UMS; regras de falha e disputa.
 - Contratos, versões e requisitos de instalação em sistemas móveis/desktop; suporte a dispositivos e limites de bateria, rede e recursos.
 - Interfaces FSM/FPM e relacionamento com SOFIA/SCP, identidade/DID, economia/PoUW e ambiente operacional do participante.
-- Validação do TR da MISSION_0035 permanece necessária antes de qualquer despacho SCP.
+- TR v1.0 da MISSION_0035 foi validado; início de protótipos não produtivos com dados sintéticos foi autorizado. Registro raiz e documento no catálogo SCP não foram encontrados na consulta atual; não houve escrita nem despacho.
 
 ## Restrições e autorizações
 
@@ -76,7 +76,7 @@ Esta atualização lateral da BCE **não** altera a fila principal F3.3, que per
 
 RCFT inicial persistido antes da curadoria temática. A auditoria documental concluiu que DOM-24 tem escopo restrito a agentes/serviços de IA e que DOM-01/20/22 são fontes canônicas das regras econômicas gerais. **DOM-26 integrado FSM/FPM foi criado** (v0.1.0), com sandbox incluída e requisitos/estado separados entre AS-IS e TO-BE.
 
-**Próximo passo único:** solicitar ao operador validação explícita do `TR-v1.0-DRAFT.md` da MISSION_0035 ou as correções desejadas. Até então, não despachar, não iniciar implementação e não tentar registrar/alterar `sofia.tasks`. Após validação, consultar de novo o estado operacional e confirmar elegibilidade/chave; não presumir que a chave 162 esteja disponível. Os READMEs FSM/FPM já estão publicados nos commits acima; a especificação técnica e implementação seguem pendentes, incluindo base/janela do 1%, plataformas, sandbox e limites.
+**Próximo passo único:** aguardar revisão Oracle e caminho SCP autorizado para missão real; após isso, reconciliar/criar a raiz e persistir TR/solicitação nos documentos canônicos pelo fluxo suportado, preparando despacho apenas se a skill e o mecanismo oficial estiverem autorizados. Não presumir ID 162. O TR autoriza iniciar protótipos somente com dados sintéticos e sem produção; decisões sobre base/janela do 1%, plataformas, limites, segurança e medição/UMS continuam pendentes. Nenhuma unidade de implementação foi despachada ou iniciada nesta intervenção.
 
 ## Mapa de persistência BCE
 
@@ -85,7 +85,7 @@ RCFT inicial persistido antes da curadoria temática. A auditoria documental con
 - Índice: `BCE/INDICE_CURATORIAL.md`, DOM-26 adicionado e registro lateral criado.
 - Controle mestre: `BCE/CONTROLE_MESTRE.md`, atualização lateral adicionada sem alterar a fila F3.3.
 - Registro de decisões: não alterado; nenhum desenho técnico foi aprovado e não foi necessário criar decisão formal de arquitetura.
-- Continuidade SCP: MISSION_0035, índice e handoff publicados em `meshwave65/SofiaControlPanel` no commit `33f839726ac60265384d287d99747821edb4a703`; OR `OR-20261219-0001` indexado com estado `SUBMITTED/PENDING`. Publicação documental não equivale a registro operacional, validação do TR ou dispatch.
+- Continuidade SCP: MISSION_0035, índice e handoff iniciais publicados em `meshwave65/SofiaControlPanel` no commit `33f839726ac60265384d287d99747821edb4a703`; aprovação humana do TR v1.0 registrada em `TR-v1.0-VALIDATED.md` e OR `OR-20261219-0002` criado como `SUBMITTED/PENDING`. Consultas read-only não localizaram raiz/documento no catálogo operacional; não houve dispatch.
 - Repositórios de módulos: README FSM commit `1444db38a1c95911710cba7e7e225f95d22ceb56`; README FPM commit `98c4b2dda7e5d75957f20dcea70c3e39da45e0de`; ambos conferidos em `origin/main`.
 
 ## Histórico de atualização do RCFT
@@ -95,3 +95,4 @@ RCFT inicial persistido antes da curadoria temática. A auditoria documental con
 | 2026-12-19 | Criação do pacote inicial de contexto da frente FSM/FPM, antes de qualquer curadoria temática. | Commit `9004654`, publicado em `main`. |
 | 2026-12-19 | Curadoria documental lateral: criado DOM-26 v0.1.0, índice e controle atualizados; fontes brutas e pipeline SCP não alterados. | Commit `df3e7f5`, publicado em `main`; verificação em `origin/main` confirmada. |
 | 2026-12-19 | Atualização de continuidade: READMEs FSM/FPM corrigidos publicados; MISSION_0035, handoff e OR SCP publicados; registro operacional/dispatch continuam não confirmados, TR aguarda validação humana. F3.3 preservada. | FSM `1444db3`; FPM `98c4b2d`; SCP `33f8397`; RCFT e controle mestre revisão 1.01 publicados no commit BCE `0d640f5`. |
+| 2026-12-19 | Aprovação humana do TR v1.0 registrada no SCP; consultas atuais não localizaram raiz/documento operacional; sem escrita Supabase, tarefa filha, dispatch ou implementação. Skill de despacho permanece DRAFT; protótipos autorizados apenas em escopo sintético não produtivo. F3.3 preservada. | SCP OR `OR-20261219-0002`; checkpoint `2026-12-19_validacao-tr-fsm-fpm.md`; RCFT revisão 1.03 nesta atualização BCE. |
