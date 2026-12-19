@@ -120,3 +120,18 @@ Um mesmo NECOwalker pode possuir nós deficitários e superavitários simultanea
 O bônus inicial de boas-vindas deve ser compreendido nesse contexto: oferece ao novo participante capacidade operacional inicial para conectar e ativar seus dispositivos, iniciar o consumo e a contribuição e permitir que o resultado econômico consolidado comece a se formar, sem impor uma compra imediata de MWN como condição de entrada.
 
 **Limite:** esta seção consolida o princípio econômico e a classificação conceitual. Não declara implementados o bônus de boas-vindas, a associação de múltiplos dispositivos, a medição individual por nó, a contabilização consolidada ou os mecanismos de PoUW.
+
+
+### 10.1. Compensação econômica consolidada e excedente monetizável da carteira — 2026-12-19
+
+A consolidação dos créditos e débitos de todos os nós associados ao mesmo DID permite que o resultado superavitário de determinados dispositivos absorva economicamente o consumo deficitário de outros, sem que o titular precise administrar saldos ou realizar transferências entre equipamentos.
+
+Assim, um nó deficitário não precisa, por si só, provocar uma despesa adicional ou interromper sua operação para o titular quando os demais nós da mesma carteira produzem excedentes suficientes para cobrir o consumo consolidado. O que importa é o resultado líquido da carteira unificada, e não o desempenho isolado de cada dispositivo.
+
+Quando, depois de contabilizado o consumo de todos os nós associados, ainda houver excedente de UMS, esse saldo poderá permanecer na carteira ou, observadas as regras de conversibilidade e acesso ao mercado, ser convertido em MWN e vendido. Dessa forma, a contribuição superavitária de alguns dispositivos pode não apenas compensar o custo operacional dos demais, mas também transformar o conjunto de dispositivos em fonte de receita para o titular.
+
+A consolidação é contábil no nível da carteira: não representa transferência de UMS entre nós ou carteiras independentes por equipamento. A origem dos créditos e débitos continua identificável por nó para medição, auditoria e atribuição.
+
+**Regra econômica:** o custo ou resultado econômico relevante para o NECOwalker é o saldo líquido consolidado de sua carteira. Nós deficitários podem ser sustentados pelos excedentes de nós superavitários do mesmo titular; excedentes remanescentes podem constituir saldo acumulado e, se permitido pelas regras vigentes, fonte de receita mediante conversão e venda de MWN.
+
+**Limite:** a possibilidade de conversão e venda depende das regras de conversibilidade, disponibilidade de mercado e demais controles aplicáveis. Esta definição não garante preço, liquidez de mercado ou receita determinada, nem declara esses mecanismos implementados.
