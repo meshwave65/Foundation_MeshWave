@@ -357,4 +357,12 @@ Estes documentos são materiais de projeto para preparação e diálogo; não s�
 - **Pendências:** critérios de escassez, limites, contabilização, liquidação compatível com UMS pessoais/não transferíveis, queima, perdas, governança e auditoria. Nenhum mecanismo foi declarado implementado.
 
 - **Refinamento essencial:** a antecipação é exclusivamente sistêmica e não pode financiar a NECO. Créditos registrados na carteira da NECO para rastreabilidade devem ser imediatamente vinculados a débito/queima equivalente, sem saldo livre ou apropriável. O exemplo de 1.000 UMS/s por dez segundos liquidando 10.000 UMS é ilustrativo, não parâmetro aprovado.
-- **Classificação:** crédito/débito de manutenção de liquidez não equivale automaticamente a PoUW por trabalho executado. Atomicidade, ordem de liquidação, falhas parciais e conciliação entre UMS e MWN permanecem pendentes.
+- **Classificação corrigida:** manutenção da liquidez e estabilidade sistêmica constitui PoUW operacional, pois é trabalho útil necessário à continuidade e à capacidade de atendimento da rede. Somente PoUW gera UMS; o mecanismo não é exceção a essa regra. Atomicidade, ordem de liquidação, falhas parciais e conciliação entre UMS e MWN permanecem pendentes.
+
+
+## Correção conceitual — manutenção de liquidez como PoUW operacional (2026-12-19)
+
+- **Fonte canônica:** [DOM-20 §28.9](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#289-manutencao-de-liquidez-como-pouw-operacional--correcao-conceitual-2026-12-19).
+- **Registro:** [DEC-BCE-029](REGISTRO_DECISOES.md#dec-bce-029--genesis-ums-e-antecipacao-de-liquidez-para-expansao-da-rede).
+- **Correção:** manutenção da liquidez e estabilidade sistêmica é trabalho útil e modalidade de PoUW operacional. O PoUW abrange contribuições diretas, operacionais e estruturais; somente PoUW gera UMS. O crédito de manutenção de liquidez registra essa modalidade, sem constituir exceção à regra.
+- **Regra preservada:** a NECO administra o mecanismo, mas não pode acumular ou apropriar-se dos créditos de liquidação como financiamento próprio; permanecem os lançamentos vinculados e a baixa/queima correspondente.
