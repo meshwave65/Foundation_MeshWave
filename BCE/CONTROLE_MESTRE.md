@@ -719,3 +719,12 @@ A nomenclatura oficial é direcional e assimétrica: **conversão** significa UM
 - **Distinção econômica:** remuneração por PoUW não se confunde com adiantamento de liquidez para expansão.
 - **Pendências:** critérios, limites, forma contábil, recebimento de UMS pela NECO sem violar o caráter pessoal/não transferível das UMS, queima, governança e auditoria.
 - **Limites:** registro conceitual. Não houve alteração de código, contrato, Gateway, mecanismo de emissão/queima ou infraestrutura.
+
+
+### Refinamento da DEC-BCE-029 — vedação ao financiamento da NECO (2026-12-19)
+
+- **Fonte canônica:** [DOM-20 §28.7–§28.8](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#28-genesis-ums-liquidez-de-entrada-e-antecipacao-de-expansao-pela-neco--2026-12-19).
+- **Regra:** adiantamentos de liquidez servem exclusivamente à estabilidade/expansão da rede. Não podem ser usados como financiamento, caixa livre ou receita apropriável pela NECO. Créditos lançados na carteira NECO para rastreabilidade devem ser imediatamente vinculados a débito/queima equivalente.
+- **Exemplo ilustrativo:** 10.000 UMS de necessidade, liquidadas por créditos e queimas vinculadas de 1.000 UMS/s ao longo de dez segundos. Não são parâmetros definitivos.
+- **Distinção:** crédito/débito de manutenção de liquidez é categoria de registro e finalidade econômica, não reconhecimento automático de PoUW.
+- **Limites:** especificação contábil, atomicidade, ordem de liquidação, falhas parciais e compatibilização entre UMS e MWN pendentes. Atualização documental; nenhuma implementação declarada.
