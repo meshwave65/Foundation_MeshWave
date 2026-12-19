@@ -709,3 +709,13 @@ A nomenclatura oficial é direcional e assimétrica: **conversão** significa UM
 - **Implementação entregue:** conversão UMS→MWN gera MINT interno no Gateway; unidades recebem IDs internos únicos; reconversão gera BURN interno; eventos e referências de unidades são registrados na MWBlockchain usando o pipeline existente; Ethereum_sim fica reservada para MINT externo por ordem explícita.
 - **Escopo não incluído:** externalização pela UI, BURN externo, retorno externo, pool de IDs reutilizáveis, rastreamento de movimentações públicas, monitoramento de exchanges ou novo schema de persistência.
 - **Continuidade:** as ideias exploratórias da DOM-20 §27 permanecem hipóteses, sem alteração de status. Próxima tarefa deve partir do código já integrado em `main`, sem antecipar esses itens.
+
+
+## Atualização lateral — Genesis UMS e antecipação de liquidez para expansão (2026-12-19)
+
+- **Fonte canônica:** [DOM-20 §28](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#28-genesis-ums-liquidez-de-entrada-e-antecipacao-de-expansao-pela-neco--2026-12-19).
+- **Registro:** [DEC-BCE-029](REGISTRO_DECISOES.md#dec-bce-029--genesis-ums-e-antecipacao-de-liquidez-para-expansao-da-rede).
+- **Síntese:** a Genesis UMS resolve o bootstrap inicial, mas não garante a liquidez necessária à expansão. A hipótese registrada prioriza a aquisição de MWN já disponíveis no mercado e admite antecipação limitada pela NECO quando houver insuficiência; a liquidação ocorreria com UMS produzidas por PoUW e seria acompanhada da queima das MWN antecipadas.
+- **Distinção econômica:** remuneração por PoUW não se confunde com adiantamento de liquidez para expansão.
+- **Pendências:** critérios, limites, forma contábil, recebimento de UMS pela NECO sem violar o caráter pessoal/não transferível das UMS, queima, governança e auditoria.
+- **Limites:** registro conceitual. Não houve alteração de código, contrato, Gateway, mecanismo de emissão/queima ou infraestrutura.
