@@ -2,7 +2,7 @@
 
 ## Identificação
 
-- **Versão do registro:** 1.01
+- **Versão do registro:** 1.02
 - **ID da frente:** RCFT-NECO-FSM-FPM-2026-12-19
 - **Projeto:** NECO Network Ecosystem (NECO; referências históricas MeshWave/Meshwalker permanecem conforme a fonte)
 - **Repositório de conhecimento:** `meshwave65/Foundation_MeshWave`
@@ -11,7 +11,7 @@
 - **Publicação da curadoria BCE:** commit `df3e7f52287793e9cf8aad4bf3e4b7bcc071c56f` (`df3e7f5`), publicado em `origin/main`; árvore limpa após o push.
 - **Ambiente:** Manus Sandbox; clone em `/home/ubuntu/projects/foundation`
 - **Missão relacionada:** SCP MISSION_0035, rascunho documental publicado em `meshwave65/SofiaControlPanel` no commit `33f839726ac60265384d287d99747821edb4a703`. Não existe confirmação de registro operacional em `sofia.tasks` nem de despacho. A tentativa anterior foi recusada pelo gate que exige TR atual validado; nenhuma nova escrita no banco foi feita.
-- **Data/hora de abertura/atualização:** 2026-12-19, 18:24–18:30 (UTC−03)
+- **Data/hora de abertura/atualização:** 2026-12-19, 18:24–18:32 (UTC−03)
 
 ## Tarefa principal e exclusões
 
@@ -94,4 +94,4 @@ RCFT inicial persistido antes da curadoria temática. A auditoria documental con
 |---|---|---|
 | 2026-12-19 | Criação do pacote inicial de contexto da frente FSM/FPM, antes de qualquer curadoria temática. | Commit `9004654`, publicado em `main`. |
 | 2026-12-19 | Curadoria documental lateral: criado DOM-26 v0.1.0, índice e controle atualizados; fontes brutas e pipeline SCP não alterados. | Commit `df3e7f5`, publicado em `main`; verificação em `origin/main` confirmada. |
-| 2026-12-19 | Atualização de continuidade: READMEs FSM/FPM corrigidos publicados; MISSION_0035, handoff e OR SCP publicados; registro operacional/dispatch continuam não confirmados, TR aguarda validação humana. F3.3 preservada. | FSM `1444db3`; FPM `98c4b2d`; SCP `33f8397`; este RCFT e controle mestre a publicar nesta revisão 1.01. |
+| 2026-12-19 | Atualização de continuidade: READMEs FSM/FPM corrigidos publicados; MISSION_0035, handoff e OR SCP publicados; registro operacional/dispatch continuam não confirmados, TR aguarda validação humana. F3.3 preservada. | FSM `1444db3`; FPM `98c4b2d`; SCP `33f8397`; RCFT e controle mestre revisão 1.01 publicados no commit BCE `0d640f5`. |

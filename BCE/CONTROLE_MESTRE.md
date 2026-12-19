@@ -70,7 +70,7 @@
 
 ## Atualização lateral — 2026-12-19 — FSM/FPM e MISSION_0035
 
-- Continuidade canônica: [`BCE/sessoes/2026-12-19_rcft-fsm-fpm.md`](sessoes/2026-12-19_rcft-fsm-fpm.md), revisão 1.01.
+- Continuidade canônica: [`BCE/sessoes/2026-12-19_rcft-fsm-fpm.md`](sessoes/2026-12-19_rcft-fsm-fpm.md), revisão 1.02.
 - DOM-26 FSM/FPM continua conceitual, v0.1.0; nenhuma implementação, sandbox ou validação operacional foi feita.
 - READMEs corrigidos e sincronizados: FSM `meshwave65/fsm` commit `1444db38a1c95911710cba7e7e225f95d22ceb56`; FPM `meshwave65/fpm` commit `98c4b2dda7e5d75957f20dcea70c3e39da45e0de`.
 - MISSION_0035, `MISSIONS_INDEX.md`, handoff e OR `OR-20261219-0001` publicados em `meshwave65/SofiaControlPanel`, commit `33f839726ac60265384d287d99747821edb4a703`. O OR está `SUBMITTED`, `oracle_status: PENDING`.
