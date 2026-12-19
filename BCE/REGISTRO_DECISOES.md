@@ -332,3 +332,15 @@ O registro é conceitual; não confirma a implementação do DID único, agrega�
 - **PoUW:** a seleção ou participação no grupo não gera UMS automaticamente. Somente trabalho útil efetivamente executado e tecnicamente válido pode ser reconhecido conforme as regras de PoUW.
 - **Pendências:** quantidade de participantes por operação, quórum, limiares, critérios de seleção e substituição, tratamento de indisponibilidade e eventual coincidência de participantes entre grupos de operações diferentes.
 - **Referência canônica:** [DOM-20 §26 — Grupos de autorização independentes para cada operação MWN](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#26-grupos-de-autorizacao-independentes-para-cada-operacao-mwn--2026-12-17).
+
+
+### DEC-BCE-029 — Genesis UMS e antecipação de liquidez para expansão da rede
+
+- **Data:** 2026-12-19
+- **Estado:** REGISTRADA — tese econômica estrutural e mecanismo exploratório; parâmetros, governança, contabilização e implementação pendentes.
+- **Tese:** a rede precisa de capacidade econômica para que novos participantes consumam serviços antes de terem condições de gerar UMS por suas próprias contribuições PoUW. A alocação Genesis de UMS permite o bootstrap inicial, mas não assegura liquidez suficiente para a expansão contínua.
+- **Mecanismo em estudo:** novos participantes devem poder obter MWN já disponíveis no mercado. Se a oferta for insuficiente, a NECO poderá, sob limites e critérios ainda a definir, antecipar/disponibilizar MWN para viabilizar a expansão. À medida que a rede produzir UMS por PoUW, a NECO poderá receber UMS para liquidar a antecipação e as MWN correspondentes serão queimadas.
+- **Distinção obrigatória:** UMS por PoUW são remuneração de trabalho útil realizado; liquidez antecipada é adiantamento de capacidade econômica futura e não prova PoUW nem deve ser contabilizada como remuneração por trabalho.
+- **Princípio de prudência:** Genesis inicial, aquisição de MWN no mercado e antecipação pela NECO são mecanismos distintos. A antecipação exige registro próprio, limites de exposição, origem identificável e conciliação entre MWN antecipadas, UMS recebidas e MWN queimadas.
+- **Pendências:** forma contábil/jurídica da antecipação; critérios de escassez; limites; liquidação compatível com a natureza pessoal e não transferível das UMS; proporção e momento da queima; inadimplência/perdas; governança e auditoria.
+- **Referência canônica:** [DOM-20 §28 — Genesis UMS, liquidez de entrada e antecipação de expansão pela NECO](temas/economia-ums-mwn-pouw-liquidez-distribuida.md#28-genesis-ums-liquidez-de-entrada-e-antecipacao-de-expansao-pela-neco--2026-12-19).
