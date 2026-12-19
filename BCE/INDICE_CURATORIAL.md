@@ -366,3 +366,13 @@ Estes documentos são materiais de projeto para preparação e diálogo; não s�
 - **Registro:** [DEC-BCE-029](REGISTRO_DECISOES.md#dec-bce-029--genesis-ums-e-antecipacao-de-liquidez-para-expansao-da-rede).
 - **Correção:** manutenção da liquidez e estabilidade sistêmica é trabalho útil e modalidade de PoUW operacional. O PoUW abrange contribuições diretas, operacionais e estruturais; somente PoUW gera UMS. O crédito de manutenção de liquidez registra essa modalidade, sem constituir exceção à regra.
 - **Regra preservada:** a NECO administra o mecanismo, mas não pode acumular ou apropriar-se dos créditos de liquidação como financiamento próprio; permanecem os lançamentos vinculados e a baixa/queima correspondente.
+
+
+## Atualização conceitual — todos os NECOwalkers são consumidores e contribuintes; classificação por nós deficitários e superavitários (2026-12-19)
+
+- **Fonte canônica:** [DOM-22 §10](temas/economia-centrada-no-meshwalker-carteira-unificada.md#10-todos-os-necowalkers-sao-simultaneamente-consumidores-e-contribuintes--nos-deficitarios-e-superavitarios-2026-12-19).
+- **Decisão:** [DEC-BCE-030](REGISTRO_DECISOES.md#dec-bce-030--participacao-economica-universal-e-classificacao-por-nos-deficitarios-e-superavitarios).
+- **Regra:** todo NECOwalker é simultaneamente consumidor e contribuinte. Não existem perfis mutuamente exclusivos de usuários consumidores e usuários contribuintes. Todo participante consome recursos para operar e contribui, no mínimo, com a parcela compulsória de 1% de armazenamento e processamento destinada à rede, sem remuneração individual por essa parcela. Contribuições voluntárias adicionais podem ser reconhecidas por PoUW.
+- **Classificação econômica:** nós são deficitários ou superavitários conforme o resultado líquido entre consumo e remuneração por contribuições úteis. Uma carteira unificada consolida os resultados de todos os nós associados ao mesmo DID.
+- **Bônus de boas-vindas:** oferece capacidade inicial para que o novo participante conecte dispositivos, opere e comece a formar seu resultado econômico consolidado sem exigência de compra imediata de MWN.
+- **Limites:** definição conceitual. Não declara implementados bônus, medição por nó, carteira unificada ou contabilização consolidada.
