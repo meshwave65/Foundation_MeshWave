@@ -777,3 +777,14 @@ A nomenclatura oficial é direcional e assimétrica: **conversão** significa UM
 - Índice e checkpoint atualizados. Não foram abertas fontes brutas em `KNOWLEDGE/`; nenhum código, banco, serviço ou infraestrutura foi alterado nesta atualização BCE.
 - A fila F3.3 permanece bloqueada em `MISSION_0011/F3.3-COORD-008`; nenhum próximo caminho físico foi escolhido.
 - Próxima ação da frente FSM/FPM: verificar os repositórios remotos e reconciliar os READMEs corrigidos com DOM-26; para especificação de implementação, obter definição da base/janela do 1% e das plataformas-alvo iniciais. O registro SCP ainda depende de TR v1.0 validado; não tentar despacho antes disso.
+
+
+## Atualização lateral — oportunidade externa Raspberry Pi 4 / Wi‑Fi HaLow (2026-12-24)
+
+- **Fonte canônica:** [DOM-03 §18](temas/rede-mesh-comunicacao-e-roteamento.md#18-oportunidade-externa--experimento-raspberry-pi-4-com-wi-fi-halow-2026-12-24).
+- **Índice:** `BCE/INDICE_CURATORIAL.md` atualizado com o relato, classificação e próximo passo.
+- **Relato recebido:** entusiasta/desenvolvedor independente teria implementado conexão descrita como mesh com Raspberry Pi 4 e Wi‑Fi HaLow, entre dois equipamentos, com alcance informado de até 1,5 km em visada direta.
+- **Classificação:** informação ainda não verificada; fonte primária, autoria, topologia, configuração, firmware, logs e medições não foram fornecidos. Não declarar multi-salto nem desempenho validado.
+- **Ação lateral:** identificar autores, estabelecer contato, solicitar demonstração/documentação e avaliar colaboração e interoperabilidade, preservando autoria e licenças.
+- **Fila principal:** esta atualização não altera nem reordena a fila F3.3 nem as tarefas FSM/FPM; nenhum código, rádio, dispositivo, serviço ou infraestrutura foi alterado.
+- **Próximo passo exato desta oportunidade:** obter do responsável o nome, perfil ou link público do projeto para identificar os desenvolvedores e iniciar a aproximação.
