@@ -6,15 +6,15 @@
 |---|---|
 | ID curatorial | `DOM-03` |
 | Status | `REVISÃO` — síntese F2.3 com auditorias F3.3; protocolos e implementação não validados |
-| Versão do documento | `0.1.9` |
-| Última atualização | `2026-11-03` |
+| Versão do documento | `0.2.0` |
+| Última atualização | `2026-12-24` |
 | Curador | `Manus — curadoria BCE MeshWave` |
 | Confiança geral | Média para a existência das propostas e do histórico de decisões; baixa para implementação, interoperabilidade e operação em rede |
 | Documento relacionado no índice | `BCE/INDICE_CURATORIAL.md` — DOM-03 |
 
 ## 1. Resumo executivo
 
-As fontes de F2.3 descrevem uma rede mesh MeshWave como uma malha de nós móveis que descobre vizinhos, estabelece enlaces, encaminha dados e escolhe rotas com base em contexto geográfico, qualidade do enlace, reputação, latência, energia e eventualmente inferência bayesiana. A arquitetura aparece em várias formulações: Wi‑Fi Direct/Bluetooth para proximidade; Geohash, CLA e CPA para localização e cache; GSM/LTE/5G como hipótese de transporte de maior alcance; e roteamento preditivo com bandits adaptativos como proposta de otimização.
+As fontes de F2.3 descrevem uma rede mesh MeshWave como uma malha de nós móveis que descobre vizinhos, estabelece enlaces, encaminha dados e escolhe rotas com base em contexto geográfico, qualidade do enlace, reputação, latência, energia e eventualmente inferência bayesiana. A arquitetura aparece em várias formulações: Wi‑Fi Direct/Bluetooth para proximidade; Geohash, CLA e CPA para localização e cache; GSM/LTE/5G como hipótese de transporte de maior alcance; e roteamento preditivo com bandits adaptativos como proposta de otimização. Em 2026-12-24, o responsável pelo projeto relatou ter identificado um desenvolvimento independente de conexão mesh usando Raspberry Pi 4 e Wi‑Fi HaLow, com alcance informado de até 1,5 km entre dois equipamentos em visada direta. O relato ainda não veio acompanhado de fonte, identificação dos desenvolvedores ou evidência técnica examinável; permanece como oportunidade externa a investigar, não como capacidade comprovada da NECO.
 
 O lote também preserva uma evolução arqueológica de interface Android para uma rede resiliente. A descoberta passiva foi considerada insuficiente; a proposta passou a incluir criação/conexão de grupo, `ClaCache` replicado, lista de sucessão, heartbeat, TTL e separação entre líder técnico e gateway. Contudo, os artefatos são transcrições, imagens de interface, relatórios e fragmentos; não há projeto Android, firmware, protocolo de mensagens, logs de tráfego, teste de dois nós, código de roteamento isolado ou deployment que permita reproduzir a rede.
 
@@ -22,7 +22,7 @@ O lote também preserva uma evolução arqueológica de interface Android para u
 
 ## 2. Escopo e limites
 
-Entram neste documento descoberta de vizinhos, BLE, Bluetooth, Wi‑Fi Direct, P2P, gestão de grupo, sockets, encaminhamento, cache de localização, CLA/CPA/Geohash, roteamento preditivo, métricas, fallback e alternativas de transporte como GSM/LTE, laser e Briar LAN. Também entram o simulador visual e as evidências de troubleshooting Android quando ajudam a reconstruir decisões e lacunas.
+Entram neste documento descoberta de vizinhos, BLE, Bluetooth, Wi‑Fi Direct, Wi‑Fi HaLow, P2P, gestão de grupo, sockets, encaminhamento, cache de localização, CLA/CPA/Geohash, roteamento preditivo, métricas, fallback e alternativas de transporte como GSM/LTE, laser e Briar LAN; inclui-se também a avaliação de implementações independentes potencialmente integráveis ao ecossistema. Também entram o simulador visual e as evidências de troubleshooting Android quando ajudam a reconstruir decisões e lacunas.
 
 Não entram a definição formal de identidade/DIDs, o modelo ARC/Bayes completo, a persistência de conhecimento, a implantação de hardware ou a segurança/LGPD em profundidade; esses temas são relacionados a DOM-04, DOM-05, DOM-07, DOM-11 e DOM-14. A fonte de laser é tratada como contexto de transporte alternativo, não como implementação MeshWave.
 
@@ -42,6 +42,7 @@ A análise não valida protocolos externos, não executa os aplicativos transcri
 | Roteamento preditivo | Seleção de rotas com contexto, histórico e modelos de aprendizado. | contextual bandit, Thompson Sampling | `.../171217_Roteamento Preditivo.../content.txt` |
 | Fallback | Mudança para outra conectividade quando a malha principal não consegue transportar o tráfego. | celular, LEO, gateway externo | `BCE/temas/arquitetura-geral-e-implantacao.md` |
 | GSM mesh | Hipótese de usar rádio GSM/LTE/5G como transporte de longo alcance entre nós que executariam protocolos de malha. | rede celular ad hoc, MANET celular | `.../174924_Capacidade de uma rede GSM Mesh.../content.txt` |
+| Wi‑Fi HaLow | Tecnologia Wi‑Fi baseada em IEEE 802.11ah, voltada a conectividade sub-GHz e cenários de maior alcance/baixo consumo; suas capacidades concretas dependem de região, banda, potência, antenas, largura de canal, topologia e implementação. | 802.11ah, HaLow | Relato externo recebido pelo responsável em 2026-12-24; documentação técnica e artefatos do experimento ainda não fornecidos. |
 
 As siglas CLA, CPA e MCP não têm contrato normativo único no lote. Em particular, não foi confirmado que a imagem CLA seja uma codificação Geohash, nem que “CP” e “CPA” sejam sempre o mesmo componente.
 
@@ -63,6 +64,7 @@ A proposta Android distingue descoberta passiva de formação de rede. `discover
 | Geohash/CLA/CPA | Indexar região, origem e caminho de busca. | Proposta visual e de aplicação; sem regra formal que ligue todos os termos. |
 | Roteador preditivo | Selecionar rotas por latência, perda, fila, energia e contexto. | Modelo conceitual; fragmentos não demonstram execução. |
 | GSM/LTE/5G | Transporte hipotético de longo alcance e maior capacidade. | Hipótese de engenharia; não há prova de comunicação direta entre aparelhos. |
+| Wi‑Fi HaLow + Raspberry Pi 4 | Enlace mesh relatado entre dois equipamentos, com alcance informado de até 1,5 km em visada direta. | Relato externo recebido em 2026-12-24; sem nome dos desenvolvedores, repositório, esquema, configuração, logs, vídeo ou teste independente anexados. Não confirmado pela NECO. |
 | Gateway | Oferecer saída para rede tradicional, satélite ou outro domínio. | Requisito/proposta; política de seleção e fallback não especificadas. |
 | Simulador | Demonstrar topologia, métricas e ajustes de número de dispositivos. | Protótipo visual alegado em E03-09; ID-229 mostra um anexo Python e um fragmento incompleto, mas o fonte não está no pacote auditado e a análise foi interrompida. Não confirma visualização exclusiva nem encaminhamento. |
 
@@ -83,6 +85,7 @@ As fontes exigem, como intenção de projeto, ausência de ponto único de falha
 - **Protótipo alegado:** há relatos de aplicativo v1.05, simulador publicado e relatório PDF com gráficos. Não há APK, repositório correspondente, dependências completas, logs, hashes, dataset ou teste independente anexado.
 - **Especificado:** sucessão, `ClaCache`, separação líder/gateway, busca CP→CLA, bandits contextuais, recompensa por latência/perda e hipótese GSM mesh.
 - **Hipótese:** comunicação direta GSM/LTE sem infraestrutura de operadora, alcance de quilômetros entre aparelhos e capacidade de formar uma infraestrutura celular autônoma.
+- **Relato externo não verificado:** experimento atribuído a desenvolvedores independentes com Raspberry Pi 4 e Wi‑Fi HaLow, conectando dois equipamentos em mesh a até 1,5 km em visada direta. Não há evidência primária anexada; portanto, não classificar como implementação da NECO, benchmark validado ou prova de roteamento multi-salto.
 - **Não confirmado:** fallback, interoperabilidade BLE/Wi‑Fi Direct/GSM, Geohash como base da CLA, sincronização de cache, roteamento efetivo, segurança do encaminhamento e resiliência em partições.
 
 ## 5. Arquitetura e modelo conceitual
@@ -276,7 +279,52 @@ As correções Android registradas atacam recursos XML ausentes, referências de
 | `0.1.7` | `2026-11-03` | Integrada auditoria F3.3/ID-245; organização documental, ZIP alegado e replay de interface registrados como ausência crítica, sem evidência de simulador, código ou encaminhamento. | `BCE/fontes/CLASSIFICACAO_F3_3_ID245.md` (`c6a0db8`) |
 | `0.1.8` | `2026-11-03` | Integrada auditoria F3.3/ID-246; portal colaborativo proposto, fragmento de abas e replay interrompido registrados como protótipo incompleto, sem simulador, build ou encaminhamento. | `BCE/fontes/CLASSIFICACAO_F3_3_ID246.md` (`ee50aca`) |
 | `0.1.9` | `2026-11-03` | Integrada auditoria F3.3/ID-248; falha de resolução do plugin Android, diagnóstico de Gradle e ausência de APK/simulador/encaminhamento registrados. | `BCE/fontes/CLASSIFICACAO_F3_3_ID248.md` (`1722b70`) |
+| `0.2.0` | `2026-12-24` | Registrado relato externo de experimento mesh com Raspberry Pi 4 e Wi‑Fi HaLow, alcance informado de até 1,5 km em visada direta; classificado como pista não verificada, com lacunas de proveniência, desempenho e integração. | Relato do responsável pelo projeto nesta sessão; fonte primária e identidade dos desenvolvedores ainda pendentes. |
 
 ## 17. Próximo passo de curadoria
 
-Após o fechamento de ID-248, reconciliar a fila e processar sequencialmente o próximo caminho formalmente designado, atualizando este DOM-03 somente com caminhos, versões, hashes, logs e resultados reproduzíveis; manter `REVISÃO` até existir uma implementação ou experimento de rede confirmável, incluindo resolução da divergência gráfica de ID-262, da tela branca de ID-120 e das ausências críticas registradas em ID-117, ID-245, ID-246 e ID-248.
+Como ação lateral, identificar e estabelecer contato com os desenvolvedores do experimento Raspberry Pi 4/Wi‑Fi HaLow, solicitar fonte primária e documentação técnica e avaliar colaboração/integração sem pressupor adoção. Para validar o relato, obter configuração exata, homologação/região de operação, antenas, potência, firmware, topologia, logs e medições reproduzíveis de alcance, estabilidade, throughput, latência e perda; distinguir enlace ponto a ponto de mesh multi-salto. Em paralelo, a fila F3.3 permanece sujeita ao controle mestre e não deve ser reordenada por esta atualização lateral. Manter `REVISÃO` até que haja evidência técnica suficiente para atualizar o estado de implementação.
+
+## 18. Oportunidade externa — experimento Raspberry Pi 4 com Wi‑Fi HaLow (2026-12-24)
+
+### 18.1 Relato recebido
+
+O responsável pelo projeto informou ter identificado um entusiasta/desenvolvedor independente que criou uma conexão descrita como mesh utilizando Raspberry Pi 4 e Wi‑Fi HaLow, conectando dois equipamentos a uma distância informada de até 1,5 km em visada direta.
+
+**Classificação curatorial:** relato externo de experimento, ainda não verificado. A BCE não recebeu nesta sessão nome dos desenvolvedores, link público, repositório, documentação, firmware, configuração de rádio, logs, vídeo ou medições. O número de 1,5 km deve permanecer atribuído ao relato e não ser apresentado como desempenho comprovado ou capacidade já integrada à NECO.
+
+### 18.2 Relevância potencial para a NECO
+
+O desenvolvimento pode ser relevante como implementação independente de uma tecnologia de enlace de maior alcance e baixo consumo, potencialmente útil à integração de recursos heterogêneos e à expansão de conectividade distribuída. A relevância efetiva dependerá de esclarecer:
+- se há apenas comunicação ponto a ponto entre dois equipamentos ou encaminhamento mesh multi-salto;
+- como são realizados descoberta, associação, endereçamento, roteamento e retransmissão;
+- quais rádios/módulos HaLow, antenas, potência, canais e largura de banda são utilizados;
+- qual firmware, software, protocolo e configuração executam nos Raspberry Pi 4;
+- em que condições regulatórias e espectrais o teste foi realizado;
+- se há resultados reproduzíveis de alcance, throughput, latência, perda, estabilidade, consumo energético e recuperação de falhas.
+
+### 18.3 Integração dos desenvolvedores ao ecossistema
+
+A oportunidade prioritária é estabelecer contato direto com os autores e convidá-los a apresentar o desenvolvimento, compartilhar documentação e discutir possibilidades de colaboração. A aproximação deve reconhecer a autoria original e buscar uma relação em que os desenvolvedores possam contribuir com o ecossistema NECO, mantendo visibilidade sobre suas contribuições e sobre as condições de eventual integração.
+
+Possíveis formas de colaboração a explorar, sem compromisso prévio:
+1. demonstração técnica conjunta e troca de documentação;
+2. avaliação de interoperabilidade com a arquitetura de comunicação/coordenação NECO;
+3. experimento controlado para verificar alcance, estabilidade e comportamento multi-salto;
+4. eventual integração como tecnologia ou módulo de terceiro, preservando autoria, licenças e responsabilidades;
+5. participação dos desenvolvedores como NecoWalkers por sua contribuição técnica ao ecossistema, sem que isso implique automaticamente vínculo societário, contratação ou adesão operacional formal.
+
+### 18.4 Próximas verificações
+
+| Ordem | Ação | Evidência necessária | Estado |
+|---|---|---|---|
+| 1 | Identificar autores e obter contato/fonte pública | Nome, perfil, publicação, vídeo ou repositório original | PENDENTE |
+| 2 | Solicitar descrição técnica do experimento | Modelos dos rádios, antenas, potência, canais, firmware/software e topologia | PENDENTE |
+| 3 | Esclarecer o significado de mesh no experimento | Evidência de encaminhamento multi-salto ou confirmação de enlace ponto a ponto | PENDENTE |
+| 4 | Examinar o resultado de 1,5 km | Logs/medições, condições de visada, throughput, latência, perda, estabilidade e consumo | PENDENTE |
+| 5 | Avaliar colaboração e integração | Demonstração conjunta, compatibilidade, licenças e responsabilidades | PENDENTE |
+
+### 18.5 Limites e estado
+
+Este registro não confirma que a tecnologia esteja homologada para uso pretendido, que o alcance relatado seja reproduzível, que exista uma rede mesh multi-salto ou que o desenvolvimento seja compatível com a arquitetura NECO. Também não autoriza copiar, incorporar ou redistribuir código, firmware ou projeto de terceiros. A oportunidade deve ser tratada como aproximação colaborativa e avaliação técnica, não como aquisição ou adoção já decidida.
+
